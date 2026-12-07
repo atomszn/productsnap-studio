@@ -73,6 +73,7 @@ html[data-season="winter"] .brand-mark{position:relative;overflow:visible}
 html[data-season="winter"] .brand-mark::before{content:"";position:absolute;left:-4px;right:-3px;top:-7px;height:11px;pointer-events:none;
   background:#fff;border-radius:12px 14px 6px 8px/9px 10px 5px 6px;box-shadow:0 1.5px 0 rgba(110,135,170,.55),inset 0 -2px 0 rgba(205,220,240,.9)}
 html[data-season="winter"] .brand-mark::after{content:"";position:absolute;left:8px;top:2px;width:5px;height:7px;border-radius:0 0 4px 4px;background:#fff;pointer-events:none;box-shadow:16px -2px 0 -1px #fff}
+html[data-season="winter"][data-theme="dark"] .brand-mark::before,html[data-season="winter"][data-theme="dark"] .brand-mark::after{opacity:.38}
 
 /* homepage: a light snow band drifting through the top of the hero */
 html[data-season="winter"] .pf-hero{position:relative}
