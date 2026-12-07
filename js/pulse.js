@@ -985,7 +985,9 @@
     var tb = $("rd-take"), anyTk = cur.pages.some(function (q) { return q.takeaway; });
     if (anyTk && tb.dataset.book !== cur.id + "@" + innerWidth + "x" + innerHeight) { reserveTake._done = false; reserveTake(cur, tk); }
     if (!anyTk) { tb.style.minHeight = ""; tb.style.maxHeight = ""; tb.style.height = ""; tb.removeAttribute("data-clip"); tb.dataset.book = ""; }
-    tb.hidden = !tk && !anyTk; tb.classList.toggle("rd-take-ghost", !tk && anyTk); tb.setAttribute("aria-hidden", String(!tk));
+    var isTextCard = end || (P[idx] && P[idx].gist);
+    var showGhost = !isTextCard && !tk && anyTk;
+    tb.hidden = !tk && !showGhost; tb.classList.toggle("rd-take-ghost", showGhost); tb.setAttribute("aria-hidden", String(!tk));
     $("rd-take-t").textContent = tk || "";
     askReset();
     var reached = Math.min(idx + 1, P.length); if (reached > (ls(LS.prog + cur.id) || 0)) ls(LS.prog + cur.id, reached);

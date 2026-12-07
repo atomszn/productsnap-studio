@@ -804,10 +804,6 @@ body.reading .totop{display:none}
 .topictabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding:4px 2px 4px}
 .topictabs::-webkit-scrollbar{display:none}
 .topictabs .chip{flex:none;padding:0 13px;border-bottom:3px solid var(--tc,color-mix(in srgb,var(--ink) 15%,transparent))}
-@media (max-width:440px){
-  .topictabs{gap:4px;padding:4px 0}
-  .topictabs .chip{padding:0 7px;font-size:.77rem;min-height:40px}
-}
 .topictabs .chip[data-topic="All"]{--tc:color-mix(in srgb,var(--ink) 30%,transparent)}
 .topictabs .chip[aria-pressed="true"]{background:var(--tc);border-color:var(--tc)}
 .topictabs .chip[data-topic="All"][aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
@@ -1130,7 +1126,15 @@ body.searching .lib-title{position:absolute;width:1px;height:1px;overflow:hidden
 .pulse-static-catalog cite { font-style: normal; font-weight: 650; }
 .pulse-static-gist { margin: 6px 0 0; color: var(--ink-soft); }
 
-/* Final cascade override: on phones, Summary & End text cards use full available stage height so long gists never clip */
+/* Final cascade overrides (placed after all responsive rules):
+   1) Reader top bar always stacks above stage so < Shelf is never occluded.
+   2) On phones, Summary & End text cards use full available stage height so bullets never clip.
+   3) On phones (<= 460px), all 6 shelf pills (All, Frontier, AI, Fintech, Macro, Money) fit cleanly on one row with zero clipping. */
+.rd-top{position:relative;z-index:4}
 @media (max-width:640px){
   .book:has(.pg-gist),.book:has(.pg-end){height:var(--avail-h)}
+}
+@media (max-width:460px){
+  .topictabs{gap:4px;margin-right:0;padding:4px 0}
+  .topictabs .chip{padding:0 8px;font-size:.79rem;min-width:0;min-height:40px}
 }
