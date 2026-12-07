@@ -1,20 +1,20 @@
 /* =====================================================================
-   ProductSnap Studio — shared reveal-on-scroll (visible-by-default)
+   ProductSnap Studio — shared reveal-on-scroll (phone-instant, zero blank)
    ---------------------------------------------------------------------
-   Contract with css/style.css:
+   Contract:
      - Everything paints visible at opacity: 1 by default.
-     - Only elements strictly BELOW the initial fold (rect.top >= 92% of
-       viewport height) receive `.reveal-pending` and fade in as they enter.
-     - Above-the-fold heroes, sketches, and notes NEVER start invisible,
-       tall containers never stall on threshold:0.1, and single-column mobile
-       scroll has zero artificial stagger lag.
+     - On phones (<= 760px) and on Notes/Sketches, content NEVER hides at
+       opacity: 0 so fast thumb scrolling never encounters a blank page.
+     - On desktop (>= 761px), strictly below-the-fold items get a crisp,
+       fast settle triggered 120px BEFORE entering view so they are already
+       legible as they arrive.
    ===================================================================== */
 (function () {
   "use strict";
 
   var SEL =
     ".section-head, .phone-real, .screen-thumb, .pair, .teardown, " +
-    ".future-card, .hub-card, .conv-card, .idea-sketch, .zone";
+    ".future-card, .hub-card, .conv-card, .idea-sketch";
 
   var DISCOVERY_SEL = ".sketches-note, .pencil-note, .chapter-turn";
 
@@ -29,14 +29,18 @@
     var primary = Array.prototype.slice.call(document.querySelectorAll(SEL));
     var discovery = Array.prototype.slice
       .call(document.querySelectorAll(DISCOVERY_SEL))
-      .filter(function (el) {
-        /* Never double-nest notes that already live inside an observed .zone */
-        return !el.closest(".zone");
-      });
+      .filter(function (el) { return !el.closest(".zone"); });
+    var zones = Array.prototype.slice.call(document.querySelectorAll(".zone"));
     var targets = primary.concat(discovery);
+
+    /* Notes zones always stay immediately visible so tall columns never blank */
+    zones.forEach(function (z) { z.classList.add("is-revealed"); });
     if (!targets.length) return;
 
-    if (!root.classList.contains("reveal-on") || !("IntersectionObserver" in window)) {
+    var isPhone = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
+    var isNotebookPage = document.body && (document.body.classList.contains("page-notes") || document.body.classList.contains("page-sketches"));
+
+    if (isPhone || isNotebookPage || !root.classList.contains("reveal-on") || !("IntersectionObserver" in window)) {
       targets.forEach(function (el) { show(el, 0); });
       return;
     }
@@ -47,7 +51,6 @@
     targets.forEach(function (el) {
       var rect = el.getBoundingClientRect();
       if (rect.top < foldY) {
-        /* Already visible or right at the fold: keep visible, trigger hand-drawn marks */
         el.classList.add("is-revealed");
       } else {
         el.classList.add("reveal-pending");
@@ -61,21 +64,19 @@
       function (entries) {
         var entering = entries.filter(function (e) { return e.isIntersecting; });
         entering.forEach(function (e, i) {
-          /* Per-batch stagger: desktop rows settle 1-2-3; mobile single-column is 0ms */
-          var delay = entering.length > 1 ? Math.min(i * 80, 320) : 0;
+          var delay = entering.length > 1 ? Math.min(i * 60, 180) : 0;
           show(e.target, delay);
           io.unobserve(e.target);
         });
       },
-      { threshold: 0, rootMargin: "0px 0px -24px 0px" }
+      /* Positive bottom margin: start settling slightly before entering view */
+      { threshold: 0, rootMargin: "0px 0px 120px 0px" }
     );
 
     belowFold.forEach(function (el) { io.observe(el); });
 
-    /* Viewport-aware sweep: only forces elements that are actually in view,
-       preserving scroll-reveal for items still below the fold. */
     function sweepVisible() {
-      var vh = window.innerHeight;
+      var vh = window.innerHeight + 120;
       for (var i = 0; i < belowFold.length; i++) {
         var el = belowFold[i];
         if (el.classList.contains("is-revealed")) continue;

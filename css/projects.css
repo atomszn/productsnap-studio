@@ -72,7 +72,7 @@
 :root[data-theme="dark"] .cs-shot-tt{border-color:rgba(52,211,153,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 24px 52px -14px rgba(52,211,153,.32),0 0 0 1px rgba(52,211,153,.18)}
 
 /* ProductSnap 3-phone studio showcase stage (keeps 540px app screens at >2.2x Retina density) */
-.cs-phones-stage{margin:0 0 26px;padding:24px 18px 20px;border-radius:22px;border:1.5px solid color-mix(in srgb,var(--pj) 30%,transparent);background:radial-gradient(90% 80% at 50% 0%,color-mix(in srgb,var(--pj) 14%,transparent),transparent 70%),var(--card);box-shadow:0 18px 40px -20px color-mix(in srgb,var(--pj) 34%,rgba(0,0,0,.22))}
+.cs-phones-stage{position:relative;margin:0 0 26px;padding:24px 18px 20px;border-radius:22px;border:1.5px solid color-mix(in srgb,var(--pj) 30%,transparent);background:radial-gradient(90% 80% at 50% 0%,color-mix(in srgb,var(--pj) 14%,transparent),transparent 70%),var(--card);box-shadow:0 18px 40px -20px color-mix(in srgb,var(--pj) 34%,rgba(0,0,0,.22));overflow:hidden}
 :root[data-theme="dark"] .cs-phones-stage{border-color:color-mix(in srgb,var(--pj) 42%,rgba(255,255,255,.1));background:radial-gradient(90% 80% at 50% 0%,color-mix(in srgb,var(--pj) 22%,transparent),transparent 72%),#1f1b24}
 .cs-phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
 .cs-phone{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -80,13 +80,13 @@
 .cs-phone:nth-child(2) .cs-phone-bezel{transform:translateY(-6px);box-shadow:inset 0 1px 1px rgba(255,255,255,.26),0 24px 42px -14px color-mix(in srgb,var(--pj) 45%,rgba(15,12,24,.65))}
 .cs-phone:hover .cs-phone-bezel{transform:translateY(-9px)}
 .cs-phone-bezel img{display:block;width:100%;height:auto;border-radius:21px;background:#fff}
-.cs-phone figcaption{font:600 .8rem/1.25 var(--body,sans-serif);color:var(--ink-soft);letter-spacing:.01em;text-align:center}
-.cs-phones-hint{display:none;margin:10px 0 0;text-align:center;font:600 .76rem/1.2 var(--body,sans-serif);color:var(--ink-faded);letter-spacing:.04em;text-transform:uppercase}
+.cs-phone figcaption{font:600 .84rem/1.25 var(--body,sans-serif);color:var(--ink-soft);letter-spacing:.01em;text-align:center}
+.cs-phones-hint{display:none;margin:14px 0 0;text-align:center;font:600 .74rem/1.2 var(--body,sans-serif);color:var(--ink-faded);letter-spacing:.06em;text-transform:uppercase}
 @media (max-width:640px){
-  .cs-phones-stage{padding:18px 12px 14px;border-radius:20px}
-  .cs-phones{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 4px 6px;scrollbar-width:none}
+  .cs-phones-stage{padding:18px 0 18px;border-radius:20px}
+  .cs-phones{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;-webkit-overflow-scrolling:touch;padding:6px 18px 8px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 0,#000 84%,rgba(0,0,0,.35) 96%,transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 84%,rgba(0,0,0,.35) 96%,transparent 100%)}
   .cs-phones::-webkit-scrollbar{display:none}
-  .cs-phone{flex:0 0 70%;max-width:246px;scroll-snap-align:center}
+  .cs-phone{flex:0 0 74%;max-width:254px;scroll-snap-align:start}
   .cs-phone:nth-child(2) .cs-phone-bezel,.cs-phone:hover .cs-phone-bezel{transform:none}
   .cs-phones-hint{display:block}
 }
@@ -129,20 +129,22 @@
 
 /* "What I said no to" — signature red-pen SVG strike-through cards */
 .cs-cuts .cut-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.cut-item{background:var(--card);border:1.5px dashed color-mix(in srgb,var(--ink) 24%,transparent);border-left:4px solid #c94452;border-radius:12px;padding:12px 16px;transition:transform .2s ease,border-color .2s ease}
+.cut-item{background:var(--card);border:1.5px dashed color-mix(in srgb,var(--ink) 20%,transparent);border-left:4px solid #c94452;border-radius:12px;padding:13px 16px;transition:transform .2s ease,border-color .2s ease}
 .cut-item:hover{transform:translateX(3px);border-color:color-mix(in srgb,#c94452 55%,transparent)}
-.cut-what{position:relative;display:inline-block;max-width:100%;font-family:var(--serif,serif);font-weight:600;font-size:1.06rem;line-height:1.35;color:var(--ink)}
+.cut-what{position:relative;display:inline-flex;align-items:baseline;gap:8px;max-width:100%;font-family:var(--serif,serif);font-weight:600;font-size:1.05rem;line-height:1.38;color:var(--ink)}
+.cut-what::before{content:"NO";flex:none;padding:2px 6px;border-radius:5px;background:color-mix(in srgb,#c94452 13%,var(--card));color:#a82e3b;font:700 .66rem/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
 .cut-what span{position:relative;z-index:1;transition:color .35s ease}
-.cut-stroke{position:absolute;left:-2%;right:-2%;top:50%;width:104%;height:14px;transform:translateY(-48%);pointer-events:none;z-index:2;overflow:visible}
-.cut-stroke path{fill:none;stroke:#c94452;stroke-width:3;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:0;opacity:.88}
+.cut-stroke{position:absolute;left:34px;right:-2%;top:50%;width:calc(100% - 34px);height:14px;transform:translateY(-48%);pointer-events:none;z-index:2;overflow:visible}
+.cut-stroke path{fill:none;stroke:#c94452;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:0;opacity:.52}
 @media (max-width:640px){
   .cut-stroke{display:none}
-  .cut-what span{text-decoration:line-through;text-decoration-color:#c94452;text-decoration-thickness:2.5px}
-  :root[data-theme="dark"] .cut-what span{text-decoration-color:#f0717e}
+  .cut-what span{text-decoration:line-through;text-decoration-color:rgba(201,68,82,.55);text-decoration-thickness:2px;color:var(--ink-soft)}
+  :root[data-theme="dark"] .cut-what span{text-decoration-color:rgba(240,113,126,.6)}
 }
-.cut-why{margin:6px 0 0;font-size:.95rem;line-height:1.5;color:var(--ink-soft)}
+.cut-why{margin:7px 0 0;font-size:.95rem;line-height:1.52;color:var(--ink-soft)}
 .cut-why::before{content:"Why: ";font-weight:700;color:var(--ink)}
 :root[data-theme="dark"] .cut-item{border-left-color:#f0717e}
+:root[data-theme="dark"] .cut-what::before{background:rgba(240,113,126,.16);color:#ff9aa4}
 :root[data-theme="dark"] .cut-stroke path{stroke:#f0717e}
 /* Progressive SVG strike-through reveal when JS prepares .is-armed -> .is-cut */
 @media (prefers-reduced-motion:no-preference){

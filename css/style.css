@@ -3,6 +3,7 @@
    ===================================================================== */
 
 :root {
+  color-scheme: light;
   /* paper */
   --paper:        #f6efe1;
   --paper-2:      #efe5cf;
@@ -1573,10 +1574,10 @@ header.topnav-wrap {
 @media (prefers-reduced-motion: no-preference) {
   html.js.reveal-on .reveal-pending {
     opacity: 0;
-    translate: 0 22px;
+    translate: 0 14px;
     transition:
-      opacity .65s ease,
-      translate .7s cubic-bezier(.2,.8,.2,1);
+      opacity .36s ease,
+      translate .42s cubic-bezier(.2,.8,.2,1);
     transition-delay: var(--reveal-delay, 0ms);
   }
   html.js.reveal-on .reveal-pending.is-revealed {
@@ -2516,6 +2517,7 @@ header.topnav-wrap {
    nudged lighter for WCAG AA on the dark paper.
    ===================================================================== */
 :root[data-theme="dark"] {
+  color-scheme: dark;
   /* warm dark "paper" */
   --paper:        #1f1b16;
   --paper-2:      #262019;
