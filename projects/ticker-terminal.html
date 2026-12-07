@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      /* Pre-paint reveal gate. Add `js` always, and `reveal-on` only when we
+         can actually run the scroll reveal (motion allowed + IntersectionObserver).
+         The hidden start-state CSS requires BOTH classes, so if this check fails
+         (or JS is off) content stays visible instead of being permanently hidden. */
+      (function () {
+        /* No-flash theme: set data-theme on <html> BEFORE first paint, from
+           the saved choice, else the system color-scheme preference. */
+        try {
+          var t = localStorage.getItem('psnap-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia &&
+                 window.matchMedia('(prefers-color-scheme: dark)').matches)
+              ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+        var c = ' js';
+        try {
+          var ok =
+            'IntersectionObserver' in window &&
+            !(window.matchMedia &&
+              window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+          if (ok) c += ' reveal-on';
+        } catch (e) {}
+        document.documentElement.className += c;
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6efe1" />
+
+    <title>Ticker Terminal — 5-second macro &amp; technical decision terminal · ProductSnap Studio</title>
+    <meta name="description" content="Ticker Terminal is a deterministic 4-pillar macro and technical decision terminal: one 5-second posture verdict, exact flip triggers, glass-box backtest, and zero runtime API dependency." />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ticker Terminal · ProductSnap Studio" />
+    <meta
+      property="og:description"
+      content="A 5-second macro and technical decision terminal. Deterministic 4-pillar rules, exact flip triggers, and glass-box 2007–2026 backtesting."
+    />
+    <meta property="og:site_name" content="ProductSnap Studio" />
+    <meta property="og:url" content="https://productsnap.studio/projects/ticker-terminal.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://productsnap.studio/assets/projects/ticker-terminal-desktop.png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1500" />
+    <meta property="og:image:alt" content="Ticker Terminal — a 5-second macro and technical decision terminal by Jeevan" />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/projects/ticker-terminal-desktop.png" />
+    <meta name="twitter:title" content="Ticker Terminal · ProductSnap Studio" />
+    <meta
+      name="twitter:description"
+      content="One 5-second posture verdict, exact flip triggers, and glass-box backtesting. Zero login wall, zero runtime API dependency."
+    />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://productsnap.studio/projects/ticker-terminal.html#app",
+  "name": "Ticker Terminal",
+  "applicationCategory": "FinanceApplication",
+  "description": "A deterministic 4-pillar macro and technical decision terminal that delivers a 5-second market posture verdict, exact flip triggers, interactive cross-asset liquidity charts, and a glass-box 2007–2026 historical backtest. Informational only, not financial advice.",
+  "url": "https://ticker.productsnap.studio",
+  "sameAs": "https://productsnap.studio/projects/ticker-terminal.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://productsnap.studio/#jeevan",
+    "name": "Jeevan Koppu",
+    "url": "https://productsnap.studio"
+  },
+  "creator": {
+    "@type": "Person",
+    "@id": "https://productsnap.studio/#jeevan",
+    "name": "Jeevan Koppu",
+    "url": "https://productsnap.studio"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="canonical" href="https://productsnap.studio/projects/ticker-terminal.html" />
+
+    <!-- Fonts: Caveat / Kalam (handwritten), Inter (body), Fraunces (serif accent) -->
+    <link rel="preload" href="../assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/projects.css" />
+    <link rel="stylesheet" href="../css/portfolio.css" />
+  </head>
+  <body class="page-case page-case-tt" style="--pj:#0d7a5f">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topnav-wrap">
+      <div class="topnav">
+      <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="7" width="22" height="26" rx="2.5" />
+            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+            <circle cx="6" cy="11" r="1.1" />
+            <circle cx="6" cy="17" r="1.1" />
+            <circle cx="6" cy="23" r="1.1" />
+            <circle cx="6" cy="29" r="1.1" />
+            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+            <path d="M27 31 h3" stroke-width="2" />
+            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+          </svg>
+        </span>
+        <span class="brand-word">
+          <span class="brand-word-1">ProductSnap</span>
+          <span class="brand-word-2">Studio</span>
+        </span>
+      </a>
+
+      <!-- Desktop nav (>760px) -->
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#work" class="is-active" aria-current="page">Work</a>
+        <a href="../pulse.html">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+      </nav>
+
+      <button class="theme-toggle theme-toggle-desktop" type="button"
+              aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+
+      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+
+      <button class="theme-toggle theme-toggle-compact" type="button"
+              aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+
+      <!-- Mobile menu button (<=760px) -->
+      <button class="nav-toggle" id="nav-toggle" type="button"
+              aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+        <span class="nav-toggle-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+
+      <!-- Mobile nav panel (<=760px) -->
+      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+        <button class="theme-toggle theme-toggle-panel" type="button"
+              aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+        <a href="../index.html#work" class="is-active" aria-current="page">Work</a>
+        <a href="../pulse.html">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+    </div>
+    </header>
+    <main id="main" class="cs cs-tt" style="--pj:#0d7a5f">
+      <p class="cs-back"><a href="../index.html#work">← Back to the studio</a></p>
+      <header class="cs-head">
+        <span class="kicker">flagship case study · decision instrument</span>
+        <h1 class="cs-title">Ticker Terminal</h1>
+        <p class="cs-sub">A 5-second macro &amp; technical decision terminal. Deterministic rules, zero hype.</p>
+      </header>
+
+      <figure class="cs-shot cs-shot-tt">
+        <picture>
+          <source media="(max-width: 640px)" srcset="../assets/projects/ticker-terminal-phone.png" />
+          <img src="../assets/projects/ticker-terminal-desktop.png" alt="Ticker Terminal interface showing a Hold posture verdict, Market Health 51 of 100, exact Flip Triggers, and the Four Pillar Visual Radar." width="2400" height="1500" decoding="async" />
+        </picture>
+      </figure>
+
+      <dl class="cs-facts">
+        <div class="cs-fact"><dt>The 5-second call</dt><dd>One posture verdict &mdash; <b>Deploy</b>, <b>Hold</b>, or <b>Cash</b> &mdash; plus exact distance-to-flip triggers.</dd></div>
+        <div class="cs-fact"><dt>Architecture</dt><dd>17 free-tier upstream feeds compiled into scheduled snapshots. Instant load, $0 runtime API dependency.</dd></div>
+        <div class="cs-fact"><dt>Glass-box honesty</dt><dd>2007&ndash;2026 backtest with anti-lookahead lags &amp; 5 bps switch costs. Wins and misses published openly.</dd></div>
+      </dl>
+
+      <!-- Interactive regime rule inspector (tactile, zero network calls) -->
+      <section class="tt-sim" data-regime="hold" aria-labelledby="tt-sim-h">
+        <div class="tt-sim-top">
+          <div>
+            <p class="tt-sim-k"><span class="tt-led" aria-hidden="true"></span>HOW THE ENGINE THINKS · TRY EACH REGIME</p>
+            <h2 class="tt-sim-h" id="tt-sim-h">Click a posture to inspect the exact flip rule</h2>
+          </div>
+          <div class="tt-seg" role="group" aria-label="Select regime posture">
+            <button type="button" class="tt-seg-btn" data-set-regime="deploy" aria-pressed="false">Deploy</button>
+            <button type="button" class="tt-seg-btn" data-set-regime="hold" aria-pressed="true">Hold</button>
+            <button type="button" class="tt-seg-btn" data-set-regime="cash" aria-pressed="false">Cash</button>
+          </div>
+        </div>
+        <div class="tt-sim-body">
+          <div class="tt-sim-verdict">
+            <span class="tt-sim-badge" id="tt-sim-badge">Hold</span>
+            <span class="tt-sim-sub" id="tt-sim-sub">Balanced Posture · Core Stocks + Cash Buffer</span>
+          </div>
+          <div class="tt-meter" aria-hidden="true">
+            <div class="tt-meter-track">
+              <span class="tt-zone-c"></span>
+              <span class="tt-zone-h"></span>
+              <span class="tt-zone-d"></span>
+              <span class="tt-needle" id="tt-needle"></span>
+            </div>
+            <div class="tt-meter-labels">
+              <span>0</span><span>40 Cash</span><span>64 Deploy</span><span>100</span>
+            </div>
+          </div>
+          <p class="tt-sim-rule" id="tt-sim-rule">Active between 40 and 64. Four-point hysteresis bands (64/60 and 44/40) plus a 3-day confirmation window keep noisy sessions from whipsawing the call.</p>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <h2><span class="cs-n">01</span> The problem</h2>
+        <ul>
+          <li>Market tools drown people in fifty conflicting charts, hot takes, and paywalled black-box ratings.</li>
+          <li>Most mornings you only want one honest answer: <em>what posture does the macro and technical tape actually support today, and what exact number would change my mind?</em></li>
+        </ul>
+      </section>
+
+      <section class="cs-sec">
+        <h2><span class="cs-n">02</span> What I built</h2>
+        <ul>
+          <li>A single-screen decision terminal with no login wall or paywall. It leads with one regime verdict (<b>Deploy</b>, <b>Hold</b>, or <b>Cash</b>), a <b>Market Health</b> score (0&ndash;100), a Conviction gauge, and distance-to-flip bars so you know how close the regime is to turning.</li>
+          <li><b>Four Pillar Visual Radar:</b> Liquidity (30%), Macro &amp; Credit (30%), Technicals (25%), and Mood (15%), each expandable into underlying weighted metrics, thresholds, and plain-English explainers.</li>
+          <li><b>Interactive cross-asset charts:</b> <em>Liquidity Tide</em> (SPX, QQQ, PAXG, and BTC plotted against US Net or G3 liquidity with a 0w&ndash;16w forward lead slider), <em>Valuation Bands</em> (10-year log trend &plusmn;1&sigma;/&plusmn;2&sigma;), and <em>Sector Pulse</em> across all 11 S&amp;P 500 sectors.</li>
+          <li><b>Daily Brief, Upcoming Catalysts &amp; Track Record drawer:</b> What changed since yesterday, next-14-day tailwind/headwind scenarios, full formula &amp; cutoffs, live feed health, and a 2007&ndash;2026 historical backtest.</li>
+        </ul>
+      </section>
+
+      <section class="cs-sec">
+        <h2><span class="cs-n">03</span> Key calls</h2>
+        <ul>
+          <li><b>Deterministic math over LLM opinion:</b> Every weight, cutoff, and conviction formula is published in plain sight. No model guessing &ldquo;bullish&rdquo; or &ldquo;bearish.&rdquo;</li>
+          <li><b>Anti-whipsaw discipline:</b> 4-point hysteresis bands (64/60 and 44/40) and a 3-day confirmation rule prevent daily flip-flops, while a <em>Hard Risk Override</em> moves straight to Cash if corporate bond stress tops 5% or the fear curve spikes into panic for 2 closes.</li>
+          <li><b>Glass-box backtest honesty:</b> Built with strict anti-lookahead publication lags and 5 bps switch costs. It shows where the model shielded drawdowns (<b>2008 GFC: &minus;7.1% vs &minus;55.2%</b>; <b>2020 COVID: &minus;12.4% vs &minus;33.7%</b>) <em>and</em> where it trailed (<b>2022 Rate Shock: &minus;28.0% vs &minus;24.5%</b>).</li>
+          <li><b>Zero runtime API dependency:</b> 17 free-tier upstream series (FRED, Yahoo Finance, PBoC, DeFiLlama, SoSoValue) compile into scheduled snapshots twice on market days and once on weekends &mdash; instant loads and $0 runtime cost.</li>
+        </ul>
+      </section>
+
+      <section class="cs-sec cs-cuts" aria-labelledby="tt-cuts-h">
+        <h2 id="tt-cuts-h"><span class="cs-n">04</span> What I said no to</h2>
+        <ul class="cut-list">
+          <li class="cut-item">
+            <span class="cut-what"><span>LLM-written &ldquo;buy / sell&rdquo; commentary</span><svg class="cut-stroke" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 65 4, 150 13, 238 7"/></svg></span>
+            <p class="cut-why">Deterministic rules you can inspect beat confident-sounding AI opinions every time.</p>
+          </li>
+          <li class="cut-item">
+            <span class="cut-what"><span>User accounts, custom watchlists &amp; alert spam</span><svg class="cut-stroke" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 65 4, 150 13, 238 7"/></svg></span>
+            <p class="cut-why">A 5-second macro check should calm your morning, not become another brokerage feed fighting for attention.</p>
+          </li>
+          <li class="cut-item">
+            <span class="cut-what"><span>Paid tick-by-tick market data APIs</span><svg class="cut-stroke" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 65 4, 150 13, 238 7"/></svg></span>
+            <p class="cut-why">Macro regimes move in weeks, not milliseconds. Scheduled free-tier snapshots keep load instant and running cost at zero.</p>
+          </li>
+          <li class="cut-item">
+            <span class="cut-what"><span>Hiding the 2022 Rate Shock underperformance</span><svg class="cut-stroke" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 65 4, 150 13, 238 7"/></svg></span>
+            <p class="cut-why">Cherry-picking a backtest kills credibility. Showing where a model loses is how you prove the rules are real.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="cs-sec">
+        <h2><span class="cs-n">05</span> What I&rsquo;d change next</h2>
+        <ul>
+          <li>A quiet, opt-in regime-flip digest &mdash; only firing when the verdict actually changes, never daily noise.</li>
+          <li>Global rate and sovereign yield overlays alongside the Liquidity Tide lead slider.</li>
+        </ul>
+      </section>
+
+      <section class="cs-sec cs-north">
+        <h2><span class="cs-n">06</span> How I measure it</h2>
+        <div class="pw-ns pw-ns-lg">
+          <p class="pw-ns-k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 17l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z"/></svg>North Star <span>if this goes up, I&rsquo;m happy</span></p>
+          <p class="pw-ns-m">Morning checks that end in a clear posture in under 10 seconds</p>
+          <p class="pw-ns-why">Read the verdict, check the distance to flip, close the tab calm.</p>
+          <p class="pw-ns-s">Also peeking at: repeat opens on market-stress days &amp; regime calls that avoid whipsaw</p>
+        </div>
+        <p class="cs-disclaimer">Informational macro research instrument built on deterministic public-data rules. Not financial or investment advice.</p>
+      </section>
+
+      <p class="cs-links">
+        <a class="btn btn-primary" href="https://ticker.productsnap.studio/" target="_blank" rel="noopener noreferrer">Open Ticker Terminal &#8599;</a>
+        <a class="btn btn-ghost" href="../pulse.html#shelf/macro">Read the Macro books on Pulse &rarr;</a>
+      </p>
+    </main>
+    <footer class="footer home-footer">
+      <div class="foot-inner">
+        <span class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="7" width="22" height="26" rx="2.5"/>
+            <circle cx="6" cy="14" r="1"/>
+            <circle cx="6" cy="20" r="1"/>
+            <circle cx="6" cy="26" r="1"/>
+            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z"/>
+          </svg>
+          ProductSnap Studio
+        </span>
+        <p class="foot-line">Made with AI, evenings, and a healthy amount of stubbornness.</p>
+        <p class="foot-contact">
+          Say hi on
+          <a href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a><span class="foot-paw" aria-hidden="true">🐾</span>
+        </p>
+      </div>
+    </footer>
+    <script src="../js/nav.js" defer></script>
+    <script src="../js/touches.js" defer></script>
+    <script src="../js/theme.js" defer></script>
+  </body>
+</html>

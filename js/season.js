@@ -14,7 +14,8 @@
     bestTitle: "Year in review: best of 2026",
     bestSub: "Our picks from this year's shelves, two per topic.",
     best: ["ai-compute", "ai-agents", "nuclear-for-ai", "how-humanoid-robots-work",
-           "stablecoins", "fintech-rails", "inflation", "dollar-gold-yen"]
+           "stablecoins", "fintech-rails", "inflation", "dollar-gold-yen",
+           "where-the-money-goes", "same-price-different-story"]
   };
   function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   var t = today(), q = (location.search.match(/[?&]season=(on|off)\b/) || [])[1];
@@ -153,7 +154,11 @@
     function clipRect() {
       var lib = document.getElementById("lib") || host, r = lib.getBoundingClientRect(), top = r.top;
       var bar = document.getElementById("lib-bar");
-      if (bar) { var b = bar.getBoundingClientRect(); if (b.top <= 1) top = Math.max(top, b.bottom); }
+      if (bar) {
+        var navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 0;
+        var b = bar.getBoundingClientRect();
+        if (b.top <= navH + 2) top = Math.max(top, b.bottom);
+      }
       return { x: r.left, y: Math.max(0, top), w: r.width, h: Math.min(H, r.bottom) - Math.max(0, top) };
     }
     function frame(ts) {

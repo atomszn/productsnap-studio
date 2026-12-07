@@ -53,12 +53,9 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="canonical" href="https://productsnap.studio/notes" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap"
-    />
+    <link rel="preload" href="assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
 
     <link rel="stylesheet" href="css/style.css" />
     <script type="application/ld+json">
@@ -304,6 +301,18 @@
             <p class="zone-sub pencil-note">Pinned up because it earned it.</p>
 
             <div class="pinned-cards">
+              <a class="pin-card" href="projects/ticker-terminal.html">
+                <span class="sticky-pin"></span>
+                <h3 class="pin-title">Ticker Terminal</h3>
+                <ul class="pin-scrawl">
+                  <li>5-second macro verdict</li>
+                  <li>exact flip triggers</li>
+                  <li>glass-box 2007&ndash;2026 backtest</li>
+                </ul>
+                <span class="pin-aside">(shows where it missed in 2022, too)</span>
+                <span class="pin-go">read the case study →</span>
+              </a>
+
               <a class="pin-card" href="app.html">
                 <span class="sticky-pin"></span>
                 <h3 class="pin-title">ProductSnap App</h3>
@@ -395,10 +404,10 @@
       </div>
     </footer>
 
-    <script src="js/nav.js"></script>
+    <script src="js/nav.js" defer></script>
     <script src="js/touches.js" defer></script>
-    <script src="js/theme.js"></script>
-    <script src="js/reveal.js"></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/reveal.js" defer></script>
     <!-- Privacy-friendly analytics (Umami) — cookieless, deferred, no-op until configured. See README. -->
     <script src="js/analytics.js" defer></script>
   </body>

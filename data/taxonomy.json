@@ -32,12 +32,15 @@
     "how-starlink-works",
     "ai-basics",
     "stablecoins",
-    "mortgage-rates"
+    "mortgage-rates",
+    "where-the-money-goes"
   ],
   "_popular": [
     "rockets",
     "inflation",
     "stablecoins",
+    "valuation",
+    "margins",
     "robots",
     "mortgages",
     "deepfakes",
@@ -46,6 +49,7 @@
   ],
   "_questions": [
     "Why is everything so expensive?",
+    "Where does my Uber fare go?",
     "Can I trust AI answers?",
     "How does a rocket land?",
     "Who keeps the interest on a stablecoin?"
@@ -862,7 +866,10 @@
     },
     "where-the-money-goes": {
       "sub": "Profit & cash",
-      "tags": [],
+      "tags": [
+        "start-here",
+        "your-money"
+      ],
       "aka": [
         "Money Talk",
         "valuation",

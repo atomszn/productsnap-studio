@@ -30,9 +30,13 @@
     home: ["mortgage", "house", "housing"], house: ["mortgage", "home", "housing"], housing: ["mortgage", "home"],
     debt: ["deficit", "interest"], deficit: ["debt"], inflation: ["prices", "expensive", "cpi"],
     driving: ["robot", "physical"], car: ["robot", "physical"], cars: ["robot", "physical"],
-    yen: ["japan"], japan: ["yen"], bank: ["banks", "deposits"], scam: ["deepfake", "fraud"], fake: ["deepfake", "scam"]
+    yen: ["japan"], japan: ["yen"], bank: ["banks", "deposits"], scam: ["deepfake", "fraud"], fake: ["deepfake", "scam"],
+    profit: ["margin", "margins", "revenue", "cash"], revenue: ["profit", "margin", "margins"], margin: ["margins", "profit", "revenue"], margins: ["margin", "profit", "revenue"],
+    valuation: ["multiple", "multiples", "ipo", "pe", "market cap"], earnings: ["profit", "pe", "margin"], stock: ["stocks", "market cap", "valuation", "pe"], stocks: ["stock", "market cap", "valuation"],
+    ipo: ["valuation", "dilution", "runway"], ebitda: ["profit", "cash", "margin"], cashflow: ["cash", "profit"], burn: ["runway", "valuation"], runway: ["burn", "valuation"],
+    dilution: ["valuation", "ipo"], multiple: ["multiples", "valuation", "pe"], multiples: ["multiple", "valuation", "pe"], pe: ["valuation", "earnings", "multiple"]
   };
-  var HINTS = ["try \u201crockets\u201d", "try \u201cinflation\u201d", "try \u201cdeepfakes\u201d", "try \u201cstablecoins\u201d", "try \u201cStarlink\u201d", "try \u201cmortgages\u201d"];
+  var HINTS = ["try \u201crockets\u201d", "try \u201cvaluation\u201d", "try \u201cinflation\u201d", "try \u201cmargins\u201d", "try \u201cdeepfakes\u201d", "try \u201cstablecoins\u201d", "try \u201cStarlink\u201d", "try \u201cmortgages\u201d"];
   var STOP = ["the", "and", "are", "why", "what", "how", "does", "for", "with", "who", "can", "this", "that", "your", "you", "about", "into", "from", "is", "a", "an", "of", "to", "in", "on", "so", "do", "my", "me", "it"];
   var $ = function (id) { return document.getElementById(id); };
   var lib = null, query = "", libSlug = "", tSub = "All", tSort = "suggested";
@@ -141,7 +145,7 @@
      Typos are fixed ONLY against that real vocabulary, and the fix is shown ("Did you mean rocket?").
      The OCR'd words on the drawn pages count only on an exact (or long-prefix) match, never fuzzily,
      so "rocket" can no longer find "pocket", or "elon" find a misread "clon". */
-  function norm(s) { return (s || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 -]+/g, " "); }
+  function norm(s) { return (s || "").toLowerCase().replace(/\bp\s*\/\s*e\b/g, "pe").replace(/[’']/g, "").replace(/[^a-z0-9 -]+/g, " "); }
   function stem(w) { return w.length > 4 ? w.replace(/(ies)$/, "y").replace(/(ing|ers|ed|es|s)$/, "") : w; }
   function words(s) { return norm(s).split(/[\s-]+/).filter(function (w) { return w.length > 1 && STOP.indexOf(w) < 0; }); }
   function dist(a, b, max) { // optimal-string-alignment distance, gives up above max
@@ -249,7 +253,7 @@
   function decorate(a, b) {
     a.href = "#book/" + b.id + "/1"; a.dataset.topic = b.topic; a.dataset.id = b.id;
     a.removeAttribute("aria-label"); var sr = a.querySelector(".sr-desc") || el("span", "sr-only sr-desc");
-    sr.textContent = " \u2014 " + tagline(b) + ". " + b.topic + ". " + np(b) + " pages, about " + mins(b) + ". " + readText(b) + (isFresh(b) ? ". New." : ""); a.appendChild(sr);
+    sr.textContent = " \u2014 " + tagline(b) + ". " + b.topic + ". " + np(b) + " pages, about " + mins(b) + ". " + readText(b) + (isFresh(b) ? ". New." : "") + (b.story ? " Includes interactive story mode." : ""); a.appendChild(sr);
     if ((opens[b.id] || 0) >= 3) a.classList.add("is-lean");
     a.addEventListener("click", pullOut);
     a.addEventListener("keydown", function (e) { if (e.key === " " && !e.repeat) { e.preventDefault(); a.click(); } });
@@ -294,7 +298,9 @@
     c.setAttribute("aria-hidden", "true");
     var top = el("span", "cv-top"), tk = el("span", "cv-topic", TOP[b.topic].short); if (opt.step) tk.insertBefore(el("span", "cv-step", String(opt.step)), tk.firstChild); top.appendChild(tk); top.appendChild(el("span", "cv-title", b.title)); if (b.vol) top.appendChild(el("span", "cv-vol", "Vol. " + b.vol)); c.appendChild(top);
     var art = el("span", "cv-art"); var im = el("img"); im.src = b.thumb; im.alt = ""; im.width = b.tw; im.height = b.th; im.loading = opt.eager ? "eager" : "lazy"; if (opt.eager) im.setAttribute("fetchpriority", "high"); im.decoding = "async"; art.appendChild(im);
-    art.appendChild(el("span", "cv-min", mins(b))); c.appendChild(art);
+    art.appendChild(el("span", "cv-min", mins(b)));
+    if (b.story && b.story.href && !opt.small) art.appendChild(el("span", "cv-story", "\u25b6 Story"));
+    c.appendChild(art);
     if (!opt.small) c.appendChild(el("span", "cv-tag", tagline(b)));
     if (isDone(b)) c.appendChild(el("span", "cv-state is-read", "\u2713 Read"));
     else if (isFresh(b)) c.appendChild(el("span", "cv-state is-new", "New"));
@@ -326,6 +332,7 @@
     var body = el("span", "sp-body cloth");
     body.appendChild(el("span", "sp-topic", TOP[b.topic].short));
     body.appendChild(el("span", "sp-title", b.title));
+    if (b.story && b.story.href) body.appendChild(el("span", "sp-story", "\u25b6"));
     body.appendChild(el("span", "sp-vol", b.vol ? ("Vol. " + b.vol) : mins(b)));
     body.appendChild(ticks(b, "sp-prog"));
     if (savedFor(b).length) { var mk = el("span", "sp-mark"); mk.setAttribute("aria-hidden", "true"); body.appendChild(mk); }
@@ -346,6 +353,7 @@
     card.appendChild(el("span", "tp-meta", TOP[b.topic].name + " · " + np(b) + " pages · " + mins(b)));
     card.appendChild(el("span", "tp-tag", tagline(b)));
     card.appendChild(el("span", "tp-read", readText(b)));
+    if (b.story && b.story.href) card.appendChild(el("span", "tp-story", "\u25b6 Includes interactive story mode" + (b.story.sub ? " (" + b.story.sub + ")" : "")));
     var bm = savedFor(b); if (bm.length) card.appendChild(el("span", "bk-bm", "Saved · p." + bm.join(", ")));
     tipEl.appendChild(card); tipEl.appendChild(el("i", "tp-notch"));
     tipEl.className = "sp-tip " + tcls(b.topic);
@@ -462,7 +470,7 @@
       var upd = function () { var max = sc.scrollWidth - sc.clientWidth; r.classList.toggle("can-l", sc.scrollLeft > 4); r.classList.toggle("can-r", sc.scrollLeft < max - 4); };
       sc.addEventListener("scroll", function () { requestAnimationFrame(upd); }, { passive: true }); upd(); setTimeout(upd, 300);
       if (window.ResizeObserver) { var ro = new ResizeObserver(function () { requestAnimationFrame(upd); }); ro.observe(sc); if (sc.firstElementChild) ro.observe(sc.firstElementChild); }
-      addEventListener("load", upd);
+      if (document.readyState !== "complete") addEventListener("load", upd, { once: true });
       var by = function (d) { sc.scrollBy({ left: d * Math.max(160, sc.clientWidth * .8), behavior: reduce() ? "auto" : "smooth" }); };
       pv.onclick = function () { by(-1); }; nx.onclick = function () { by(1); };
       sc.addEventListener("keydown", function (e) {
@@ -499,9 +507,10 @@
     piggy: '<svg viewBox="0 0 80 60"><path class="dc-pig" d="M12 32c0-13 13-22 29-22 13 0 23 6 27 14h5v12h-4c-2 4-5 7-9 9l-2 11h-8l-1-7H32l-1 7h-8l-3-11c-5-3-8-7-8-13z"/><path d="M50 13l5-8 4 10M34 15h12M12 30c-6 1-9-4-5-7"/><circle cx="60" cy="25" r="1.4" fill="currentColor"/><path d="M71 28v4" stroke-opacity=".6"/></svg>',
     coins: '<svg viewBox="0 0 74 60"><path class="dc-coin" d="M4 58V33h24v25zM32 58V17h24v41z"/><ellipse class="dc-coin" cx="16" cy="33" rx="12" ry="3.5"/><ellipse class="dc-coin" cx="44" cy="17" rx="12" ry="3.5"/><path d="M4 41h24M4 49h24M32 25h24M32 33h24M32 41h24M32 49h24" stroke-opacity=".5"/><ellipse class="dc-coin" cx="65" cy="55" rx="8" ry="3"/></svg>',
     robot: '<svg viewBox="0 0 60 84"><path d="M30 16V8"/><circle cx="30" cy="6" r="2.5"/><rect class="dc-bot" x="14" y="16" width="32" height="24" rx="6"/><circle cx="23" cy="28" r="2.4"/><circle cx="37" cy="28" r="2.4"/><path d="M25 35h10"/><rect class="dc-bot" x="18" y="44" width="24" height="26" rx="4"/><path d="M18 50l-8 10M42 50l8 10M24 70v12M36 70v12M20 82h8M32 82h8"/></svg>',
+    receipt: '<svg viewBox="0 0 54 88"><path class="dc-rcpt" d="M8 6h38v76l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-3 4z"/><path d="M15 20h24M15 30h18M15 40h24M15 50h14M15 62h24" stroke-opacity=".6"/><path d="M33 66l3 3 6-7" stroke-width="2"/></svg>',
     pin: '<svg viewBox="0 0 80 40"><path d="M40 4L6 39M40 4l34 35" stroke-width="1" stroke-opacity=".7"/><circle cx="40" cy="4" r="3.2" fill="#c4544a"/></svg>'
   };
-  var TOPIC_PROP = { "frontier-tech": "rocket", fintech: "piggy", macro: "coins", ai: "robot" };
+  var TOPIC_PROP = { "frontier-tech": "rocket", fintech: "piggy", macro: "coins", ai: "robot", "money-talk": "receipt" };
   var QUOTES = { /* Kumar's lines only, verbatim */
     "frontier-tech": ["Space travel. Still no legroom."],
     ai: ["Artificial intelligence. Natural confusion."],
@@ -848,6 +857,7 @@
     }
     var row = el("div", "end-actions");
     if (n) { var open1 = el("a", "g-go", "Open book \u2192"); open1.href = "#book/" + n.id + "/1"; open1.setAttribute("aria-label", "Open " + n.title); row.appendChild(open1); }
+    if (b.story && b.story.href) { var st = el("a", "linkbtn end-story", "\u25b6 " + (b.story.label || "See it as a story")); st.href = b.story.href; row.appendChild(st); }
     var back = el("button", "linkbtn end-shelf", backTo().long); back.type = "button"; back.onclick = close; row.appendChild(back);
     col.appendChild(row); nx.appendChild(col); d.appendChild(nx);
     var pr = pairsNode(b, n); if (pr) d.appendChild(pr);
@@ -1304,8 +1314,12 @@
         return;
       }
       if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-      if (!$("zoom").hidden) { if (e.key === "Escape" || e.key === "z" || e.key === "Z") { e.preventDefault(); unzoom(); } return; }
-      if (!cur) { if (e.key === "/") { e.preventDefault(); $("ask-input").focus(); } return; }
+      if (!$("zoom").hidden) {
+        if (e.key === "Escape" || e.key === "z" || e.key === "Z") { e.preventDefault(); unzoom(); }
+        else if (e.key === "Tab") { e.preventDefault(); $("zoom-x").focus(); }
+        return;
+      }
+      if (!cur) return;
       if (e.key === "ArrowRight") turn(1);
       else if (e.key === "ArrowLeft") turn(-1);
       else if (e.key === "Home") { e.preventDefault(); go(0); }
@@ -1314,9 +1328,8 @@
       else if ((e.key === "z" || e.key === "Z") && idx > 0 && idx < pages(cur).length) zoom(cur.pages[idx - 1], cur);
       else if (e.key === "b" || e.key === "B") $("rd-bm").click();
       else if (e.key === "a" || e.key === "A") { e.preventDefault(); toggleAsk(); }
-      else if (e.key === "Escape" && !$("rd-askp").hidden) { toggleAsk(false); }
-      else if (e.key === "Tab") { // keep focus inside the reader
-        var f = [].slice.call($("reader").querySelectorAll("button:not([disabled]),a[href]")).filter(function (x) { return x.offsetParent; });
+      else if (e.key === "Tab") { // keep focus inside the reader (including summary & Ask input)
+        var f = [].slice.call($("reader").querySelectorAll("button:not([disabled]),a[href],summary,input:not([disabled])")).filter(function (x) { return x.offsetParent; });
         if (!f.length) return; var a = f[0], z = f[f.length - 1];
         if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
       }
@@ -1348,6 +1361,20 @@
     });
     window.addEventListener("hashchange", route);
     window.addEventListener("popstate", function (e) { if (e.state && e.state.pulseShelf) route(); });
+    var rt = 0;
+    window.addEventListener("resize", function () {
+      if (!cur) return;
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        if (!cur) return;
+        var tb = $("rd-take");
+        if (tb && cur.pages && cur.pages.some(function (q) { return q.takeaway; }) && tb.dataset.book !== cur.id + "@" + innerWidth + "x" + innerHeight) {
+          var pg = idx > 0 && idx <= cur.pages.length ? cur.pages[idx - 1] : null;
+          reserveTake._done = false;
+          reserveTake(cur, pg && pg.takeaway);
+        }
+      }, 150);
+    }, { passive: true });
   }
   /* the full books (pages, recaps, sources, page words) load after the shelf has painted */
   var fullP = null;

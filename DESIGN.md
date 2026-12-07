@@ -23,6 +23,7 @@ colors:
   cloth-fintech: "#683296"
   cloth-macro: "#3a6e35"
   cloth-frontier: "#7d5309"
+  cloth-money-talk: "#145256"
   on-cloth: "#fbf5e8"           # cover + spine text
   new-pill: "#bf4579"           # New badge background (light), white text
   on-new-pill: "#ffffff"
@@ -42,10 +43,12 @@ colors:
   fintech-dark: "#b779d8"
   macro-dark: "#8fd08a"
   frontier-dark: "#e3b45a"
+  money-talk-dark: "#7ec9c4"
   cloth-ai-dark: "#33497a"
   cloth-fintech-dark: "#7c45ae"
   cloth-macro-dark: "#3d7637"
   cloth-frontier-dark: "#8a5c0e"
+  cloth-money-talk-dark: "#1d6c71"
   new-pill-dark: "#f08bb5"      # dark text #1c1916 on it
   on-new-pill-dark: "#1c1916"
   pen-dark: "#ff9a85"
@@ -180,7 +183,7 @@ components:
 
 # Pulse: a sketchbook library
 
-A warm, hand-drawn bookshelf at golden hour: cloth-bound books in navy, plum and green lean on a wooden plank, and each one opens into a picture-led story you can finish on the bus and explain to a friend.
+A warm, hand-drawn bookshelf at golden hour: cloth-bound books in amber, navy, plum, green and teal lean on a wooden plank, and each one opens into a picture-led story you can finish on the bus and explain to a friend.
 
 ## Principles, in priority order
 
@@ -197,7 +200,7 @@ Reader in mind: a curious high-schooler in any country (India, Australia, the UK
 Pulse is a library of short illustrated explainer "books" (8 to 10 cards each). The site chrome is a quiet sketchbook: paper, ink, hand lettering and cloth covers. The **books** are where the colour, style and surprise live. The chrome stays calm and consistent, so each book can be bold and different.
 
 The journey, start to finish (every step must work in light and dark at 375/390/430 widths):
-1. **Land:** the shelf follows the device theme on first visit. A short hero ("Small books for big shifts."), then a sticky search bar with topic chips. Below it: "Continue reading" (only when a book is half-read), **"New to Pulse? Start here"** (one easy book per shelf, numbered 1–4 in shelf order: How Starlink Works, AI Basics, Stablecoins, Why Your Mortgage Moves), **"New this week"**, then one swipe row per topic, in shelf order.
+1. **Land:** the shelf follows the device theme on first visit. A short hero ("Small books for big shifts."), then a sticky search bar with topic chips. Below it: "Continue reading" (only when a book is half-read), **"New to Pulse? Start here"** (one easy book per shelf, numbered 1–5 in shelf order: How Starlink Works, AI Basics, Stablecoins, Why Your Mortgage Moves, Where the Money Goes), **"New this week"**, then one swipe row per topic, in shelf order.
 2. **Choose:** swipe a topic row, tap "See all" for the topic page (sub-chips, Suggested/Newest/Shortest, a Hide-read switch), or search, which lands on the best page. Empty search always offers a way out.
 3. **Open:** the book opens with a morph (a simple fade under reduced motion) onto a gist page: title, 3-line gist and a Go button.
 4. **Read:** one card per page, with a takeaway caption under the card (never drawn on it), page dots, prev/next arrows that never cover the card, and "Scroll for more ↓" where a card runs long. Long takeaways are capped so a standard 1600×2400 card still fits at phone height (375/390/430); leftover lines scroll inside the box. The reserved box keeps page sizes consistent within a book, including on pages with no takeaway.
@@ -217,8 +220,6 @@ Five topics, **in this order everywhere** (rows, chips, Start here, See all, Nex
 - **Pink is only for the New badge:** "New" marks only the latest batch (books added within 2 days of the newest addition, at most 10 days old, **max 6**), and disappears once you've opened the book. #bf4579 with white text in light (4.84:1), #f08bb5 with #1c1916 text in dark (7.55:1). The #e0679a `--new` tint is used only for its glow ring.
 
 Measured contrast (WCAG ratio; light / dark):
-| Use | AI | Fintech | Macro |
-|---|---|---|---|
 | Use | AI | Fintech | Macro | Frontier |
 |---|---|---|---|---|
 | Topic text on paper | 9.21 / 7.16 | 6.23 / 5.62 | 4.90 / 9.63 | 5.44 / 9.12 |

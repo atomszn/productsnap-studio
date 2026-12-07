@@ -42,7 +42,10 @@
     "how-electric-cars-work": ["#F3F1EB", "#DB998C", "#DAC190"],
     "how-humanoid-robots-work": ["#EEEFF0", "#E2A58C", "#86A3DA"],
     "nuclear-for-ai": ["#F3F1E7", "#E2AE87", "#8FC5D1"],
-    "ai-compute": ["#F2F2EB", "#C6CB9A", "#D98770"]
+    "ai-compute": ["#F2F2EB", "#C6CB9A", "#D98770"],
+    "where-the-money-goes": ["#FBF8EE", "#1F7A55", "#C48F2D", "rules"],
+    "priced-before-profit": ["#F7F3EA", "#165A5E", "#C87D3A", "rules"],
+    "same-price-different-story": ["#F6F3EC", "#165A5E", "#B23A2E", "rules"]
   };
   var NAMED = {
     cream: "#F7F1E1", peach: "#F6D3B4", orange: "#E07A2F", teal: "#1E8264",
@@ -207,7 +210,7 @@
     var spec = book.palette ? parsePalette(book.palette) : null;
     if (!spec && ART[book.id]) {
       var a = ART[book.id];
-      spec = { paper: a[0], ink: a[1], wash: a[2] || a[1], kind: "fiber" };
+      spec = { paper: a[0], ink: a[1], wash: a[2] || a[1], kind: a[3] || "fiber" };
     }
     if (!spec) return null;
     var sheet = calm(spec.paper);

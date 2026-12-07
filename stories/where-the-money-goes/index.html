@@ -5,7 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Where the Money Goes: Uber's fare, in 8 steps</title>
-<script>document.documentElement.className+=" js"</script>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('psnap-theme');
+      if (t !== 'dark' && t !== 'light') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    document.documentElement.className += " js";
+  })();
+</script>
 <style>@font-face{font-family:"Plex Sans";src:url(assets/plex-sans.woff2) format("woff2");font-weight:100 700;font-display:swap}
 @font-face{font-family:"Archivo Black";src:url(assets/archivo-black.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Plex Mono";src:url(assets/plex-mono.woff) format("woff");font-weight:400;font-display:swap}
@@ -18,7 +29,14 @@
   --bill:#BBD9C5; --billedge:#4F8566; --restbill:#D5D9D2; --restedge:#7A857D;
   --coin:#E8B93C; --coinedge:#9C7410; --hd:62px;
 }
-@media (prefers-color-scheme:dark){:root{
+:root[data-theme="dark"]{
+  --bg:#14181B; --card:#1D2327; --ink:#EDEAE1; --soft:#B7BEBA; --rule:#34403B; --frame:#8FA398;
+  --green:#5CC596; --greent:#1E4234; --red:#FF8F80; --redt:#43262A; --redt2:#391F23;
+  --sticky:#3F3A22; --soil:#2A2620; --glass:#1A2326;
+  --bill:#2F5B46; --billedge:#8CC9A8; --restbill:#33403A; --restedge:#8A988F;
+  --coin:#E8B93C; --coinedge:#F5D27A;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#14181B; --card:#1D2327; --ink:#EDEAE1; --soft:#B7BEBA; --rule:#34403B; --frame:#8FA398;
   --green:#5CC596; --greent:#1E4234; --red:#FF8F80; --redt:#43262A; --redt2:#391F23;
   --sticky:#3F3A22; --soil:#2A2620; --glass:#1A2326;

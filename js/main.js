@@ -288,6 +288,7 @@
         if (!books.length) throw new Error("no books");
         const b = books.slice().sort((x, y) => (y.updated || y.added).localeCompare(x.updated || x.added) || (y.added_at || "").localeCompare(x.added_at || ""))[0];
         titleEl.textContent = b.title;
+        if (titleEl.tagName === "A") titleEl.href = "pulse.html#book/" + b.id + "/1";
         lineEl.textContent = b.blurb;
         const counts = {};
         books.forEach((x) => { counts[x.topic] = (counts[x.topic] || 0) + 1; });

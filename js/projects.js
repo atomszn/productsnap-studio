@@ -1,6 +1,6 @@
-/* One-time sheen on "Things I've built" cards as they first scroll into view. */
+/* One-time sheen on "Things I've built" cards (and the Ticker Terminal bezel) as they first scroll into view. */
 (function () {
-  var cards = document.querySelectorAll(".pj-card");
+  var cards = document.querySelectorAll(".pj-card, .pw-tt");
   if (!cards.length || !("IntersectionObserver" in window)) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var io = new IntersectionObserver(function (es) {

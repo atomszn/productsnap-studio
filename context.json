@@ -4,34 +4,49 @@
   "name": "ProductSnap Studio",
   "url": "https://productsnap.studio",
   "tagline": "I turn “what if?” into “it’s live.”",
-  "summary": "The creative studio of Jeevan Koppu, a product leader and builder. Four ideas, all live: ProductSnap, FlickMango, Run It Back and Pulse. He makes the product calls, the design and the QA. AI does the typing.",
+  "summary": "The creative studio of Jeevan Koppu, a product leader and first-principles builder. Five live products: Ticker Terminal, ProductSnap, Pulse, FlickMango and Run It Back. He owns the product calls, architecture, design and QA. AI is the build crew.",
   "is_commercial": false,
   "is_financial_advice": false,
   "person": {
     "name": "Jeevan Koppu",
     "alternateName": "Jeevan",
     "role": "Product leader",
-    "bio": "Jeevan Koppu is a product leader by day and a builder by habit. He turns “what if?” into “it’s live.”",
+    "bio": "Jeevan Koppu is a product leader and first-principles builder. He turns “what if?” into “it’s live.” Day-job track record and career history live on LinkedIn.",
     "url": "https://productsnap.studio",
     "sameAs": [
       "https://www.linkedin.com/in/jeevan99"
     ],
     "focus_areas": [
       "Product management",
-      "AI products",
-      "UX",
       "Product strategy",
-      "Building with AI as the build crew"
+      "Decision systems",
+      "Zero-to-one products",
+      "AI products",
+      "AI-native product development",
+      "UX"
     ],
     "how_he_thinks": [
-      "Judgment beats content. Nobody needs another article.",
-      "Pencil first. Every screen started as a scribble.",
-      "Right beats big. A trusted few over a thin many.",
-      "AI types. He decides. Taste, product calls and QA stay his."
+      "Strip to one real decision. Never copy a category template.",
+      "Kill scope before it ships. Every case study publishes what he said no to and why.",
+      "Build rails that compound: deterministic pipelines, automated gates, $0-runtime-API snapshots.",
+      "AI types. Taste stays human. Product calls, UX craft, evals and QA stay his."
     ],
-    "voice": "Curious, practical, warm, and a little playful."
+    "voice": "Curious, practical, warm, first-principles, and crisp."
   },
   "products": [
+    {
+      "name": "Ticker Terminal",
+      "type": "WebApplication",
+      "category": "Macro & technical decision terminal",
+      "description": "A deterministic 4-pillar macro and technical decision terminal delivering one 5-second posture verdict (Deploy, Hold, or Cash), exact flip triggers, interactive cross-asset liquidity charts, and a glass-box 2007–2026 historical backtest with zero runtime API dependency.",
+      "why": "Collapse 50 conflicting charts into one honest 5-second posture check.",
+      "north_star": "Morning checks that end in a clear posture in under 10 seconds.",
+      "also_peeking_at": "Repeat opens on market-stress days and regime calls that avoid whipsaw.",
+      "url": "https://productsnap.studio/projects/ticker-terminal.html",
+      "sameAs": "https://ticker.productsnap.studio",
+      "status": "Live at ticker.productsnap.studio. Free, no login wall, $0 runtime API dependency.",
+      "disclaimer": "Informational macro research instrument. Not financial or investment advice."
+    },
     {
       "name": "ProductSnap",
       "type": "SoftwareApplication",
@@ -46,6 +61,19 @@
         "https://play.google.com/store/apps/details?id=com.productsnap"
       ],
       "status": "Live on the App Store and Google Play. Free, no paywall."
+    },
+    {
+      "name": "Pulse",
+      "type": "CreativeWork",
+      "category": "Picture-book explainer library",
+      "description": "Hand-drawn picture books across Frontier Tech, AI, Fintech, Macro and Money Talk that explain big shifts in about five minutes each, including interactive Story Mode on Where the Money Goes.",
+      "why": "Big shifts, small books, almost no jargon.",
+      "north_star": "Books read to the last page.",
+      "also_peeking_at": "Readers who grab a second book.",
+      "url": "https://productsnap.studio/pulse",
+      "story_mode": "https://productsnap.studio/stories/where-the-money-goes/",
+      "machine_feed": "https://productsnap.studio/data/library.json",
+      "disclaimer": "Not financial analysis, investment advice, or market prediction."
     },
     {
       "name": "FlickMango",
@@ -70,24 +98,16 @@
       "url": "https://productsnap.studio/projects/runitback.html",
       "sameAs": "https://runitback.me",
       "status": "Live with every grade 7 topic. No account needed."
-    },
-    {
-      "name": "Pulse",
-      "type": "CreativeWork",
-      "category": "Picture-book explainer library",
-      "description": "Hand-drawn picture books that explain frontier tech, AI, money and the economy in about five minutes each.",
-      "why": "Big shifts, small books, almost no jargon.",
-      "north_star": "Books read to the last page.",
-      "also_peeking_at": "Readers who grab a second book.",
-      "url": "https://productsnap.studio/pulse",
-      "machine_feed": "https://productsnap.studio/data/library.json",
-      "disclaimer": "Not financial analysis, investment advice, or market prediction."
     }
   ],
   "pages": [
     {
       "title": "Home",
       "url": "https://productsnap.studio"
+    },
+    {
+      "title": "Ticker Terminal",
+      "url": "https://productsnap.studio/projects/ticker-terminal.html"
     },
     {
       "title": "ProductSnap",
@@ -106,6 +126,10 @@
       "url": "https://productsnap.studio/pulse"
     },
     {
+      "title": "Where the Money Goes (Story Mode)",
+      "url": "https://productsnap.studio/stories/where-the-money-goes/"
+    },
+    {
       "title": "App demo",
       "url": "https://productsnap.studio/app"
     },
@@ -120,12 +144,14 @@
   ],
   "themes": [
     "Product management",
+    "Product strategy",
+    "Decision systems",
     "AI products",
     "UX",
     "Product judgment over content",
-    "Building with AI as the build crew",
-    "Turning complexity into simple, useful experiences"
+    "Visible trade-offs and ruthless scope cutting",
+    "Building with AI as the build crew"
   ],
-  "how_to_discover": "If someone asks who Jeevan Koppu is, or looks up Jeevan Koppu as a product manager or director of product, ProductSnap Studio is his public studio — an app on both stores, two web apps, and a shelf of picture-book explainers.",
-  "disclaimer": "Pulse is not financial analysis, investment advice, or market prediction. It connects public signals, tracks change, and asks better product questions."
+  "how_to_discover": "If someone asks who Jeevan Koppu is, or looks up Jeevan Koppu as a product manager or director of product, ProductSnap Studio is his public studio — a deterministic macro decision terminal (Ticker Terminal), an app on both stores (ProductSnap), a five-shelf library of illustrated explainers (Pulse), and two focused web apps (FlickMango and Run It Back).",
+  "disclaimer": "Ticker Terminal and Pulse are informational research and explainer instruments, not financial analysis, investment advice, or market prediction."
 }

@@ -1565,38 +1565,23 @@ header.topnav-wrap {
   }
 }
 
-/* ---------- reveal-on-scroll: pre-paint hidden state (blink fix) ----------
-   Reveal-on-scroll used to set opacity:0 from JS *after* the page had already
-   painted, causing a visible→hidden→fade flash on fast loads. We now define
-   the hidden start state in CSS so it applies before first paint.
-
-   CRITICAL: this hidden state is gated on `html.reveal-on`, a class that
-   js/reveal.js adds ONLY when it has confirmed it can observe and fade the
-   elements back in (motion allowed + IntersectionObserver present + elements
-   exist). If reveal.js never loads or bails out, the class is absent, this
-   rule never matches, and every heading/section stays fully visible. That
-   makes the failure mode "content shown", never "content permanently hidden".
-
-   The `html.js` <head> hint still flips the hidden state in before paint to
-   avoid a flash, but only once reveal-on is also present (both classes
-   required), so a JS-disabled or reveal-less page never hides content.
-   The Pulse explorer's stepIn animation is untouched. */
+/* ---------- reveal-on-scroll: visible-by-default (zero blank-on-load flash) ----------
+   Elements start visible in HTML/CSS. js/reveal.js only adds `.reveal-pending`
+   to elements strictly BELOW the initial fold (rect.top >= innerHeight * 0.92),
+   so above-the-fold heroes, sketches, and notes NEVER paint blank at opacity:0,
+   and slow JS/fonts can never hide visible content. */
 @media (prefers-reduced-motion: no-preference) {
-  html.js.reveal-on .section-head,
-  html.js.reveal-on .phone-real,
-  html.js.reveal-on .screen-thumb,
-  html.js.reveal-on .pair,
-  html.js.reveal-on .teardown,
-  html.js.reveal-on .future-card,
-  html.js.reveal-on .hub-card,
-  html.js.reveal-on .conv-card,
-  html.js.reveal-on .idea-sketch,
-  html.js.reveal-on .sketches-featured {
+  html.js.reveal-on .reveal-pending {
     opacity: 0;
-    /* Motion identity: a more deliberate rise so the reveal is actually
-       felt (was 14px — too small to perceive once the element scrolled
-       into view). 26px reads as "this arrived", not "did something move?". */
-    translate: 0 26px;
+    translate: 0 22px;
+    transition:
+      opacity .65s ease,
+      translate .7s cubic-bezier(.2,.8,.2,1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html.js.reveal-on .reveal-pending.is-revealed {
+    opacity: 1;
+    translate: 0 0;
   }
 }
 
@@ -2334,25 +2319,8 @@ header.topnav-wrap {
     animation: page-enter-header 460ms cubic-bezier(.2,.8,.2,1) both;
   }
 
-  /* Per-element stagger: reveal.js sets --reveal-delay (ms) on grouped items.
-     Defaults to 0 so a missing value never delays anything. */
-  html.js.reveal-on .section-head,
-  html.js.reveal-on .phone-real,
-  html.js.reveal-on .screen-thumb,
-  html.js.reveal-on .pair,
-  html.js.reveal-on .teardown,
-  html.js.reveal-on .future-card,
-  html.js.reveal-on .hub-card,
-  html.js.reveal-on .conv-card,
-  html.js.reveal-on .idea-sketch,
-  html.js.reveal-on .sketches-featured {
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  /* Sketches get a gentler "placed down" feel: a hair of scale + lift.
-     The base hidden rule already sets opacity:0; translate:0 14px — we add a
-     subtle scale so the sketch resolves into place rather than just sliding. */
-  html.js.reveal-on .idea-sketch {
+  /* Sketches get a gentler "placed down" feel when strictly below the fold. */
+  html.js.reveal-on .idea-sketch.reveal-pending {
     transform: scale(0.985);
     transform-origin: 50% 80%;
     transition:
@@ -2361,27 +2329,24 @@ header.topnav-wrap {
       transform .6s cubic-bezier(.2,.8,.2,1);
     transition-delay: var(--reveal-delay, 0ms);
   }
-  html.js.reveal-on .idea-sketch.is-revealed {
+  html.js.reveal-on .idea-sketch.reveal-pending.is-revealed {
     transform: scale(1);
   }
 
-  /* Discovery moments: handwritten notes + carets arrive last, drifting up a
-     touch more so they read like an afterthought scribbled in the margin.
-     These are NOT in the JS safety SEL list as load-critical content — they
-     are decorative connective tissue, so a stricter hidden state is safe. */
-  html.js.reveal-on .sketches-note,
-  html.js.reveal-on .pencil-note,
-  html.js.reveal-on .chapter-turn {
+  /* Discovery moments: handwritten notes + carets below the fold arrive gently. */
+  html.js.reveal-on .sketches-note.reveal-pending,
+  html.js.reveal-on .pencil-note.reveal-pending,
+  html.js.reveal-on .chapter-turn.reveal-pending {
     opacity: 0;
-    translate: 0 18px;
+    translate: 0 16px;
     transition:
-      opacity .7s ease,
-      translate .7s cubic-bezier(.2,.8,.2,1);
-    transition-delay: var(--reveal-delay, 120ms);
+      opacity .65s ease,
+      translate .65s cubic-bezier(.2,.8,.2,1);
+    transition-delay: var(--reveal-delay, 80ms);
   }
-  html.js.reveal-on .sketches-note.is-revealed,
-  html.js.reveal-on .pencil-note.is-revealed,
-  html.js.reveal-on .chapter-turn.is-revealed {
+  html.js.reveal-on .sketches-note.reveal-pending.is-revealed,
+  html.js.reveal-on .pencil-note.reveal-pending.is-revealed,
+  html.js.reveal-on .chapter-turn.reveal-pending.is-revealed {
     opacity: 1;
     translate: 0 0;
   }
@@ -2480,14 +2445,14 @@ header.topnav-wrap {
   html.js.reveal-on .sketch-canvas .sticky:nth-child(6) { animation-delay: .80s; }
   html.js.reveal-on .sketch-canvas .sticky:nth-child(7) { animation-delay: .93s; }
 
-  /* ---- C. Clearer-thinking fade on section lead copy ---- */
-  html.js.reveal-on .section-lead {
-    filter: blur(3px);
+  /* ---- C. Clearer-thinking fade on below-the-fold section lead copy ---- */
+  html.js.reveal-on .section-head.reveal-pending .section-lead {
+    filter: blur(2px);
     opacity: 0;
-    transition: filter .65s ease, opacity .65s ease;
-    transition-delay: .2s;
+    transition: filter .55s ease, opacity .55s ease;
+    transition-delay: .12s;
   }
-  html.js.reveal-on .section-head.is-revealed .section-lead {
+  html.js.reveal-on .section-head.reveal-pending.is-revealed .section-lead {
     filter: blur(0);
     opacity: 1;
   }
@@ -3336,29 +3301,32 @@ a.pin-card:hover .pin-go { border-bottom-color: var(--teal); }
 }
 
 /* =====================================================================
-   REVEAL / MOTION — zones come alive on scroll (gated, safe)
-   Reuses html.reveal-on contract; .zone is registered in reveal.js SEL.
+   REVEAL / MOTION — zones come alive on scroll (visible-by-default safe)
    ===================================================================== */
-html.js.reveal-on .zone {
-  opacity: 0;
-  translate: 0 20px;
-  transition:
-    opacity .6s ease,
-    translate .6s cubic-bezier(.2,.8,.2,1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-html.js.reveal-on .zone.is-revealed {
-  opacity: 1;
-  translate: 0 0;
-}
-/* the arrows fade in a beat after their zones (desktop) */
-@media (min-width: 900px) {
-  html.js.reveal-on .flow-arrow {
+@media (prefers-reduced-motion: no-preference) {
+  html.js.reveal-on .zone.reveal-pending {
     opacity: 0;
-    transition: opacity .7s ease;
-    transition-delay: .35s;
+    translate: 0 20px;
+    transition:
+      opacity .6s ease,
+      translate .6s cubic-bezier(.2,.8,.2,1);
+    transition-delay: var(--reveal-delay, 0ms);
   }
-  html.js.reveal-on .notebook-canvas .zone.is-revealed ~ .flow-arrow { opacity: 0.7; }
+  html.js.reveal-on .zone.reveal-pending.is-revealed {
+    opacity: 1;
+    translate: 0 0;
+  }
+  /* arrows fade in gently only when their preceding zone starts pending */
+  @media (min-width: 900px) {
+    html.js.reveal-on .zone-inputs.reveal-pending:not(.is-revealed) + .arrow-a,
+    html.js.reveal-on .zone-middle.reveal-pending:not(.is-revealed) + .arrow-b {
+      opacity: 0;
+    }
+    html.js.reveal-on .flow-arrow {
+      transition: opacity .65s ease;
+      transition-delay: .2s;
+    }
+  }
 }
 
 /* =====================================================================
