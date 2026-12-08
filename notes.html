@@ -57,7 +57,7 @@
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
 
-    <link rel="stylesheet" href="css/style.css?v=20261207b" />
+    <link rel="stylesheet" href="css/style.css?v=20261207e" />
     <script type="application/ld+json">
 {
       "@context": "https://schema.org",
@@ -81,7 +81,7 @@
       ]
 }
     </script>
-      <link rel="stylesheet" href="css/portfolio.css?v=20261207b" />
+      <link rel="stylesheet" href="css/portfolio.css?v=20261207e" />
   </head>
   <body class="page-notes">
     <!-- Paper texture background -->
@@ -280,8 +280,12 @@
             <p class="ink-note ink-2">if I have to explain it three times, the design is wrong</p>
 
             <!-- ATOM — quietly here, in the experiments mess, where the late nights happened -->
-            <figure class="atom-corner atom-inline">
-              <img src="assets/atom.png" alt="Atom, a black Labrador, resting among sketches, a notebook, a coffee mug and a pencil during a late-night build" width="760" height="456" loading="lazy" decoding="async" />
+            <figure class="atom-corner atom-inline" data-atom-interactive>
+              <button type="button" class="atom-tap" aria-label="Tap Atom for a handwritten build note">
+                <img src="assets/atom.png" alt="Atom, a black Labrador, resting among sketches, a notebook, a coffee mug and a pencil during a late-night build" width="760" height="456" loading="lazy" decoding="async" />
+                <span class="atom-tap-cue" aria-hidden="true">tap Atom &#x1f43e;</span>
+              </button>
+              <span class="atom-stamp" role="status" aria-live="polite" hidden></span>
               <figcaption class="atom-note pencil-note">
                 <span class="caret">↳</span> My human changed this idea twelve times tonight. I don't get it. I'm still here.
                 <span class="atom-sub">— Atom, chief morale officer</span>
@@ -400,12 +404,12 @@
           ProductSnap Studio
         </span>
         <span class="foot-meta">a living notebook</span>
-        <span class="foot-hand">built by Jeevan · made by hand, mostly</span>
+        <span class="foot-hand">built by Jeevan · made by hand, mostly <span class="foot-paw" aria-hidden="true">🐾</span></span>
       </div>
     </footer>
 
     <script src="js/nav.js" defer></script>
-    <script src="js/touches.js?v=20261207b" defer></script>
+    <script src="js/touches.js?v=20261207e" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/reveal.js?v=20261207b" defer></script>
     <!-- Privacy-friendly analytics (Umami) — cookieless, deferred, no-op until configured. See README. -->

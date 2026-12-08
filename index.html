@@ -68,7 +68,7 @@
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
 
-    <link rel="stylesheet" href="css/style.css?v=20261207b" />
+    <link rel="stylesheet" href="css/style.css?v=20261207e" />
     <link rel="stylesheet" href="css/projects.css?v=20261207b" />
     <script type="application/ld+json">
 {
@@ -188,7 +188,7 @@
   ]
 }
     </script>
-      <link rel="stylesheet" href="css/portfolio.css?v=20261207b" />
+      <link rel="stylesheet" href="css/portfolio.css?v=20261207e" />
     <link rel="stylesheet" href="css/season.css?v=20261207c" />
     <script src="js/season.js?v=20261207b"></script>
   </head>
@@ -373,11 +373,18 @@
               <p class="pw-type"><span class="pj-badge pj-tt"><svg class="pj-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 12l4.5-3.5"/><path d="M12 4v2M20 12h-2M4 12h2"/></svg></span>Decision terminal &middot; web app</p>
               <h3 class="pw-name" id="pw-tt"><a href="projects/ticker-terminal.html">Ticker Terminal</a></h3>
               <p class="pw-idea"><span>What if macro &amp; technical noise collapsed into one honest 5-second posture verdict?</span></p>
-              <div class="pw-tt-specs" aria-label="System highlights">
-                <div class="pw-tt-spec">
-                  <b>Verdict</b>
-                  <span class="pw-tt-pills"><span class="pw-tt-p is-d">Deploy</span><span class="pw-tt-p is-h">Hold</span><span class="pw-tt-p is-c">Cash</span></span>
+              <div class="demo-box demo-tt" data-demo="tt" data-regime="hold" aria-label="Try Ticker Terminal posture states">
+                <div class="demo-tt-top">
+                  <span class="demo-tt-k"><span class="demo-tt-led" aria-hidden="true"></span>Try posture</span>
+                  <div class="demo-tt-btns" role="group" aria-label="Select posture regime">
+                    <button type="button" class="demo-tt-btn is-d" data-tt-pick="deploy" aria-pressed="false">Deploy</button>
+                    <button type="button" class="demo-tt-btn is-h" data-tt-pick="hold" aria-pressed="true">Hold</button>
+                    <button type="button" class="demo-tt-btn is-c" data-tt-pick="cash" aria-pressed="false">Cash</button>
+                  </div>
                 </div>
+                <p class="demo-tt-read" aria-live="polite"><b>Health 40&ndash;64</b> &middot; Core stocks + cash buffer. 4-pt hysteresis stops daily whipsaw.</p>
+              </div>
+              <div class="pw-tt-specs" aria-label="System highlights">
                 <div class="pw-tt-spec">
                   <b>Engine</b>
                   <span>4 pillars &middot; 4-pt hysteresis &middot; 17 feeds &middot; $0 API</span>
@@ -414,6 +421,21 @@
               <p class="pw-type"><span class="pj-badge pj-ps"><svg class="pj-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20V19H4z"/><circle cx="12" cy="13.5" r="3.4"/></svg></span>Mobile app &middot; iOS + Android</p>
               <h3 class="pw-name" id="pw-ps"><a href="projects/productsnap.html">ProductSnap</a></h3>
               <p class="pw-idea"><span>What if product judgment could be trained like a muscle, one card at a time?</span></p>
+              <div class="demo-box demo-ps" data-demo="ps">
+                <button type="button" class="demo-ps-card" aria-pressed="false">
+                  <span class="demo-ps-top">
+                    <span class="demo-ps-k">Daily rep &middot; 1 card</span>
+                    <span class="demo-ps-cue" data-ps-cue>Tap to flip &#8635;</span>
+                  </span>
+                  <span class="demo-ps-face is-front" data-ps-front>
+                    Signups jumped 18% this week, but day-7 retention is flat. What do you check first?
+                  </span>
+                  <span class="demo-ps-face is-back" data-ps-back hidden>
+                    <span><b>What it is:</b> Vanity lift vs. cohort retention.</span>
+                    <span><b>Why it matters:</b> Check if new users return on day 7 before celebrating top-of-funnel spikes.</span>
+                  </span>
+                </button>
+              </div>
               <dl class="pw-rows">
                 <div><dt>Made for</dt><dd>PMs who&rsquo;d rather do a quick daily rep than read another article.</dd></div>
                 <div><dt>Right now</dt><dd><span class="pw-live">Live</span> on the App Store and Google Play. Free, no paywall.</dd></div>
@@ -443,6 +465,23 @@
               <p class="pw-type"><span class="pj-badge pj-pulse"><svg class="pj-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12.5h4l2-5 3.2 10 2.2-6 1.3 1h6.3"/></svg></span>Picture books &middot; on this site</p>
               <h3 class="pw-name" id="pw-pulse"><a href="pulse.html">Pulse</a></h3>
               <p class="pw-idea"><span>What if big shifts in tech and money fit in a five-minute picture book?</span></p>
+              <div class="demo-box demo-pulse" data-demo="pulse" aria-label="Peek inside the five Pulse shelves">
+                <div class="demo-shelf" role="group" aria-label="Pull a book spine from each shelf">
+                  <button type="button" class="demo-spine" style="--sc:#7d5309" data-sp-title="How Starlink Works" data-sp-hook="The cell tower moves to the sky — and why low orbit changes the math." data-sp-href="pulse.html#book/how-starlink-works/1" data-sp-min="8 min" aria-pressed="false"><span>Frontier</span></button>
+                  <button type="button" class="demo-spine" style="--sc:#2c3e66" data-sp-title="AI Basics" data-sp-hook="Maths, not magic — how a chatbot turns prompts into next-word bets." data-sp-href="pulse.html#book/ai-basics/1" data-sp-min="5 min" aria-pressed="false"><span>AI</span></button>
+                  <button type="button" class="demo-spine" style="--sc:#683296" data-sp-title="Stablecoins" data-sp-hook="A $1 token that never sleeps — and where the real reserves sit." data-sp-href="pulse.html#book/stablecoins/1" data-sp-min="6 min" aria-pressed="false"><span>Fintech</span></button>
+                  <button type="button" class="demo-spine" style="--sc:#3a6e35" data-sp-title="Why Your Mortgage Moves" data-sp-hook="The bond market moves your home rate weeks before the Fed speaks." data-sp-href="pulse.html#book/mortgage-rates/1" data-sp-min="5 min" aria-pressed="false"><span>Macro</span></button>
+                  <button type="button" class="demo-spine is-pulled" style="--sc:#145256" data-sp-title="Same Price, Different Story" data-sp-hook="Same price tag, four times the profit. Why?" data-sp-href="pulse.html#book/same-price-different-story/1" data-sp-min="6 min" aria-pressed="true"><span>Money</span></button>
+                </div>
+                <div class="demo-plank" aria-hidden="true"></div>
+                <div class="demo-pulse-read" aria-live="polite">
+                  <div class="demo-pulse-copy">
+                    <b data-sp-out-title>Same Price, Different Story</b>
+                    <span data-sp-out-hook>Same price tag, four times the profit. Why?</span>
+                  </div>
+                  <a class="demo-pulse-go" data-sp-out-href href="pulse.html#book/same-price-different-story/1">Read <span data-sp-out-min>6 min</span> &rarr;</a>
+                </div>
+              </div>
               <dl class="pw-rows">
                 <div><dt>Made for</dt><dd>Anyone curious about rockets, AI, stablecoins, or valuation &mdash; minus the jargon.</dd></div>
                 <div><dt>Right now</dt><dd><span class="pw-live">Live</span> right here: Frontier Tech, AI, Fintech, Macro and Money Talk shelves.</dd></div>
@@ -471,6 +510,20 @@
               <p class="pw-type"><span class="pj-badge pj-fm"><svg class="pj-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3.2a1.8 1.8 0 0 0 0 3.6V17H3v-3.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M9 7.5v9" stroke-dasharray="1.6 2.2"/></svg></span>Web app &middot; movie night</p>
               <h3 class="pw-name" id="pw-fm"><a href="projects/flickmango.html">FlickMango</a></h3>
               <p class="pw-idea"><span>What if &ldquo;where can I watch this?&rdquo; had one honest answer for Indian films?</span></p>
+              <div class="demo-box demo-fm" data-demo="fm" aria-label="Try a FlickMango movie-night mood">
+                <div class="demo-fm-chips" role="group" aria-label="Pick a movie mood">
+                  <button type="button" class="demo-fm-chip" data-fm-pick="telugu" aria-pressed="true">90s Telugu</button>
+                  <button type="button" class="demo-fm-chip" data-fm-pick="hindi" aria-pressed="false">Hindi Comedy</button>
+                  <button type="button" class="demo-fm-chip" data-fm-pick="malayalam" aria-pressed="false">Malayalam Thriller</button>
+                </div>
+                <div class="demo-fm-ticket" aria-live="polite">
+                  <div class="demo-fm-head">
+                    <b data-fm-title>Ninne Pelladata</b>
+                    <span class="demo-fm-meta" data-fm-meta>1996 &middot; Telugu original</span>
+                  </div>
+                  <p class="demo-fm-note" data-fm-note>Warm family romance, peak Nagarjuna &amp; Tabu. Original language labeled &mdash; no guessing.</p>
+                </div>
+              </div>
               <dl class="pw-rows">
                 <div><dt>Made for</dt><dd>Fans who just want to hit play. Pick your language and your services. No login wall.</dd></div>
                 <div><dt>Right now</dt><dd><span class="pw-live">Live</span> in Hindi, Telugu, Tamil, Malayalam and Kannada.</dd></div>
@@ -499,6 +552,17 @@
               <p class="pw-type"><span class="pj-badge pj-rib"><svg class="pj-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v3.6h3.6"/><path d="M10.6 9.4v5.2l4.2-2.6z" fill="currentColor" stroke="none"/></svg></span>Web app &middot; seventh grade math</p>
               <h3 class="pw-name" id="pw-rib"><a href="projects/runitback.html">Run It Back</a></h3>
               <p class="pw-idea"><span>What if math homework felt less like a test and more like play?</span></p>
+              <div class="demo-box demo-rib" data-demo="rib" aria-label="Try a Run It Back step-by-step math hint">
+                <div class="demo-rib-top">
+                  <span class="demo-rib-k">Camp lap &middot; no timer</span>
+                  <span class="demo-rib-q" data-rib-q>47 &times; 6 = ?</span>
+                </div>
+                <p class="demo-rib-step" data-rib-step aria-live="polite">Try it in your head first &mdash; hints only open when you ask.</p>
+                <div class="demo-rib-actions">
+                  <button type="button" class="demo-rib-btn" data-rib-next>Show a friendly hint</button>
+                  <button type="button" class="demo-rib-swap" data-rib-swap aria-label="Switch sample math problem">Swap problem &#8635;</button>
+                </div>
+              </div>
               <dl class="pw-rows">
                 <div><dt>The spark</dt><dd>My son came home one day tense about math tests, stuck on homework that wasn't fun. So I built a friendlier way in: pictures, plain words, hints only when he asks.</dd></div>
                 <div><dt>Made for</dt><dd>Any seventh grader who&rsquo;d rather try, miss and run it back than sit through a timer.</dd></div>
@@ -568,12 +632,20 @@
         </div>
 
         <ul class="pf-books" aria-label="Start-here books">
-          <li><a href="pulse.html#book/how-starlink-works/1" style="--tc:#7d5309"><img src="assets/pulse/how-starlink-works/cover.webp" alt="Cover of the Pulse book How Starlink Works." width="320" height="240" loading="lazy" decoding="async" /><span class="pb-topic">Frontier Tech</span><span class="pb-title">How Starlink Works</span></a></li>
-          <li><a href="pulse.html#book/ai-basics/1" style="--tc:#2c3e66"><img src="assets/pulse/ai-basics/cover.webp" alt="Cover of the Pulse book AI Basics." width="320" height="240" loading="lazy" decoding="async" /><span class="pb-topic">AI</span><span class="pb-title">AI Basics</span></a></li>
-          <li><a href="pulse.html#book/stablecoins/1" style="--tc:#683296"><img src="assets/pulse/stablecoins/cover.webp" alt="Cover of the Pulse book Stablecoins." width="320" height="240" loading="lazy" decoding="async" /><span class="pb-topic">Fintech</span><span class="pb-title">Stablecoins</span></a></li>
-          <li><a href="pulse.html#book/mortgage-rates/1" style="--tc:#3a6e35"><img src="assets/pulse/mortgage-rates/cover.webp" alt="Cover of the Pulse book Why Your Mortgage Moves." width="320" height="240" loading="lazy" decoding="async" /><span class="pb-topic">Macro</span><span class="pb-title">Why Your Mortgage Moves</span></a></li>
-          <li><a href="pulse.html#book/where-the-money-goes/1" style="--tc:#145256"><img src="assets/pulse/where-the-money-goes/cover.webp" alt="Cover of the Pulse book Where the Money Goes." width="320" height="480" loading="lazy" decoding="async" /><span class="pb-topic">Money Talk</span><span class="pb-title">Where the Money Goes</span></a></li>
+          <li><a href="pulse.html#book/how-starlink-works/1" style="--tc:#7d5309" data-hook="The cell tower moves to the sky — and why low orbit changes the math." data-min="8 min"><img src="assets/pulse/how-starlink-works/cover.webp" alt="Cover of the Pulse book How Starlink Works." width="320" height="240" loading="lazy" decoding="async" /><span class="pb-topic">Frontier Tech</span><span class="pb-title">How Starlink Works</span></a></li>
+          <li><a href="pulse.html#book/ai-basics/1" style="--tc:#2c3e66" data-hook="Maths, not magic — how a chatbot turns your prompt into an answer." data-min="5 min"><img src="assets/pulse/ai-basics/cover.webp" alt="Cover of the Pulse book AI Basics." width="320" height="240" loading="lazy" decoding="async" /><span class="pb-topic">AI</span><span class="pb-title">AI Basics</span></a></li>
+          <li><a href="pulse.html#book/stablecoins/1" style="--tc:#683296" data-hook="A $1 token that never sleeps — who backs it and where it breaks." data-min="6 min"><img src="assets/pulse/stablecoins/cover.webp" alt="Cover of the Pulse book Stablecoins." width="320" height="240" loading="lazy" decoding="async" /><span class="pb-topic">Fintech</span><span class="pb-title">Stablecoins</span></a></li>
+          <li><a href="pulse.html#book/mortgage-rates/1" style="--tc:#3a6e35" data-hook="The bond market sets your home rate before the Fed even speaks." data-min="5 min"><img src="assets/pulse/mortgage-rates/cover.webp" alt="Cover of the Pulse book Why Your Mortgage Moves." width="320" height="240" loading="lazy" decoding="async" /><span class="pb-topic">Macro</span><span class="pb-title">Why Your Mortgage Moves</span></a></li>
+          <li><a href="pulse.html#book/where-the-money-goes/1" style="--tc:#145256" data-hook="Follow a dollar from customer checkout to what the company keeps." data-min="6 min"><img src="assets/pulse/where-the-money-goes/cover.webp" alt="Cover of the Pulse book Where the Money Goes." width="320" height="480" loading="lazy" decoding="async" /><span class="pb-topic">Money Talk</span><span class="pb-title">Where the Money Goes</span></a></li>
         </ul>
+
+        <div class="pf-book-peek" id="pf-book-peek" aria-live="polite">
+          <div class="pbp-copy">
+            <span class="pbp-k">60-second hook &middot; <span id="pbp-title">How Starlink Works</span></span>
+            <p class="pbp-hook" id="pbp-hook">The cell tower moves to the sky &mdash; and why low orbit changes the math.</p>
+          </div>
+          <a href="pulse.html#book/how-starlink-works/1" class="pbp-go" id="pbp-go">Open book (<span id="pbp-min">8 min</span>) &rarr;</a>
+        </div>
 
         <div class="pf-think-foot">
           <p class="pf-newest" id="home-pulse-live" aria-live="polite">
@@ -670,9 +742,13 @@
               </a>
             </div>
           </div>
-          <figure class="atom-doodle pf-atom">
-            <img src="assets/wires/atom.webp" decoding="async" loading="lazy" width="220" height="220"
-                 alt="Hand-drawn pencil sketch of Atom, a black Labrador, doing a curious head-tilt" />
+          <figure class="atom-doodle pf-atom" data-atom-interactive>
+            <button type="button" class="atom-tap" aria-label="Tap Atom for a handwritten build note">
+              <img src="assets/wires/atom.webp" decoding="async" loading="lazy" width="220" height="220"
+                   alt="Hand-drawn pencil sketch of Atom, a black Labrador, doing a curious head-tilt" />
+              <span class="atom-tap-cue" aria-hidden="true">tap Atom &#x1f43e;</span>
+            </button>
+            <span class="atom-stamp" role="status" aria-live="polite" hidden></span>
             <figcaption class="atom-note">Atom, chief morale officer.<br /><span class="atom-note-sub">Supervised most late-night builds. Mostly by sleeping through them.</span></figcaption>
           </figure>
         </div>
@@ -699,7 +775,7 @@
     </footer>
 
     <script src="js/nav.js" defer></script>
-    <script src="js/touches.js?v=20261207b" defer></script>
+    <script src="js/touches.js?v=20261207e" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/reveal.js?v=20261207b" defer></script>
     <script src="js/main.js?v=20261207b" defer></script>

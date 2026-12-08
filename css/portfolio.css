@@ -459,3 +459,127 @@ body.reading .ps-totop{display:none}
 @media (max-width:1020px){.lens-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.lens-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.lens-card,.lens-card:hover{transition:none;transform:none}}
+
+/* =====================================================================
+   5-Second Native Micro-Demos (Each in its own product aesthetic)
+   ===================================================================== */
+.demo-box{margin:6px 0 4px;border-radius:14px;transition:border-color .18s ease,background-color .18s ease}
+
+/* 1) Ticker Terminal — Obsidian Cockpit Regime Toggle */
+.demo-tt{padding:10px 12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-left:4px solid #fbbf24;display:grid;gap:8px}
+.demo-tt[data-regime="deploy"]{border-left-color:#34d399;background:rgba(52,211,153,.07)}
+.demo-tt[data-regime="hold"]{border-left-color:#fbbf24;background:rgba(245,158,11,.06)}
+.demo-tt[data-regime="cash"]{border-left-color:#f87171;background:rgba(248,113,113,.07)}
+.demo-tt-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.demo-tt-k{display:inline-flex;align-items:center;gap:7px;font:700 .68rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase;color:#94a3b8}
+.demo-tt-led{width:8px;height:8px;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.24);transition:background-color .18s ease,box-shadow .18s ease}
+.demo-tt[data-regime="deploy"] .demo-tt-led{background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.28)}
+.demo-tt[data-regime="cash"] .demo-tt-led{background:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.28)}
+.demo-tt-btns{display:inline-flex;gap:5px}
+.demo-tt-btn{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#cbd5e1;font:700 .74rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.45);transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s ease,background-color .16s ease,border-color .16s ease,color .16s ease}
+.demo-tt-btn:hover{border-color:rgba(255,255,255,.35);color:#fff}
+.demo-tt-btn.is-d[aria-pressed="true"]{background:rgba(52,211,153,.2);border-color:#34d399;color:#34d399}
+.demo-tt-btn.is-h[aria-pressed="true"]{background:rgba(245,158,11,.22);border-color:#fbbf24;color:#fbbf24}
+.demo-tt-btn.is-c[aria-pressed="true"]{background:rgba(248,113,113,.2);border-color:#f87171;color:#f87171}
+.demo-tt-read{margin:0;font:.85rem/1.42 var(--body);color:#e2e8f0}
+.demo-tt-read b{color:#fff;font-variant-numeric:tabular-nums}
+.pw-tt-specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.demo-tt-btn{min-height:42px;flex:1 1 auto;padding:0 10px}.demo-tt-btns{width:100%}.pw-tt-specs{grid-template-columns:1fr}}
+
+/* 2) ProductSnap — Tappable Single-Card Flashcard Flip */
+.demo-ps{padding:0}
+.demo-ps-card{width:100%;text-align:left;display:grid;gap:7px;padding:12px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--pj) 42%,transparent);border-top:4px solid var(--pj);background:color-mix(in srgb,var(--pj) 6%,var(--card));color:var(--ink);cursor:pointer;box-shadow:0 3px 0 color-mix(in srgb,var(--pj) 24%,transparent);transition:transform .14s cubic-bezier(.2,.8,.2,1),box-shadow .14s ease,background-color .2s ease,border-color .2s ease}
+.demo-ps-card:hover{border-color:var(--pj);background:color-mix(in srgb,var(--pj) 10%,var(--card))}
+.demo-ps-card[aria-pressed="true"]{background:color-mix(in srgb,var(--pj) 13%,var(--card));border-color:var(--pj)}
+.demo-ps-card.is-flipping{transform:perspective(600px) rotateX(8deg) scale(.985)}
+.demo-ps-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.demo-ps-k{font:700 .68rem/1.1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--pj) 82%,var(--ink))}
+.demo-ps-cue{font:700 .72rem/1 var(--body);padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--pj) 14%,var(--card));color:color-mix(in srgb,var(--pj) 85%,var(--ink))}
+.demo-ps-face{font:.93rem/1.44 var(--body);color:var(--ink)}
+.demo-ps-face.is-front{font-family:var(--serif);font-weight:600;font-size:.98rem}
+.demo-ps-face.is-back{display:grid;gap:4px}
+.demo-ps-face.is-back[hidden],.demo-ps-face.is-front[hidden]{display:none}
+.demo-ps-face.is-back b{color:color-mix(in srgb,var(--pj) 85%,var(--ink))}
+:root[data-theme="dark"] .demo-ps-k,:root[data-theme="dark"] .demo-ps-cue,:root[data-theme="dark"] .demo-ps-face.is-back b{color:#c9b6ff}
+
+/* 3) Pulse — Cozy 5-Spine Mini Bookshelf inside Studio Card */
+.demo-pulse{padding:10px 12px 10px;background:color-mix(in srgb,var(--pj) 6%,var(--card));border:1.5px solid color-mix(in srgb,var(--pj) 32%,transparent)}
+.demo-shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;align-items:end;padding:6px 4px 0}
+.demo-spine{position:relative;min-height:46px;padding:8px 3px 6px;border:0;border-radius:4px 4px 2px 2px;background-color:var(--sc);color:#fbf5e8;font:700 .7rem/1.1 var(--body);letter-spacing:.02em;cursor:pointer;box-shadow:inset 3px 0 0 rgba(255,255,255,.16),inset -3px 0 0 rgba(0,0,0,.22),0 2px 0 rgba(0,0,0,.2);transition:transform .2s cubic-bezier(.3,1.5,.5,1),box-shadow .18s ease}
+.demo-spine::before{content:"";position:absolute;left:5px;right:5px;top:5px;height:1.5px;background:rgba(251,245,232,.55)}
+.demo-spine:hover,.demo-spine:focus-visible{transform:translateY(-4px)}
+.demo-spine.is-pulled,.demo-spine[aria-pressed="true"]{transform:translateY(-7px);box-shadow:inset 3px 0 0 rgba(255,255,255,.22),inset -3px 0 0 rgba(0,0,0,.25),0 7px 12px -6px rgba(0,0,0,.45),0 0 0 2px var(--ink)}
+:root[data-theme="dark"] .demo-spine.is-pulled,:root[data-theme="dark"] .demo-spine[aria-pressed="true"]{box-shadow:inset 3px 0 0 rgba(255,255,255,.22),inset -3px 0 0 rgba(0,0,0,.25),0 7px 12px -6px rgba(0,0,0,.65),0 0 0 2px #f3e2b3}
+.demo-plank{height:7px;border-radius:2px;background:#c9b28a;box-shadow:0 3px 5px -3px rgba(60,40,10,.45);margin-bottom:9px}
+:root[data-theme="dark"] .demo-plank{background:#5a4632}
+.demo-pulse-read{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.demo-pulse-copy{display:grid;gap:2px;min-width:0}
+.demo-pulse-copy b{font:600 .9rem/1.2 var(--serif);color:var(--ink)}
+.demo-pulse-copy span{font:.8rem/1.35 var(--body);color:var(--ink-soft)}
+.demo-pulse-go{flex:none;display:inline-flex;align-items:center;gap:.35em;min-height:36px;padding:0 11px;border-radius:999px;background:var(--pj);color:#fbf5e8;font:600 .78rem/1 var(--body);text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.22);transition:transform .12s ease,box-shadow .12s ease,filter .15s ease}
+.demo-pulse-go:hover{filter:brightness(1.1)}
+:root[data-theme="dark"] .demo-pulse-go{background:#9db3ea;color:#151a26}
+@media (max-width:420px){.demo-pulse-read{flex-direction:column;align-items:flex-start}.demo-spine{font-size:.66rem}}
+
+/* Start-Here Shelf Peek Bar (below .pf-books) */
+.pf-books a.is-peeking{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 14px 24px -12px color-mix(in srgb,var(--tc) 60%,rgba(0,0,0,.4)),0 0 0 2px var(--tc)}
+.pf-book-peek{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 16px;border-radius:14px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--ink) 20%,transparent);border-left:5px solid var(--peek-c,#7d5309);box-shadow:var(--shadow-1);transition:border-left-color .2s ease}
+.pbp-copy{display:grid;gap:2px;flex:1 1 260px;min-width:0}
+.pbp-k{font:700 .7rem/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faded)}
+.pbp-k span{color:var(--ink);text-transform:none;letter-spacing:0;font-size:.82rem}
+.pbp-hook{margin:0;font:500 .95rem/1.4 var(--serif);color:var(--ink)}
+.pbp-go{display:inline-flex;align-items:center;gap:.3em;min-height:42px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--paper);font:600 .86rem/1 var(--body);text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 45%,transparent);transition:transform .12s ease,box-shadow .12s ease,opacity .15s ease}
+.pbp-go:hover{opacity:.9}
+@media (max-width:560px){.pbp-go{width:100%;justify-content:center}}
+
+/* 4) FlickMango — Warm Movie-Night Ticket Stub */
+.demo-fm{padding:11px 13px;background:color-mix(in srgb,var(--pj) 8%,var(--card));border:1.5px solid color-mix(in srgb,var(--pj) 38%,transparent);border-left:5px dashed var(--pj);display:grid;gap:9px}
+.demo-fm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.demo-fm-chip{min-height:38px;padding:0 11px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--pj) 42%,transparent);background:var(--card);color:var(--ink);font:600 .78rem/1 var(--body);cursor:pointer;box-shadow:0 2px 0 color-mix(in srgb,var(--pj) 22%,transparent);transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s ease,background-color .16s ease,color .16s ease,border-color .16s ease}
+.demo-fm-chip:hover{border-color:var(--pj)}
+.demo-fm-chip[aria-pressed="true"]{background:var(--pj);border-color:var(--pj);color:#fff}
+:root[data-theme="dark"] .demo-fm-chip[aria-pressed="true"]{background:#f0a24a;border-color:#f0a24a;color:#1c1409}
+.demo-fm-ticket{padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);display:grid;gap:3px}
+.demo-fm-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px}
+.demo-fm-head b{font:600 .98rem/1.2 var(--serif);color:var(--ink)}
+.demo-fm-meta{font:600 .72rem/1.2 var(--body);letter-spacing:.04em;text-transform:uppercase;color:color-mix(in srgb,var(--pj) 82%,var(--ink))}
+:root[data-theme="dark"] .demo-fm-meta{color:#f0a24a}
+.demo-fm-note{margin:0;font:.84rem/1.4 var(--body);color:var(--ink-soft)}
+@media (max-width:480px){.demo-fm-chip{min-height:40px;font-size:.76rem;padding:0 10px}}
+
+/* 5) Run It Back — Calm Grade-7 Notebook Math Card */
+.demo-rib{padding:11px 13px;background:color-mix(in srgb,var(--pj) 7%,var(--card));border:1.5px solid color-mix(in srgb,var(--pj) 38%,transparent);
+  background-image:repeating-linear-gradient(0deg,transparent 0 23px,color-mix(in srgb,var(--pj) 10%,transparent) 23px 24px);display:grid;gap:7px}
+.demo-rib-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.demo-rib-k{font:700 .68rem/1.1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--pj) 85%,var(--ink))}
+:root[data-theme="dark"] .demo-rib-k{color:#66d6c6}
+.demo-rib-q{font:700 1.08rem/1.15 var(--serif);color:var(--ink);padding:3px 10px;border-radius:8px;background:var(--card);border:1px solid color-mix(in srgb,var(--pj) 32%,transparent)}
+.demo-rib-step{margin:0;font:.88rem/1.45 var(--body);color:var(--ink);min-height:2.4em}
+.demo-rib-step b{color:color-mix(in srgb,var(--pj) 88%,var(--ink))}
+:root[data-theme="dark"] .demo-rib-step b{color:#66d6c6}
+.demo-rib-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.demo-rib-btn{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--pj);color:#fff;font:600 .82rem/1 var(--body);cursor:pointer;box-shadow:0 2px 0 color-mix(in srgb,var(--pj) 55%,#000);transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s ease,filter .15s ease}
+.demo-rib-btn:hover{filter:brightness(1.08)}
+:root[data-theme="dark"] .demo-rib-btn{background:#5cc4b6;color:#0e2421}
+.demo-rib-swap{min-height:40px;padding:0 10px;border-radius:999px;border:1.3px dashed color-mix(in srgb,var(--ink) 35%,transparent);background:var(--card);color:var(--ink-soft);font:600 .78rem/1 var(--body);cursor:pointer;transition:transform .12s ease,border-color .15s ease,color .15s ease}
+.demo-rib-swap:hover{border-style:solid;border-color:var(--pj);color:var(--ink)}
+
+/* Detent press physics for all interactive studio demo & portfolio controls */
+.demo-tt-btn:active:not(:disabled),
+.demo-ps-card:active:not(:disabled),
+.demo-fm-chip:active:not(:disabled),
+.demo-rib-btn:active:not(:disabled),
+.demo-rib-swap:active:not(:disabled),
+.demo-pulse-go:active,
+.pbp-go:active,
+.pj:active,
+.ask-sugs button:active:not(:disabled),
+.ask-go:active:not(:disabled){
+  transform:translateY(1.5px)!important;
+  box-shadow:0 0 0 transparent!important;
+}
+@media (prefers-reduced-motion:reduce){
+  .demo-tt-btn,.demo-ps-card,.demo-spine,.demo-fm-chip,.demo-rib-btn,.demo-rib-swap,.pf-books a.is-peeking{transition:none}
+  .demo-ps-card.is-flipping{transform:none}
+  .demo-tt-btn:active,.demo-ps-card:active,.demo-fm-chip:active,.demo-rib-btn:active,.demo-rib-swap:active,.pj:active,.ask-sugs button:active,.ask-go:active{transform:none!important}
+}

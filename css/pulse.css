@@ -1138,3 +1138,5 @@ body.searching .lib-title{position:absolute;width:1px;height:1px;overflow:hidden
   .topictabs{gap:4px;margin-right:0;padding:4px 0}
   .topictabs .chip{padding:0 8px;font-size:.79rem;min-width:0;min-height:40px}
 }
+.chip:active:not(:disabled),.rd-btn:active:not(:disabled),.g-go:active:not(:disabled),.saved-btn:active:not(:disabled){transform:translateY(1.5px)}
+@media (prefers-reduced-motion:reduce){.chip:active,.rd-btn:active,.g-go:active,.saved-btn:active{transform:none}}

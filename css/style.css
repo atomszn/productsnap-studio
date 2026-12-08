@@ -3687,3 +3687,141 @@ html.js.reveal-on .thought-teaser .tt-ref {
   }
 }
 
+/* =====================================================================
+   Physical Detent Tap Physics + Interactive Atom Ink-Stamp Notes
+   ===================================================================== */
+.btn,
+.theme-toggle,
+.nav-toggle {
+  transition: transform .12s cubic-bezier(.2, .8, .2, 1), box-shadow .12s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.btn:active:not(:disabled),
+.theme-toggle:active:not(:disabled),
+.nav-toggle:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* Interactive Atom sketch trigger + rubber ink-stamp margin note */
+[data-atom-interactive] {
+  position: relative;
+}
+.atom-tap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  border-radius: 16px;
+  transition: transform .16s cubic-bezier(.2, .8, .2, 1);
+}
+.atom-tap:hover { transform: translateY(-2px) rotate(-.6deg); }
+.atom-tap:active { transform: translateY(1.5px) scale(.985); }
+.atom-tap:focus-visible { outline: 2.5px solid var(--teal); outline-offset: 4px; }
+.atom-tap-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.3px dashed color-mix(in srgb, var(--ink) 38%, transparent);
+  background: var(--card);
+  color: var(--ink-soft);
+  font: 600 .98rem/1.1 var(--hand, "Caveat", cursive);
+  letter-spacing: .01em;
+  transition: border-color .16s ease, color .16s ease, background-color .16s ease;
+}
+.atom-tap:hover .atom-tap-cue,
+.atom-tap:focus-visible .atom-tap-cue {
+  border-style: solid;
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.atom-stamp {
+  display: block;
+  margin: 10px auto 0;
+  max-width: 240px;
+  padding: 7px 12px;
+  border: 2px solid #b5342a;
+  border-radius: 8px 12px 9px 11px / 11px 8px 12px 9px;
+  background: color-mix(in srgb, #b5342a 7%, var(--card));
+  color: #9e271e;
+  font: 700 1.08rem/1.18 var(--hand, "Caveat", cursive);
+  text-align: center;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #b5342a 24%, transparent), 2px 2px 0 color-mix(in srgb, #b5342a 22%, transparent);
+  transform: rotate(-2.4deg);
+}
+.atom-stamp[hidden] { display: none; }
+:root[data-theme="dark"] .atom-stamp {
+  border-color: #f48b7b;
+  background: color-mix(in srgb, #f48b7b 12%, var(--card));
+  color: #ffd0c8;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #f48b7b 28%, transparent), 2px 2px 0 rgba(0, 0, 0, .4);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atom-stamp.is-stamping {
+    animation: atom-ink-stamp .34s cubic-bezier(.24, 1.48, .5, 1) both;
+  }
+  @keyframes atom-ink-stamp {
+    0% { opacity: .25; transform: scale(1.18) rotate(-7deg); }
+    65% { opacity: 1; transform: scale(.97) rotate(-1.5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-2.4deg); }
+  }
+}
+
+/* Interactive Footer Paw button + floating ink-stamp bubble */
+.foot-paw-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+.foot-paw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  margin-left: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1.3px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+  background: transparent;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .14s cubic-bezier(.2, .8, .2, 1), border-color .15s ease, background-color .15s ease;
+}
+.foot-paw-btn:hover,
+.foot-paw-btn:focus-visible {
+  border-style: solid;
+  border-color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 10%, var(--card));
+  transform: rotate(-8deg) scale(1.06);
+}
+.foot-paw-btn:active {
+  transform: translateY(1.5px) scale(.96);
+}
+.foot-paw-stamp {
+  position: fixed;
+  left: 50%;
+  bottom: max(76px, calc(env(safe-area-inset-bottom) + 66px));
+  translate: -50% 0;
+  z-index: 95;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #b5342a 24%, transparent), 0 10px 26px -12px rgba(0, 0, 0, .42), 2px 2px 0 color-mix(in srgb, #b5342a 24%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .theme-toggle:active, .nav-toggle:active, .atom-tap:active, .foot-paw-btn:active {
+    transform: none;
+  }
+}
+

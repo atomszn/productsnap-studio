@@ -82,7 +82,257 @@
 
     /* ---------- Ask the studio ---------- */
     var ask = document.getElementById("ask-form"); if (ask) initAsk(ask);
+
+    /* ---------- 5-Second Native Micro-Demos on the Studio Wall ---------- */
+    initStudioDemos();
+
+    /* ---------- Start-Here Pulse Shelf Peek ---------- */
+    initBookPeek();
+
+    /* ---------- Interactive Atom Ink-Stamp Margin Notes ---------- */
+    initAtomStamps();
   });
+
+  function initStudioDemos() {
+    /* 1) Ticker Terminal compact posture toggle */
+    var tt = document.querySelector('[data-demo="tt"]');
+    if (tt) {
+      var TT_COPY = {
+        deploy: { lead: "Health 64+ (3 closes)", text: "Full core risk allocation \u2014 constructive tape, calm credit & volatility." },
+        hold: { lead: "Health 40\u201364", text: "Core stocks + cash buffer. 4-pt hysteresis stops daily whipsaw." },
+        cash: { lead: "Health \u226440 or Hard Override", text: "Protect capital first \u2014 defensive posture on credit or fear-curve stress." }
+      };
+      var ttRead = tt.querySelector(".demo-tt-read");
+      var ttBtns = tt.querySelectorAll("[data-tt-pick]");
+      ttBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-tt-pick"), d = TT_COPY[key];
+          if (!d) return;
+          tt.setAttribute("data-regime", key);
+          ttBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+          if (ttRead) {
+            ttRead.innerHTML = "";
+            var b = document.createElement("b"); b.textContent = d.lead;
+            ttRead.appendChild(b);
+            ttRead.appendChild(document.createTextNode(" \u00b7 " + d.text));
+          }
+        });
+      });
+    }
+
+    /* 2) ProductSnap tappable mini flashcard flip */
+    var ps = document.querySelector('[data-demo="ps"]');
+    if (ps) {
+      var card = ps.querySelector(".demo-ps-card");
+      var front = ps.querySelector("[data-ps-front]");
+      var back = ps.querySelector("[data-ps-back]");
+      var cue = ps.querySelector("[data-ps-cue]");
+      if (card && front && back) {
+        card.addEventListener("click", function () {
+          var flipped = card.getAttribute("aria-pressed") !== "true";
+          if (!still()) {
+            card.classList.add("is-flipping");
+            setTimeout(function () { card.classList.remove("is-flipping"); }, 150);
+          }
+          card.setAttribute("aria-pressed", String(flipped));
+          front.hidden = flipped;
+          back.hidden = !flipped;
+          if (cue) cue.textContent = flipped ? "Tap to flip back \u21ba" : "Tap to flip \u21bb";
+        });
+      }
+    }
+
+    /* 3) Pulse mini 5-spine bookshelf */
+    var pu = document.querySelector('[data-demo="pulse"]');
+    if (pu) {
+      var spines = pu.querySelectorAll(".demo-spine");
+      var outT = pu.querySelector("[data-sp-out-title]");
+      var outH = pu.querySelector("[data-sp-out-hook]");
+      var outA = pu.querySelector("[data-sp-out-href]");
+      var outM = pu.querySelector("[data-sp-out-min]");
+      function selectSpine(sp) {
+        spines.forEach(function (s) {
+          var on = s === sp;
+          s.classList.toggle("is-pulled", on);
+          s.setAttribute("aria-pressed", String(on));
+        });
+        if (outT) outT.textContent = sp.getAttribute("data-sp-title") || "";
+        if (outH) outH.textContent = sp.getAttribute("data-sp-hook") || "";
+        if (outA) outA.setAttribute("href", sp.getAttribute("data-sp-href") || "pulse.html");
+        if (outM) outM.textContent = sp.getAttribute("data-sp-min") || "5 min";
+      }
+      spines.forEach(function (sp) {
+        sp.addEventListener("click", function () { selectSpine(sp); });
+      });
+    }
+
+    /* 4) FlickMango 3-mood movie night picker */
+    var fm = document.querySelector('[data-demo="fm"]');
+    if (fm) {
+      var PICKS = {
+        telugu: { title: "Ninne Pelladata", meta: "1996 \u00b7 Telugu original", note: "Warm family romance, peak Nagarjuna & Tabu. Original language labeled \u2014 no guessing." },
+        hindi: { title: "Hera Pheri", meta: "2000 \u00b7 Hindi original", note: "One wrong phone call, three broke roommates, timeless chaos. Filtered to the services you own." },
+        malayalam: { title: "Drishyam", meta: "2013 \u00b7 Malayalam original", note: "One quiet father outsmarts an entire investigation. Original audio clearly tagged." }
+      };
+      var fmChips = fm.querySelectorAll("[data-fm-pick]");
+      var fmT = fm.querySelector("[data-fm-title]");
+      var fmM = fm.querySelector("[data-fm-meta]");
+      var fmN = fm.querySelector("[data-fm-note]");
+      fmChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var key = chip.getAttribute("data-fm-pick"), d = PICKS[key];
+          if (!d) return;
+          fmChips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+          if (fmT) fmT.textContent = d.title;
+          if (fmM) fmM.textContent = d.meta;
+          if (fmN) fmN.textContent = d.note;
+        });
+      });
+    }
+
+    /* 5) Run It Back opt-in step-by-step math hint */
+    var rib = document.querySelector('[data-demo="rib"]');
+    if (rib) {
+      var PROBLEMS = [
+        {
+          q: "47 \u00d7 6 = ?",
+          steps: [
+            { lead: "", text: "Try it in your head first \u2014 hints only open when you ask.", btn: "Show a friendly hint" },
+            { lead: "Step 1: ", text: "Split 47 into easy parts: 40 + 7.", btn: "Show step 2" },
+            { lead: "Step 2: ", text: "(40 \u00d7 6) + (7 \u00d7 6) = 240 + 42 = 282 \u2713", btn: "Run it back \u21bb" }
+          ]
+        },
+        {
+          q: "15% off a $60 jacket = ?",
+          steps: [
+            { lead: "", text: "No timer, no stress \u2014 ask for a hint only if you want one.", btn: "Show a friendly hint" },
+            { lead: "Step 1: ", text: "Find 10% first ($6), then half of that for 5% ($3).", btn: "Show step 2" },
+            { lead: "Step 2: ", text: "$6 + $3 = $9 off, so $60 \u2212 $9 = $51 \u2713", btn: "Run it back \u21bb" }
+          ]
+        }
+      ];
+      var pIdx = 0, sIdx = 0;
+      var qEl = rib.querySelector("[data-rib-q]");
+      var stepEl = rib.querySelector("[data-rib-step]");
+      var nextBtn = rib.querySelector("[data-rib-next]");
+      var swapBtn = rib.querySelector("[data-rib-swap]");
+      function renderRib() {
+        var p = PROBLEMS[pIdx], s = p.steps[sIdx];
+        if (qEl) qEl.textContent = p.q;
+        if (stepEl) {
+          stepEl.innerHTML = "";
+          if (s.lead) { var b = document.createElement("b"); b.textContent = s.lead; stepEl.appendChild(b); }
+          stepEl.appendChild(document.createTextNode(s.text));
+        }
+        if (nextBtn) nextBtn.textContent = s.btn;
+      }
+      if (nextBtn) nextBtn.addEventListener("click", function () {
+        sIdx = (sIdx + 1) % PROBLEMS[pIdx].steps.length;
+        renderRib();
+      });
+      if (swapBtn) swapBtn.addEventListener("click", function () {
+        pIdx = (pIdx + 1) % PROBLEMS.length;
+        sIdx = 0;
+        renderRib();
+      });
+    }
+  }
+
+  function initBookPeek() {
+    var list = document.querySelector(".pf-books");
+    var bar = document.getElementById("pf-book-peek");
+    if (!list || !bar) return;
+    var links = list.querySelectorAll("a[data-hook]");
+    if (!links.length) return;
+    var titleEl = document.getElementById("pbp-title");
+    var hookEl = document.getElementById("pbp-hook");
+    var goEl = document.getElementById("pbp-go");
+    var minEl = document.getElementById("pbp-min");
+    var isTouch = window.matchMedia && matchMedia("(hover: none)").matches;
+    var active = links[0];
+
+    function showBook(a) {
+      active = a;
+      links.forEach(function (l) { l.classList.toggle("is-peeking", l === a); });
+      var t = a.querySelector(".pb-title");
+      var tc = a.style.getPropertyValue("--tc") || "#7d5309";
+      bar.style.setProperty("--peek-c", tc);
+      if (titleEl && t) titleEl.textContent = t.textContent;
+      if (hookEl) hookEl.textContent = a.getAttribute("data-hook") || "";
+      if (goEl) goEl.setAttribute("href", a.getAttribute("href") || "pulse.html");
+      if (minEl) minEl.textContent = a.getAttribute("data-min") || "5 min";
+    }
+
+    links.forEach(function (a) {
+      a.addEventListener("mouseenter", function () { showBook(a); });
+      a.addEventListener("focus", function () { showBook(a); });
+      a.addEventListener("click", function (ev) {
+        if (isTouch && active !== a) {
+          ev.preventDefault();
+          showBook(a);
+        }
+      });
+    });
+    showBook(links[0]);
+  }
+
+  function initAtomStamps() {
+    var QUIPS = [
+      "Checked the phone layout. Needs more treats.",
+      "Approved after two belly rubs and a walk.",
+      "Supervising the 1 AM deploy from my nap.",
+      "Human tweaked this button four times. Looks good.",
+      "Zero bugs spotted. One squirrel outside."
+    ];
+    var qIndex = 0;
+    function nextQuip() {
+      var line = QUIPS[qIndex % QUIPS.length];
+      qIndex += 1;
+      return "\u201c" + line + "\u201d \u2014 Atom";
+    }
+    function popStamp(el) {
+      el.textContent = nextQuip();
+      el.hidden = false;
+      el.classList.remove("is-stamping");
+      void el.offsetWidth;
+      el.classList.add("is-stamping");
+    }
+
+    document.querySelectorAll("[data-atom-interactive]").forEach(function (fig) {
+      var btn = fig.querySelector(".atom-tap");
+      var stamp = fig.querySelector(".atom-stamp");
+      if (!btn || !stamp) return;
+      btn.addEventListener("click", function () { popStamp(stamp); });
+    });
+
+    /* Auto-enhance every footer paw emoji across the entire site into an interactive ink-stamp button */
+    document.querySelectorAll(".foot-paw").forEach(function (paw) {
+      if (paw.dataset.atomWired) return;
+      paw.dataset.atomWired = "1";
+      var wrap = document.createElement("span");
+      wrap.className = "foot-paw-wrap";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "foot-paw-btn";
+      btn.setAttribute("aria-label", "Tap Atom's paw for a handwritten studio note");
+      btn.title = "Tap Atom for a studio note";
+      btn.textContent = paw.textContent || "\ud83d\udc3e";
+      var stamp = document.createElement("span");
+      stamp.className = "atom-stamp foot-paw-stamp";
+      stamp.setAttribute("role", "status");
+      stamp.setAttribute("aria-live", "polite");
+      stamp.hidden = true;
+      var hideTimer = 0;
+      btn.addEventListener("click", function () {
+        popStamp(stamp);
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () { stamp.hidden = true; }, 4800);
+      });
+      wrap.appendChild(btn);
+      wrap.appendChild(stamp);
+      paw.replaceWith(wrap);
+    });
+  }
 
   function initAsk(form) {
     var input = document.getElementById("ask-in"), out = document.getElementById("ask-out");
