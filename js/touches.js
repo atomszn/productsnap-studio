@@ -322,11 +322,16 @@
       stamp.setAttribute("role", "status");
       stamp.setAttribute("aria-live", "polite");
       stamp.hidden = true;
-      var hideTimer = 0;
+      var hideTimer = 0, openY = 0;
+      function hidePaw() { stamp.hidden = true; clearTimeout(hideTimer); }
+      addEventListener("scroll", function () {
+        if (!stamp.hidden && Math.abs(scrollY - openY) > 72) hidePaw();
+      }, { passive: true });
       btn.addEventListener("click", function () {
+        openY = scrollY;
         popStamp(stamp);
         clearTimeout(hideTimer);
-        hideTimer = setTimeout(function () { stamp.hidden = true; }, 4800);
+        hideTimer = setTimeout(hidePaw, 4800);
       });
       wrap.appendChild(btn);
       wrap.appendChild(stamp);
