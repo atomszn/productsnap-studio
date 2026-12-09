@@ -1287,18 +1287,24 @@ body.page-pulse:has(#lib-hero[hidden]) .lib{padding-top:8px}
 }
 .pg-curl.is-hint::before,.pg-curl.is-hint::after{animation:pg-curl-peek 1.75s cubic-bezier(.35,.05,.25,1) both}
 .leaf .pg-curl{display:none}
-@media (prefers-reduced-motion:reduce){.pg-curl::before,.pg-curl::after{transition:none;animation:none}.pr-caret{animation:none;opacity:0}.pulse-reel{transition:none}}
+@media (prefers-reduced-motion:reduce){.pg-curl::before,.pg-curl::after{transition:none;animation:none}.pr-caret{animation:none;opacity:0}.pulse-reel,.pr-t{transition:none}}
 
 /* ---- Pulse hero clickable curiosity typewriter-wipe reel ---- */
-.lib-sub{min-height:3em}
-.pulse-reel{--pr:var(--t-money-talk,#165a5e);display:inline;color:var(--pr);font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--pr) 56%,transparent);text-decoration-thickness:2px;text-underline-offset:3px;transition:color .18s ease,text-decoration-color .18s ease}
+.lib-sub{min-height:1.8em}
+.pulse-reel{--pr:var(--t-money-talk,#165a5e);display:inline;color:var(--pr);font-weight:600;text-decoration:none;transition:color .18s ease}
 .pulse-reel[data-shelf="frontier"]{--pr:var(--t-frontier)}
 .pulse-reel[data-shelf="macro"]{--pr:var(--t-macro)}
 .pulse-reel[data-shelf="ai"]{--pr:var(--t-ai)}
 .pulse-reel[data-shelf="fintech"]{--pr:var(--t-fintech)}
 .pulse-reel[data-shelf="money-talk"]{--pr:var(--t-money-talk)}
-.pulse-reel:hover,.pulse-reel:focus-visible{color:var(--pr);text-decoration-color:currentColor}
+.pr-t{display:inline;padding-bottom:2px;border-bottom:2px solid color-mix(in srgb,var(--pr) 62%,transparent);transition:border-color .18s ease}
+.pulse-reel:hover .pr-t,.pulse-reel:focus-visible .pr-t{border-bottom-color:currentColor}
 .pulse-reel:focus-visible{outline:3px solid var(--pr);outline-offset:3px;border-radius:4px}
 .pr-caret{display:inline-block;width:2px;height:1.05em;margin-left:2px;background:var(--pr);vertical-align:-.14em;border-radius:1px;animation:pr-blink 1s steps(1) infinite}
 .pulse-reel.is-moving .pr-caret{animation:none;opacity:1}
 @keyframes pr-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (max-width:640px){
+  .lib-sub{min-height:0}
+  .lib-sub-lead{display:block;margin-bottom:2px}
+  .pulse-reel{display:inline-flex;align-items:center;min-height:36px;white-space:nowrap;font-size:clamp(15px,4.1vw,16.8px)}
+}

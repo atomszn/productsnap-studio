@@ -810,9 +810,9 @@
     var items = [
       { t: "where your Uber fare goes.", id: "where-the-money-goes", shelf: "money-talk" },
       { t: "how Starlink reaches space.", id: "how-starlink-works", shelf: "frontier" },
-      { t: "why mortgages jump when the Fed cuts.", id: "mortgage-rates", shelf: "macro" },
+      { t: "why your mortgage rate moves.", id: "mortgage-rates", shelf: "macro" },
       { t: "how AI compute eats power.", id: "ai-compute", shelf: "ai" },
-      { t: "why Coke & Palantir share a price tag.", id: "same-price-different-story", shelf: "money-talk" }
+      { t: "how a $1 stablecoin stays $1.", id: "stablecoins", shelf: "fintech" }
     ];
     link.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
