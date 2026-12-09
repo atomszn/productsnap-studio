@@ -11,7 +11,7 @@
   var NS = "http://www.w3.org/2000/svg";
   var mq = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var live = null, macroFlip = 0;
-  var SCENE_MS = 820, OPEN_MS = 320; // scene, then the cover swings open: 1140ms
+  var SCENE_MS = 560, OPEN_MS = 240; // crisp scene, then the cover swings open: 800ms total
   function S(tag, attrs, parent) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
   function A(node, frames, opts) { var a = node.animate(frames, opts); if (live) live.anims.push(a); return a; }
   function box(n, x, y) { n.style.transformBox = "view-box"; n.style.transformOrigin = x + "px " + y + "px"; }
@@ -63,12 +63,12 @@
     var puffs = [[.06, 16], [.15, 20], [.26, 22], [.38, 20], [.5, 18], [.62, 15]];
     var guide = S("path", { d: trail, fill: "none", stroke: "none" }, svg), L = guide.getTotalLength();
     var pz = puffs.map(function (c) { var p = guide.getPointAtLength(c[0] * L * 1.25), q = S("path", { d: puffD(p.x, p.y, c[1]), "class": "sg-puff" }, g); box(q, p.x, p.y); return q; });
-    var r = rocketShape(svg, 2.6), D = 700, EZ = "cubic-bezier(.5,.02,.8,.5)"; // slow lift-off, then away
-    A(r.g, along(guide, 32), { duration: D, delay: 60, easing: EZ, fill: "both" });
-    smoke.forEach(function (p) { var l = p.getTotalLength(); p.style.strokeDasharray = l + " " + l; A(p, [{ strokeDashoffset: l }, { strokeDashoffset: 0 }], { duration: D, delay: 60, easing: EZ, fill: "both" }); });
-    A(r.flame, [{ transform: "scaleX(.7)" }, { transform: "scaleX(1.35)" }, { transform: "scaleX(.85)" }, { transform: "scaleX(1.4)" }], { duration: 160, iterations: 5 });
-    pz.forEach(function (q, k) { pop(q, 60 + D * Math.pow(puffs[k][0] * 1.25, .62), 240); });
-    A(g, [{ opacity: 1 }, { opacity: .55 }], { duration: 200, delay: 640, easing: "ease-in", fill: "both" });
+    var r = rocketShape(svg, 2.6), D = 500, EZ = "cubic-bezier(.5,.02,.8,.5)"; // slow lift-off, then away
+    A(r.g, along(guide, 32), { duration: D, delay: 40, easing: EZ, fill: "both" });
+    smoke.forEach(function (p) { var l = p.getTotalLength(); p.style.strokeDasharray = l + " " + l; A(p, [{ strokeDashoffset: l }, { strokeDashoffset: 0 }], { duration: D, delay: 40, easing: EZ, fill: "both" }); });
+    A(r.flame, [{ transform: "scaleX(.7)" }, { transform: "scaleX(1.35)" }, { transform: "scaleX(.85)" }, { transform: "scaleX(1.4)" }], { duration: 140, iterations: 4 });
+    pz.forEach(function (q, k) { pop(q, 40 + D * Math.pow(puffs[k][0] * 1.25, .62), 200); });
+    A(g, [{ opacity: 1 }, { opacity: .55 }], { duration: 160, delay: 440, easing: "ease-in", fill: "both" });
   }
 
 
@@ -80,7 +80,7 @@
       for (var k = 0; k < n; k++) pts.push([x, n === 1 ? (top + bot) / 2 : top + (bot - top) * (k + .5) / n + (i % 2 ? 6 : -6)]);
       lay.push(pts);
     });
-    var STEP = 170, T0 = 70; // each layer fires 170ms after the last: 70, 240, 410, 580; spark at ~640
+    var STEP = 115, T0 = 40; // each layer fires 115ms after the last: 40, 155, 270, 385; spark at ~430
     // wires: faint pencil first, then a bright pulse runs along each wire as its layer fires
     for (var i = 0; i < 3; i++) lay[i].forEach(function (a, ai) {
       lay[i + 1].forEach(function (b, bi) {
@@ -113,7 +113,7 @@
     }
     var ring = S("circle", { cx: o[0], cy: o[1], r: 18, "class": "sg-ring2" }, g);
     A(ring, [{ r: 18, opacity: .9 }, { r: 64, opacity: 0 }], { duration: 260, delay: T0 + 3 * STEP + 60, easing: "ease-out", fill: "both" });
-    A(sp, [{ opacity: 1 }, { opacity: .6 }], { duration: 140, delay: 790, fill: "forwards" });
+    A(sp, [{ opacity: 1 }, { opacity: .6 }], { duration: 120, delay: 520, fill: "forwards" });
   }
 
   /* ---------- Macro A: coins rain down and stack into a full-width bar chart, then a trend arrow sweeps over it ---------- */
@@ -126,31 +126,31 @@
         S("path", { d: "M" + (cx - 22) + " " + y + " v6 a22 7 0 0 0 44 0 v-6", "class": "sg-coin-edge" }, coin);
         S("ellipse", { cx: cx, cy: y, rx: 22, ry: 7, "class": "sg-coin-face" }, coin);
         S("path", { d: "M" + (cx - 6) + " " + (y - .5) + " h12", "class": "sg-ink", "stroke-width": 1.6 }, coin);
-        var d0 = 20 + n * 21;
+        var d0 = 15 + n * 14;
         A(coin, [{ transform: "translateY(" + (-(y + 40)) + "px) rotate(" + (n % 2 ? 9 : -9) + "deg)", opacity: 0, easing: "cubic-bezier(.5,0,1,.6)" },
                  { transform: "translateY(0) rotate(0deg)", opacity: 1, offset: .74, easing: "ease-out" }, { transform: "translateY(-5px)", offset: .87, easing: "ease-in" }, { transform: "translateY(0)", opacity: 1 }],
-                 { duration: 300, delay: d0, fill: "both" });
+                 { duration: 220, delay: d0, fill: "both" });
         box(coin, cx, y); n++;
       }
     });
     var top = function (k) { return base - 9 - (k - 1) * gap - 30; };
     var tr = "M" + (cols[0] - 14) + " " + top(2) + " C 90 " + top(3) + ", 130 " + top(4.6) + ", 165 " + top(5.4) + " S 235 " + top(7) + ", 276 " + (top(8) - 24);
-    drawOn(sketch(g, tr, "sg-accent", 3.4), 540, 240);
-    drawOn(sketch(g, "M260 " + (top(8) - 30) + " L 277 " + (top(8) - 25) + " L 270 " + (top(8) - 8), "sg-accent", 3.4), 770, 60, "linear");
+    drawOn(sketch(g, tr, "sg-accent", 3.4), 340, 180);
+    drawOn(sketch(g, "M260 " + (top(8) - 30) + " L 277 " + (top(8) - 25) + " L 270 " + (top(8) - 8), "sg-accent", 3.4), 510, 50, "linear");
   }
   /* ---------- Macro B (alternate opens): an oil drop falls the height of the cover, the splash ripples out and becomes a rising price line ---------- */
   function oil(svg, W, H) {
     var g = S("g", {}, svg), cx = 110, sy = H - 70;
     drawOn(sketch(g, "M14 " + sy + " C 100 " + (sy + 2) + ", 200 " + (sy - 2) + ", 288 " + sy, "sg-ink", 2.6), 0, 240);
     var drop = S("path", { d: "M0 -26 C 7 -14, 16 -3, 16 7 A 16 16 0 0 1 -16 7 C -16 -3, -7 -14, 0 -26 Z", "class": "sg-oil" }, g);
-    A(drop, [{ transform: "translate(" + cx + "px," + (H * .3) + "px) scale(.8,1)", opacity: .3 }, { transform: "translate(" + cx + "px," + (sy - 22) + "px) scale(.9,1.15)", opacity: 1, offset: .85 }, { transform: "translate(" + cx + "px," + (sy - 8) + "px) scale(1.6,.4)", opacity: 0 }], { duration: 340, delay: 20, easing: "cubic-bezier(.55,0,1,.6)", fill: "both" });
+    A(drop, [{ transform: "translate(" + cx + "px," + (H * .3) + "px) scale(.8,1)", opacity: .3 }, { transform: "translate(" + cx + "px," + (sy - 22) + "px) scale(.9,1.15)", opacity: 1, offset: .85 }, { transform: "translate(" + cx + "px," + (sy - 8) + "px) scale(1.6,.4)", opacity: 0 }], { duration: 240, delay: 15, easing: "cubic-bezier(.55,0,1,.6)", fill: "both" });
     [0, 1, 2].forEach(function (k) {
       var e = S("ellipse", { cx: cx, cy: sy, rx: 8, ry: 3, "class": "sg-ink sg-ring" }, g);
-      A(e, [{ rx: 6, ry: 2, opacity: 1 }, { rx: 70 + k * 40, ry: 12 + k * 5, opacity: 0 }], { duration: 460, delay: 340 + k * 80, easing: "ease-out", fill: "both" });
+      A(e, [{ rx: 6, ry: 2, opacity: 1 }, { rx: 70 + k * 40, ry: 12 + k * 5, opacity: 0 }], { duration: 320, delay: 230 + k * 55, easing: "ease-out", fill: "both" });
     });
     var price = sketch(g, "M" + cx + " " + sy + " l 22 -24 l 18 12 l 24 -40 l 20 14 l 26 -56 l 22 10 l 24 -48", "sg-accent", 3.4);
-    drawOn(price, 470, 300, "cubic-bezier(.3,.6,.4,1)");
-    var dot = S("circle", { cx: cx + 156, cy: sy - 132, r: 6, "class": "sg-dot" }, g); box(dot, cx + 156, sy - 132); pop(dot, 760, 160);
+    drawOn(price, 300, 220, "cubic-bezier(.3,.6,.4,1)");
+    var dot = S("circle", { cx: cx + 156, cy: sy - 132, r: 6, "class": "sg-dot" }, g); box(dot, cx + 156, sy - 132); pop(dot, 500, 120);
   }
 
   /* ---------- Fintech: a card swipes in, the payment rides a big subway map across the cover to the shop, which ticks ---------- */
@@ -174,9 +174,9 @@
     A(card, [{ opacity: 1 }, { opacity: .35 }], { duration: 200, delay: 420, fill: "forwards" });
     var guide = S("path", { d: line, fill: "none", stroke: "none" }, svg);
     var pay = S("g", { "class": "sg-pay" }, svg); S("circle", { r: 12, "class": "sg-paydot" }, pay); S("path", { d: "M-4 -5 h6 a3 3 0 0 1 0 6 h-4 a3 3 0 0 0 0 6 h6 M0 -8 v16", "class": "sg-tick", "stroke-width": 1.8 }, pay);
-    A(pay, along(guide, 24), { duration: 440, delay: 300, easing: "cubic-bezier(.45,.05,.4,1)", fill: "both" });
-    A(pay, [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .9 }, { opacity: 0 }], { duration: 480, delay: 290, fill: "both" });
-    var ok = S("path", { d: "M252 " + (y2 - 58) + " l9 9 l17 -20", "class": "sg-okmark", "stroke-width": 5 }, g); drawOn([ok], 730, 140, "ease-out");
+    A(pay, along(guide, 24), { duration: 300, delay: 190, easing: "cubic-bezier(.45,.05,.4,1)", fill: "both" });
+    A(pay, [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .9 }, { opacity: 0 }], { duration: 320, delay: 185, fill: "both" });
+    var ok = S("path", { d: "M252 " + (y2 - 58) + " l9 9 l17 -20", "class": "sg-okmark", "stroke-width": 5 }, g); drawOn([ok], 470, 100, "ease-out");
   }
 
   /* ---------- Money Talk: a till receipt unspools; amount lines draw on; a green tick lands ---------- */
@@ -192,11 +192,11 @@
     lines.forEach(function (yy, i) {
       var p = S("path", { d: "M" + (x0 + 12) + " " + (y0 + 16 + yy) + " h" + (i === 4 ? 72 : 100), "class": "sg-tick", "stroke-width": i === 4 ? 2.6 : 1.8 }, g);
       var L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L; p.style.strokeDashoffset = L;
-      A(p, [{ strokeDashoffset: L, opacity: 0 }, { strokeDashoffset: 0, opacity: 1 }], { duration: 200, delay: 180 + i * 70, easing: "ease-out", fill: "both" });
+      A(p, [{ strokeDashoffset: L, opacity: 0 }, { strokeDashoffset: 0, opacity: 1 }], { duration: 150, delay: 110 + i * 50, easing: "ease-out", fill: "both" });
     });
     var ok = S("path", { d: "M" + (x0 + w - 28) + " " + (y0 + h - 22) + " l6 7 12 -14", "class": "sg-okmark", "stroke-width": 3.4 }, g);
     var Lo = ok.getTotalLength(); ok.style.strokeDasharray = Lo + " " + Lo; ok.style.strokeDashoffset = Lo;
-    A(ok, [{ strokeDashoffset: Lo, opacity: 0 }, { strokeDashoffset: 0, opacity: 1 }], { duration: 220, delay: 560, easing: "ease-out", fill: "both" });
+    A(ok, [{ strokeDashoffset: Lo, opacity: 0 }, { strokeDashoffset: 0, opacity: 1 }], { duration: 160, delay: 390, easing: "ease-out", fill: "both" });
   }
 
   var PLAY = { "Frontier Tech": rocket, "AI": neural, "Fintech": swipe, "Macro": null, "Money Talk": receipt };
@@ -207,15 +207,17 @@
   function unhook() { removeEventListener("pointerdown", onSkip, true); removeEventListener("keydown", onSkip, true); removeEventListener("wheel", onSkip, true); removeEventListener("hashchange", onSkip); }
   function finish(skipped) {
     var L = live; if (!L) return; live = null; unhook(); clearTimeout(L.timer);
+    document.body.classList.remove("sig-playing");
     L.anims.forEach(function (a) { try { a.pause(); } catch (e) {} });
     if (!skipped) { L.el.remove(); return; }
-    var f = L.el.animate([{ opacity: getComputedStyle(L.el).opacity }, { opacity: 0 }], { duration: 120, easing: "ease-out", fill: "forwards" });
-    f.onfinish = function () { L.el.remove(); }; setTimeout(function () { L.el.remove(); }, 200);
+    var f = L.el.animate([{ opacity: getComputedStyle(L.el).opacity }, { opacity: 0 }], { duration: 110, easing: "ease-out", fill: "forwards" });
+    f.onfinish = function () { L.el.remove(); }; setTimeout(function () { L.el.remove(); }, 180);
   }
   /* cover(): the closed cover. Call it while the reader opens, before any page text is visible. */
   function cover(book, topic, info) {
     finish(false);
     if (!book || !has(topic) || mq.matches || !Element.prototype.animate) return false;
+    document.body.classList.add("sig-playing");
     var el = document.createElement("div"); el.className = "sg-cover cloth " + (info.cls || ""); el.setAttribute("aria-hidden", "true");
     var t = document.createElement("div"); t.className = "sgc-text";
     var k = document.createElement("span"); k.className = "sgc-k"; k.textContent = topic; t.appendChild(k);

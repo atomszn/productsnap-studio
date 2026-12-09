@@ -40,79 +40,51 @@ html[data-season="winter"] .plank::before{content:"";position:absolute;left:0;ri
 html[data-season="winter"][data-theme="dark"] .plank::before{opacity:.8;filter:drop-shadow(0 0 3px rgba(190,215,255,.35))}
 
 /* the seasonal shelf picks up a little frost and lamp light */
-html[data-season="winter"] .year-sec{position:relative;padding:14px 16px 6px;margin-left:calc(-1 * 16px);margin-right:calc(-1 * 16px);border-radius:16px;
-  background:linear-gradient(180deg,rgba(255,236,200,.45),rgba(255,236,200,0) 70%);border:1px solid rgba(190,160,110,.25)}
-html[data-season="winter"][data-theme="dark"] .year-sec{background:linear-gradient(180deg,rgba(255,180,90,.09),rgba(255,180,90,0) 70%);border-color:rgba(255,200,130,.14)}
-html[data-season="winter"] .year-sec .rw-h::after{content:" \2744";font-size:.8em;opacity:.55}
+html[data-season="winter"] .year-sec,html[data-season="winter"] .feat-sec{position:relative;padding:14px var(--pad,16px) 10px;margin-left:calc(-1 * var(--pad,16px));margin-right:calc(-1 * var(--pad,16px));border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,236,200,.36),rgba(255,236,200,0) 72%);border:1px solid rgba(190,160,110,.2)}
+html[data-season="winter"][data-theme="dark"] .year-sec,html[data-season="winter"][data-theme="dark"] .feat-sec{background:linear-gradient(180deg,rgba(255,180,90,.07),rgba(255,180,90,0) 72%);border-color:rgba(255,200,130,.12)}
 
 /* snow: atmospheric fixed canvas BEHIND content so flakes never obscure book covers or text */
-.snow-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.48;pointer-events:none}
+.snow-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.34;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.snow-canvas{display:none}}
 
-/* the small off switch, under the library stats */
-.snow-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:36px;padding:4px 12px;border-radius:999px;cursor:pointer;
-  font:600 .82rem var(--body);color:var(--ink-soft);background:color-mix(in srgb,var(--card) 80%,transparent);border:1.3px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+/* the quiet off switch, tucked cleanly into the footer so the hero stays calm */
+.snow-toggle{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:4px 11px;border-radius:999px;cursor:pointer;
+  font:600 .8rem var(--body);color:var(--ink-soft);background:color-mix(in srgb,var(--card) 80%,transparent);border:1.2px solid color-mix(in srgb,var(--ink) 20%,transparent)}
 .snow-toggle:hover{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
-.snow-toggle[aria-pressed="false"]{opacity:.8}
+.snow-toggle[aria-pressed="false"]{opacity:.75}
 .snow-toggle[hidden]{display:none}
 .snow-toggle{position:relative}
 .snow-toggle::before{content:"";position:absolute;inset:-4px 0}  /* 44px tall hit area */
 
-/* ===== v2: make the season felt on phones too (still holiday-neutral) ===== */
-
-/* snow-capped header: a soft drift along the header's bottom edge, every page that loads the season */
-html[data-season="winter"] header.topnav-wrap::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:11px;pointer-events:none;
-  background:
-    radial-gradient(circle at 11px 0,#fff 0 7px,rgba(255,255,255,0) 7.6px) 0 0/22px 11px repeat-x,
-    radial-gradient(circle at 6px 0,#fff 0 4.5px,rgba(255,255,255,0) 5px) 9px 0/35px 9px repeat-x;
-  filter:drop-shadow(0 1.5px 1px rgba(90,115,150,.35))}
-html[data-season="winter"][data-theme="dark"] header.topnav-wrap::after{opacity:.24;filter:drop-shadow(0 0 3px rgba(140,165,200,.2))}
-
-/* snow-capped logo */
-html[data-season="winter"] .brand-mark{position:relative;overflow:visible}
-html[data-season="winter"] .brand-mark::before{content:"";position:absolute;left:-4px;right:-3px;top:-7px;height:11px;pointer-events:none;
-  background:#fff;border-radius:12px 14px 6px 8px/9px 10px 5px 6px;box-shadow:0 1.5px 0 rgba(110,135,170,.55),inset 0 -2px 0 rgba(205,220,240,.9)}
-html[data-season="winter"] .brand-mark::after{content:"";position:absolute;left:8px;top:2px;width:5px;height:7px;border-radius:0 0 4px 4px;background:#fff;pointer-events:none;box-shadow:16px -2px 0 -1px #fff}
-html[data-season="winter"][data-theme="dark"] .brand-mark::before,html[data-season="winter"][data-theme="dark"] .brand-mark::after{opacity:.38}
-
-/* homepage: a light snow band drifting through the top of the hero */
+/* ===== v2: calm seasonal warmth on phones too (zero snow caps over covers, spines, or logo) ===== */
 html[data-season="winter"] .pf-hero{position:relative}
 html[data-season="winter"] .pf-hero-grid{position:relative;z-index:1}
 /* homepage hero: a canvas of crystal flakes across the top (js/season.js); static under reduced motion */
-.hero-snow{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;opacity:.38}
+.hero-snow{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;opacity:.32}
 
 /* Pulse, phones: a clearly warm lamp glow + a small lamp that fits beside the kicker */
 @media (max-width:899px){
   html[data-season="winter"] body.page-pulse::before{
-    background:radial-gradient(130vw 90vw at 92% -4%,rgba(255,186,96,.36),rgba(255,186,96,0) 64%),
-               radial-gradient(90vw 80vw at 0% 105%,rgba(150,180,215,.16),rgba(150,180,215,0) 60%)}
+    background:radial-gradient(130vw 90vw at 92% -4%,rgba(255,186,96,.30),rgba(255,186,96,0) 64%),
+               radial-gradient(90vw 80vw at 0% 105%,rgba(150,180,215,.14),rgba(150,180,215,0) 60%)}
   html[data-season="winter"][data-theme="dark"] body.page-pulse::before{
-    background:radial-gradient(130vw 90vw at 92% -4%,rgba(255,168,80,.24),rgba(255,168,80,0) 64%),
-               radial-gradient(90vw 80vw at 0% 105%,rgba(120,150,200,.10),rgba(120,150,200,0) 60%)}
+    background:radial-gradient(130vw 90vw at 92% -4%,rgba(255,168,80,.20),rgba(255,168,80,0) 64%),
+               radial-gradient(90vw 80vw at 0% 105%,rgba(120,150,200,.09),rgba(120,150,200,0) 60%)}
   html[data-season="winter"] body.page-pulse .lib{position:relative}
   html[data-season="winter"] body.page-pulse .lib::after{content:"";position:absolute;top:-10px;right:14px;width:56px;height:74px;pointer-events:none;z-index:0;
     background:
-      radial-gradient(30px 22px at 28px 58px,rgba(255,214,140,.7),rgba(255,214,140,0) 72%),
+      radial-gradient(30px 22px at 28px 58px,rgba(255,214,140,.65),rgba(255,214,140,0) 72%),
       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 74' fill='none' stroke='%233a3a36' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M28 0v34'/><path d='M14 52c1-10 7-17 14-18 7 1 13 8 14 18z' fill='%23e9c98f'/><path d='M12 52h32'/><path d='M24 52c1 4 7 4 8 0' fill='%23fff3c8'/></svg>") center/56px 74px no-repeat}
   html[data-season="winter"][data-theme="dark"] body.page-pulse .lib::after{
     background:
-      radial-gradient(34px 26px at 28px 58px,rgba(255,196,110,.6),rgba(255,196,110,0) 72%),
+      radial-gradient(34px 26px at 28px 58px,rgba(255,196,110,.55),rgba(255,196,110,0) 72%),
       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 74' fill='none' stroke='%23d8cdb9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M28 0v34'/><path d='M14 52c1-10 7-17 14-18 7 1 13 8 14 18z' fill='%238a5c0e'/><path d='M12 52h32'/><path d='M24 52c1 4 7 4 8 0' fill='%23ffd88a'/></svg>") center/56px 74px no-repeat}
   html[data-season="winter"] body.page-pulse .lib-kicker{padding-right:70px}
 }
 
-/* snow drifts on every book top (spines and covers); keep below saved ribbon & New stamp (z-index:3) */
-html[data-season="winter"] .sp-topic{position:static}
-html[data-season="winter"] .sp-topic::before{content:"";position:absolute;left:-2px;right:-2px;top:-4px;height:8px;z-index:1;pointer-events:none;
-  background:#fff;border-radius:9px 11px 4px 6px/8px 9px 3px 4px;box-shadow:0 1.5px 0 rgba(110,135,170,.5),inset 0 -2px 0 rgba(205,220,240,.85)}
-html[data-season="winter"] .bk{position:relative}
-html[data-season="winter"] .bk::before{content:"";position:absolute;left:6px;right:8px;top:-5px;height:10px;z-index:1;pointer-events:none;
-  background:#fff;border-radius:12px 16px 5px 7px/9px 10px 3px 4px;box-shadow:0 1.5px 0 rgba(110,135,170,.5),inset 0 -2px 0 rgba(205,220,240,.85)}
-html[data-season="winter"][data-theme="dark"] .sp-topic::before,html[data-season="winter"][data-theme="dark"] .bk::before{background:#eef3fb;box-shadow:0 0 5px rgba(190,215,255,.35),inset 0 -2px 0 rgba(170,190,220,.7)}
-
-/* thicker drifts on the planks */
-html[data-season="winter"] .plank::before{top:-5px;height:12px;
+/* subtle frost line on the shelf planks only */
+html[data-season="winter"] .plank::before{top:-3px;height:8px;opacity:.75;
   background:
-    linear-gradient(to bottom,rgba(255,255,255,0) 4px,#fff 4px,rgba(255,255,255,.85) 8px,rgba(255,255,255,0) 9px),
-    radial-gradient(ellipse 9px 5px at 9px 5px,#fff 0 98%,rgba(255,255,255,0)) 0 0/26px 12px repeat-x,
-    radial-gradient(ellipse 6px 4px at 6px 5px,#fff 0 98%,rgba(255,255,255,0)) 13px 0/41px 12px repeat-x}
+    linear-gradient(to bottom,rgba(255,255,255,0) 2px,#fff 2px,rgba(255,255,255,.78) 5px,rgba(255,255,255,0) 6px),
+    radial-gradient(ellipse 8px 4px at 8px 4px,#fff 0 98%,rgba(255,255,255,0)) 0 0/26px 8px repeat-x}

@@ -98,7 +98,12 @@
       ],
       "recap_pages": 9,
       "tagline": "Maths, not magic.",
-      "start_here": true
+      "start_here": true,
+      "gist_lead": [
+        "A chatbot runs on an LLM",
+        "It answers one word at a time",
+        "Give it details, keep secrets out"
+      ]
     },
     {
       "id": "ai-wrong",
@@ -195,7 +200,12 @@
         "Think like a detective."
       ],
       "recap_pages": 9,
-      "tagline": "Confident isn't correct."
+      "tagline": "Confident isn't correct.",
+      "gist_lead": [
+        "Chatbots can make up answers",
+        "They can agree too easily",
+        "Open the source"
+      ]
     },
     {
       "id": "using-ai",
@@ -285,7 +295,12 @@
         "Your move."
       ],
       "recap_pages": 8,
-      "tagline": "The higher you climb, the more you check."
+      "tagline": "The higher you climb, the more you check.",
+      "gist_lead": [
+        "Chatbots can sound sure",
+        "Let AI quiz you",
+        "Know what happens to your chats"
+      ]
     },
     {
       "id": "searching-ai",
@@ -383,7 +398,12 @@
         "Check out the source."
       ],
       "recap_pages": 9,
-      "tagline": "The summary is a starting card, not the book."
+      "tagline": "The summary is a starting card, not the book.",
+      "gist_lead": [
+        "AI answers are built from many searches",
+        "With an AI summary",
+        "Open the cited page"
+      ]
     },
     {
       "id": "jobs-school",
@@ -489,7 +509,12 @@
         "Sign my yearbook."
       ],
       "recap_pages": 10,
-      "tagline": "Use AI to think harder, not to skip the thinking."
+      "tagline": "Use AI to think harder, not to skip the thinking.",
+      "gist_lead": [
+        "Schools set their own AI rules",
+        "AI tends to change the tasks",
+        "Employers still want people"
+      ]
     },
     {
       "id": "deepfakes",
@@ -586,7 +611,12 @@
         "Your family plan: safe word, call back, never pay in a hurry."
       ],
       "recap_pages": 9,
-      "tagline": "Checking beats spotting."
+      "tagline": "Checking beats spotting.",
+      "gist_lead": [
+        "AI can copy a voice or face",
+        "Rush, secrecy and odd payment methods",
+        "Hang up, call back on a known number"
+      ]
     },
     {
       "id": "privacy",
@@ -684,7 +714,12 @@
         "The light on the glasses."
       ],
       "recap_pages": 9,
-      "tagline": "Your data, your art, your face."
+      "tagline": "Your data, your art, your face.",
+      "gist_lead": [
+        "Chats can train AI",
+        "Prompts alone don't make you an author",
+        "Smart-glasses lights help"
+      ]
     },
     {
       "id": "health",
@@ -790,7 +825,12 @@
         "Tested before trusted."
       ],
       "recap_pages": 10,
-      "tagline": "Prepare with AI. Decide with a clinician."
+      "tagline": "Prepare with AI. Decide with a clinician.",
+      "gist_lead": [
+        "Chatbots can explain",
+        "In one study",
+        "In an emergency"
+      ]
     },
     {
       "id": "ai-agents",
@@ -896,7 +936,12 @@
       ],
       "recap_pages": 10,
       "tagline": "A chatbot answers. An agent does.",
-      "updated": "2026-10-21"
+      "updated": "2026-10-21",
+      "gist_lead": [
+        "An AI agent does the job",
+        "You pay by subscription",
+        "When it slips up"
+      ]
     },
     {
       "id": "agent-built",
@@ -994,7 +1039,12 @@
         "Serves: one shopper."
       ],
       "recap_pages": 9,
-      "tagline": "A good agent is a short recipe with a human taster."
+      "tagline": "A good agent is a short recipe with a human taster.",
+      "gist_lead": [
+        "An agent is a model with tools",
+        "Give it only the access",
+        "For money moves"
+      ]
     },
     {
       "id": "ai-shopping",
@@ -1100,7 +1150,12 @@
         "Who sets the rules."
       ],
       "recap_pages": 10,
-      "tagline": "Always confirm the buy; keep the receipt."
+      "tagline": "Always confirm the buy; keep the receipt.",
+      "gist_lead": [
+        "A shopping agent can watch prices",
+        "The AI shops; the store still sells.",
+        "Keep your receipts"
+      ]
     },
     {
       "id": "what-powers-ai",
@@ -1206,7 +1261,12 @@
         "Reading the meter."
       ],
       "recap_pages": 10,
-      "tagline": "One question is small; billions add up."
+      "tagline": "One question is small; billions add up.",
+      "gist_lead": [
+        "One AI question travels to a data centre",
+        "One prompt is small",
+        "Look for figures with a date"
+      ]
     },
     {
       "id": "robots",
@@ -1313,7 +1373,12 @@
       ],
       "recap_pages": 10,
       "tagline": "Real robots are often boring arms.",
-      "updated": "2026-10-21"
+      "updated": "2026-10-21",
+      "gist_lead": [
+        "Physical AI moves real things",
+        "Ask if a robot is a demo",
+        "Workers and robots often share the job."
+      ]
     },
     {
       "id": "open-closed",
@@ -1419,7 +1484,12 @@
         "Pick the right box."
       ],
       "recap_pages": 10,
-      "tagline": "Read the licence; know where your data goes."
+      "tagline": "Read the licence; know where your data goes.",
+      "gist_lead": [
+        "Open-weight models can be downloaded",
+        "Read the licence",
+        "Know where your data goes."
+      ]
     },
     {
       "id": "tokenization",
@@ -2243,7 +2313,6 @@
       ],
       "recap_pages": 10,
       "tagline": "Five roads for one $600 bike.",
-      "vol": 1,
       "updated": "2026-10-22",
       "gist_lead": [
         "A card tap is approved in seconds, but the money follows later",
@@ -2719,7 +2788,12 @@
           "url": "https://www.lac.org.na/laws/2026/8872.pdf"
         }
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-10-25",
+      "gist_lead": [
+        "Starlink beams internet from thousands of satellites",
+        "Each satellite passes overhead in minutes",
+        "Ordinary phones are next"
+      ]
     },
     {
       "id": "spacex-rockets",
@@ -2900,7 +2974,12 @@
           "url": "https://www.nasa.gov/directorates/smd/how-long-does-it-take-to-get-to-the-moon-mars-jupiter-we-asked-a-nasa-expert-episode-51/"
         }
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-10-25",
+      "gist_lead": [
+        "A Falcon 9 launch lists at $74 million",
+        "Reuse means only the upper stage is lost.",
+        "Starship needs 6 to 22 launches"
+      ]
     },
     {
       "id": "boring-company",
@@ -3090,7 +3169,12 @@
           "url": "https://lasvegassun.com/news/2026/feb/14/federal-regulators-uphold-nevada-oshas-withdrawal/"
         }
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-10-25",
+      "gist_lead": [
+        "Tunnels are slow and costly",
+        "Boring shrinks the tunnel to 12 feet",
+        "The Vegas Loop has 14 stations"
+      ]
     },
     {
       "id": "how-neuralink-works",
@@ -3280,7 +3364,12 @@
           "url": "https://www.newsweek.com/elon-musk-neuralink-blindsight-brain-chip-2052917"
         }
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-10-25",
+      "gist_lead": [
+        "Paralysis cuts the path from brain to muscle",
+        "Neuralink's N1 puts 1,000+ electrodes",
+        "Neuralink had 21 people enrolled"
+      ]
     },
     {
       "id": "how-electric-cars-work",
@@ -3470,7 +3559,12 @@
           "url": "https://www.coxautoinc.com/insights/sept-2026-atp-report/"
         }
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-10-25",
+      "gist_lead": [
+        "Around 2010 EVs",
+        "A battery shuttles lithium ions",
+        "Tesla proved the cars and chargers"
+      ]
     },
     {
       "id": "how-humanoid-robots-work",
@@ -3660,7 +3754,12 @@
           "url": "https://www.goldmansachs.com/insights/articles/the-global-market-for-robots-could-reach-38-billion-by-2035"
         }
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-10-25",
+      "gist_lead": [
+        "Humanoids are shaped like us",
+        "Robots learn in simulation",
+        "As of Oct 2026 only 13,000 to 18,000 shipped"
+      ]
     },
     {
       "id": "nuclear-for-ai",
@@ -3850,7 +3949,12 @@
           "url": "https://www.energy.gov/ne/articles/5-fast-facts-about-spent-nuclear-fuel"
         }
       ],
-      "updated": "2026-10-25"
+      "updated": "2026-10-25",
+      "gist_lead": [
+        "AI (artificial intelligence) data centres need huge amounts of power",
+        "A reactor is a kettle",
+        "As of Oct 2026 big tech has signed gigawatts of deals"
+      ]
     },
     {
       "id": "ai-compute",
@@ -4042,7 +4146,12 @@
       ],
       "palette": "bright cookbook / kitchen-blueprint: cream paper #FFFDF6 with a light-blue blueprint grid; ink #22313F; tomato #D64826, teal #0E877C, sunflower #FFC93C, sky #2A76C4; pencil sketch art with flat watercolor washes.",
       "layout": "recipe card: tomato 'RECIPE nn/12' tab and a coloured badge pill, Fredoka titles with a sunflower highlighter stroke, Lexend body, Kalam sticky-note lines for Kai and Our read, rounded taped photo frames with numbered map badges, dark-header comparison tables, rounded bar charts, dashed footer rule.",
-      "format": "phone cards, 1600 wide, 2326-3000 tall, 12 cards"
+      "format": "phone cards, 1600 wide, 2326-3000 tall, 12 cards",
+      "gist_lead": [
+        "Compute is the math chips do",
+        "Each new Nvidia chip burns more power",
+        "As of Nov 2026, builders chase power"
+      ]
     },
     {
       "id": "where-the-money-goes",
@@ -4247,7 +4356,12 @@
         }
       ],
       "vol": 1,
-      "updated": "2026-11-28"
+      "updated": "2026-11-28",
+      "gist_lead": [
+        "Revenue is only the slice the company gets to count",
+        "A margin is profit as a share of revenue",
+        "Four gauges tell you whether a company keeps its money"
+      ]
     },
     {
       "id": "priced-before-profit",
@@ -4443,7 +4557,12 @@
           "url": "https://www.reuters.com/article/business/wework-agrees-9-billion-spac-merger-to-finally-get-stock-market-listing-idUSKBN2BI1DD/"
         }
       ],
-      "vol": 2
+      "vol": 2,
+      "gist_lead": [
+        "Investors price a startup on where it is heading",
+        "A valuation is price per share times all the shares",
+        "Every funding round and the IPO dilute existing owners' percentages"
+      ]
     },
     {
       "id": "same-price-different-story",
@@ -4631,7 +4750,12 @@
           "url": "https://pressroom.toyota.com/tmc-announces-april-through-march-2026-financial-results/"
         }
       ],
-      "vol": 3
+      "vol": 3,
+      "gist_lead": [
+        "Market cap is price × shares",
+        "P/E is share price ÷ profit per share",
+        "AI companies get high multiples"
+      ]
     }
   ],
   "moved": {

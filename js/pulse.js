@@ -289,7 +289,7 @@
     loadFull().catch(function () {});
     if (reduce()) return go();
     var bt = window.PulseSig && a.dataset.topic ? PulseSig.burst(a.querySelector(".sp-body,.cv") || a, a.dataset.topic) : 0; // the shelf's quick flourish
-    a.classList.add("pulling"); setTimeout(function () { a.classList.remove("pulling"); go(); }, bt ? 200 : vtOK() ? 110 : 160);
+    a.classList.add("pulling"); setTimeout(function () { a.classList.remove("pulling"); go(); }, bt ? 90 : vtOK() ? 65 : 90);
   }
   function bar(b, cls) { var pr = progress(b), w = el("span", cls); w.setAttribute("aria-hidden", "true"); var f = el("i"); f.style.width = Math.round(pr * 100) + "%"; w.appendChild(f); if (!pr || isDone(b)) w.hidden = true; return w; }
   /* a cover: the shelf's cloth (each shelf has its own weave, so colour is never the only cue), the book's own first page as art,
@@ -449,13 +449,81 @@
     if (window.ResizeObserver && !host._propRO) { host._propRO = new ResizeObserver(fitPropsSoon); host._propRO.observe(host); }
     if (query || document.body.classList.contains("searching")) renderResults();
   }
+  var featTab = "start", yearHandled = false;
   function renderHome(host) {
     var c = continueCard(); if (c) host.appendChild(c);
-    var p = pathRow(); if (p) host.appendChild(p);
-    var n = newRow(); if (n) host.appendChild(n);
-    var y = yearRow(); if (y) { host.appendChild(y); if (location.hash === "#year") requestAnimationFrame(function () { y.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" }); }); }
+    var cq = curiosityRow(); if (cq) host.appendChild(cq);
+    var f = featuredRow(); if (f) {
+      host.appendChild(f);
+      if (location.hash === "#year" && !yearHandled) {
+        yearHandled = true;
+        history.replaceState(null, "", location.pathname + location.search);
+        requestAnimationFrame(function () { f.scrollIntoView({ block: "start", behavior: reduce() ? "auto" : "smooth" }); });
+      }
+    }
     host.appendChild(el("h2", "lib-h", "The shelves"));
     TOPICS.forEach(function (t) { var bs = booksOf(t.name); if (bs.length) host.appendChild(shelfRow(t, bs)); });
+  }
+  function curiosityRow() {
+    var Q = (lib.questions || []).slice(0, 3); if (!Q.length) return null;
+    var w = el("div", "curiosity"); w.setAttribute("role", "group"); w.setAttribute("aria-label", "Popular questions");
+    w.appendChild(el("span", "cur-k", "Curious?"));
+    var sc = el("div", "cur-list");
+    Q.forEach(function (q) {
+      var b = el("button", "cur-q", q); b.type = "button";
+      b.onclick = function (e) { e.stopPropagation(); $("ask-input").value = q; syncClear(); ask(q); };
+      sc.appendChild(b);
+    });
+    w.appendChild(sc);
+    return w;
+  }
+  function featuredRow() {
+    var P = (lib.path || []).map(find).filter(Boolean);
+    var latest = lib.books.slice().sort(function (a, c) { return (c.added_at || c.added || "").localeCompare(a.added_at || a.added || ""); }).slice(0, 5);
+    var S = window.PSNAP_SEASON, best = S && S.active && S.best ? S.best.map(find).filter(Boolean) : [];
+    var tabs = [];
+    if (P.length >= 2) tabs.push({ id: "start", label: "Start here", sub: "One easy book from each shelf, in this order.", items: function () { return P.map(function (b, i) { return cover(b, { step: i + 1, eager: i < 3 }); }); }, cls: "covers path" });
+    if (latest.length >= 3) tabs.push({ id: "latest", label: "Latest", sub: "Newest picture books off the pencil.", items: function () { return latest.map(function (b, i) { return cover(b, { eager: i < 3 }); }); }, cls: "covers" });
+    if (best.length >= 3) tabs.push({ id: "best", label: "Best of 2026", sub: (S && S.bestSub) || "Our picks from this year\u2019s shelves, two per topic.", items: function () { return best.map(function (b, i) { return cover(b, { eager: i < 3 }); }); }, cls: "covers" });
+    if (!tabs.length) return null;
+    if (location.hash === "#year" && tabs.some(function (x) { return x.id === "best"; })) featTab = "best";
+    if (!tabs.some(function (x) { return x.id === featTab; })) featTab = tabs[0].id;
+    var s = el("section", "feat-sec"); s.id = "featured"; s.setAttribute("aria-label", "Featured books");
+    var head = el("div", "feat-head");
+    var bar = el("div", "feat-tabs"); bar.setAttribute("role", "tablist"); bar.setAttribute("aria-label", "Featured collections");
+    var sub = el("p", "rw-sub feat-sub");
+    var panel = el("div", "feat-panel"); panel.id = "feat-panel"; panel.setAttribute("role", "tabpanel");
+    function paintTab(id, focusTab) {
+      featTab = id;
+      var curT = tabs.filter(function (x) { return x.id === id; })[0] || tabs[0];
+      [].forEach.call(bar.querySelectorAll("[role=tab]"), function (bt) {
+        var on = bt.dataset.tab === curT.id;
+        bt.setAttribute("aria-selected", String(on));
+        bt.tabIndex = on ? 0 : -1;
+        if (on && focusTab) bt.focus();
+      });
+      sub.textContent = curT.sub;
+      panel.setAttribute("aria-labelledby", "feat-tab-" + curT.id);
+      panel.innerHTML = "";
+      panel.appendChild(swipeRow(curT.label, curT.items(), curT.cls));
+      wireRows(panel);
+    }
+    tabs.forEach(function (tb, ti) {
+      var bt = el("button", "feat-tab", tb.label); bt.type = "button"; bt.id = "feat-tab-" + tb.id;
+      bt.setAttribute("role", "tab"); bt.setAttribute("aria-controls", "feat-panel"); bt.dataset.tab = tb.id;
+      bt.onclick = function () { paintTab(tb.id, false); };
+      bt.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+        e.preventDefault();
+        var next = e.key === "Home" ? tabs[0] : e.key === "End" ? tabs[tabs.length - 1] : tabs[(ti + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        paintTab(next.id, true);
+      });
+      bar.appendChild(bt);
+    });
+    head.appendChild(bar); head.appendChild(sub);
+    s.appendChild(head); s.appendChild(panel);
+    paintTab(featTab, false);
+    return s;
   }
   function rowHead(h, sub, extra) {
     var hd = el("header", "rw-head"), tx = el("div"); tx.appendChild(h); if (sub) tx.appendChild(el("p", "rw-sub", sub)); hd.appendChild(tx);
@@ -475,6 +543,8 @@
   }
   function wireRows(host) {
     [].forEach.call(host.querySelectorAll(".row"), function (r) {
+      if (r._wired) return;
+      r._wired = 1;
       var sc = r.querySelector(".row-scroll"), pv = r.querySelector(".row-prev"), nx = r.querySelector(".row-next");
       var upd = function () { var max = sc.scrollWidth - sc.clientWidth; r.classList.toggle("can-l", sc.scrollLeft > 4); r.classList.toggle("can-r", sc.scrollLeft < max - 4); };
       sc.addEventListener("scroll", function () { requestAnimationFrame(upd); }, { passive: true }); upd(); setTimeout(upd, 300);
@@ -495,44 +565,53 @@
     var s = el("section", "shelf " + tcls(t.name)); s.setAttribute("aria-labelledby", "sh-" + t.slug);
     var h = el("h2", "sh-name"); h.id = "sh-" + t.slug; h.innerHTML = '<span class="sh-ico">' + ico(t.name) + "</span>"; h.appendChild(document.createTextNode(t.name));
     var read = bs.filter(isDone).length;
+    var isSmallSeries = bs.length <= 4;
+    var isVolSeries = isSmallSeries && bs.every(function (b) { return !!b.vol; });
     var all = el("a", "sh-all"); all.href = "#shelf/" + t.slug; all.innerHTML = "See all " + bs.length + '<span class="sr-only"> ' + t.name + " books</span> \u2192";
     all.onclick = function (e) { e.preventDefault(); go2("#shelf/" + t.slug); };
-    s.appendChild(rowHead(h, t.desc + (read ? " \u00b7 \u2713 " + read + " of " + bs.length + " read" : ""), all));
+    var desc = (isVolSeries ? bs.length + "-part series \u00b7 read in order. " : "") + t.desc + (read ? " \u00b7 \u2713 " + read + " of " + bs.length + " read" : "");
+    s.appendChild(rowHead(h, desc, all));
+    // Large shelves (10+ books): compact sub-topic jump pills right under the shelf header
+    if (bs.length >= 10 && t.subs && t.subs.length) {
+      var subs = t.subs.filter(function (sb) { return bs.filter(function (b) { return b.sub === sb; }).length >= 2; });
+      if (subs.length >= 2) {
+        var jw = el("div", "sh-jumps"); jw.setAttribute("role", "group"); jw.setAttribute("aria-label", t.name + " quick jumps");
+        subs.forEach(function (sb) {
+          var cnt = bs.filter(function (b) { return b.sub === sb; }).length;
+          var jb = el("button", "sh-jump", sb); jb.type = "button"; jb.appendChild(el("span", "cn", " " + cnt));
+          jb.onclick = function () { pendingSub = sb; go2("#shelf/" + t.slug); };
+          jw.appendChild(jb);
+        });
+        s.appendChild(jw);
+      }
+    }
+    if (isSmallSeries) {
+      // Adaptive shelf: <= 4 books display face-out as curated covers instead of lonely spines on an empty plank
+      s.classList.add("is-covers");
+      s.appendChild(swipeRow(t.name + " shelf", bs.map(function (b) { return cover(b); }), "covers shelf-covers"));
+      return s;
+    }
     var items = bs.slice(0, ROW_MAX).map(spine);
     if (bs.length > ROW_MAX) { var more = el("a", "row-more"); more.href = "#shelf/" + t.slug; more.innerHTML = "<b>+" + (bs.length - ROW_MAX) + " more</b><span>See all \u2192</span>"; more.onclick = all.onclick; items.push(more); }
     s.appendChild(swipeRow(t.name + " shelf", items, "spines"));
     s.appendChild(el("div", "plank"));
     return s;
   }
-  /* ---------- shelf props: sketches in the spare space after a shelf's last book (decorative, aria-hidden, never between books, never scroll) ----------
-     Measured once after layout and again on resize: >=60px bookend (+ the last book leans from ~100px), >=130px one topic prop,
-     >=280px the framed quote (at most one per page, picked by date among the roomiest shelves), >=420px a plant. A full row gets nothing. */
+  /* ---------- shelf props: restraint — at most 1 bookend + 1 signature topic sketch in spare space after a spine shelf's last book ---------- */
   var PROP = {
     end: '<svg viewBox="0 0 26 120"><path class="dc-end" d="M4 118V60c0-7 5-12 12-12h6v70z"/><path d="M8 70h10" stroke-opacity=".4"/></svg>',
-    stack: '<svg viewBox="0 0 70 60"><rect class="dc-b1" x="4" y="44" width="60" height="14" rx="2"/><rect class="dc-b2" x="9" y="31" width="50" height="13" rx="2"/><rect class="dc-b3" x="2" y="20" width="56" height="11" rx="2"/><path d="M12 51h34M16 37h28M10 25h30" stroke-opacity=".45"/></svg>',
-    plant: '<svg viewBox="0 0 56 110"><path class="dc-leaf" d="M28 66c-2-16-12-24-20-32 12 2 20 12 20 24 0-18 4-32 14-44-2 18-7 32-12 44 4-10 12-16 22-18-8 8-14 18-18 28"/><path class="dc-pot" d="M10 66h36l-5 42H15z"/><path d="M8 66h40"/></svg>',
-    cup: '<svg viewBox="0 0 54 70"><path class="dc-cup" d="M6 30h32v26c0 7-5 12-12 12h-8c-7 0-12-5-12-12z"/><path d="M38 36h4c5 0 8 4 8 8s-3 8-8 8h-4"/><path d="M16 22c-3-4 3-7 0-12M26 22c-3-4 3-7 0-12" stroke-opacity=".5"/></svg>',
     rocket: '<svg viewBox="0 0 48 110"><path class="dc-fin" d="M15 44l-9 15 9-3zM33 44l9 15-9-3z"/><path class="dc-rk" d="M24 5c9 10 12 25 9 52H15C12 30 15 15 24 5z"/><circle cx="24" cy="31" r="5"/><path d="M19 57l-1 6h12l-1-6M24 63v34M12 107h24l-3-10H15z"/><path d="M21 67c1 3-1 5 0 8M27 67c-1 3 1 5 0 8" stroke-opacity=".45"/></svg>',
     piggy: '<svg viewBox="0 0 80 60"><path class="dc-pig" d="M12 32c0-13 13-22 29-22 13 0 23 6 27 14h5v12h-4c-2 4-5 7-9 9l-2 11h-8l-1-7H32l-1 7h-8l-3-11c-5-3-8-7-8-13z"/><path d="M50 13l5-8 4 10M34 15h12M12 30c-6 1-9-4-5-7"/><circle cx="60" cy="25" r="1.4" fill="currentColor"/><path d="M71 28v4" stroke-opacity=".6"/></svg>',
     coins: '<svg viewBox="0 0 74 60"><path class="dc-coin" d="M4 58V33h24v25zM32 58V17h24v41z"/><ellipse class="dc-coin" cx="16" cy="33" rx="12" ry="3.5"/><ellipse class="dc-coin" cx="44" cy="17" rx="12" ry="3.5"/><path d="M4 41h24M4 49h24M32 25h24M32 33h24M32 41h24M32 49h24" stroke-opacity=".5"/><ellipse class="dc-coin" cx="65" cy="55" rx="8" ry="3"/></svg>',
     robot: '<svg viewBox="0 0 60 84"><path d="M30 16V8"/><circle cx="30" cy="6" r="2.5"/><rect class="dc-bot" x="14" y="16" width="32" height="24" rx="6"/><circle cx="23" cy="28" r="2.4"/><circle cx="37" cy="28" r="2.4"/><path d="M25 35h10"/><rect class="dc-bot" x="18" y="44" width="24" height="26" rx="4"/><path d="M18 50l-8 10M42 50l8 10M24 70v12M36 70v12M20 82h8M32 82h8"/></svg>',
-    receipt: '<svg viewBox="0 0 54 88"><path class="dc-rcpt" d="M8 6h38v76l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-3 4z"/><path d="M15 20h24M15 30h18M15 40h24M15 50h14M15 62h24" stroke-opacity=".6"/><path d="M33 66l3 3 6-7" stroke-width="2"/></svg>',
-    pin: '<svg viewBox="0 0 80 40"><path d="M40 4L6 39M40 4l34 35" stroke-width="1" stroke-opacity=".7"/><circle cx="40" cy="4" r="3.2" fill="#c4544a"/></svg>'
+    receipt: '<svg viewBox="0 0 54 88"><path class="dc-rcpt" d="M8 6h38v76l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-3 4z"/><path d="M15 20h24M15 30h18M15 40h24M15 50h14M15 62h24" stroke-opacity=".6"/><path d="M33 66l3 3 6-7" stroke-width="2"/></svg>'
   };
   var TOPIC_PROP = { "frontier-tech": "rocket", fintech: "piggy", macro: "coins", ai: "robot", "money-talk": "receipt" };
-  var QUOTES = { /* short hand-lettered shelf lines */
-    "frontier-tech": ["Space travel. Still no legroom."],
-    ai: ["Artificial intelligence. Natural confusion."],
-    fintech: ["Moving money faster. Mostly away.", "Buy now. Panic later."],
-    macro: ["Strong economy. Weak wallet."],
-    "money-talk": ["Revenue is loud. Profit is quiet."]
-  };
 
   function prop(k) { var d = el("span", "pr-" + k); d.innerHTML = PROP[k].replace("<svg ", '<svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" '); return d; }
-  function dayNo() { var d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); } /* the local calendar day: one quote per day, no timers */
   function fitProps() {
-    var S = [].slice.call(document.querySelectorAll("#shelves > section.shelf")); if (!S.length) return;
-    var phone = matchMedia("(max-width:640px)").matches, vw = document.documentElement.clientWidth, day = dayNo();
+    var S = [].slice.call(document.querySelectorAll("#shelves > section.shelf:not(.is-covers)")); if (!S.length) return;
+    var phone = matchMedia("(max-width:640px)").matches, vw = document.documentElement.clientWidth;
     var info = S.map(function (s, idx) {
       var r = s.querySelector(".row"), sc = r && r.querySelector(".row-scroll"); if (!sc) return null;
       [].forEach.call(r.querySelectorAll(".props"), function (n) { n.remove(); });
@@ -543,69 +622,25 @@
       var spare = sc.scrollWidth > sc.clientWidth + 1 ? 0 : Math.floor(right - last.getBoundingClientRect().right);
       return { s: s, r: r, sc: sc, last: last, idx: idx, right: right, spare: spare, slug: (s.className.match(/\bt-([\w-]+)/) || [])[1] };
     }).filter(Boolean);
-    /* the framed quote: at most one per page, on a shelf with room, rotating by date among the roomiest; a second only on the bottom shelf with lots of room, far from the first */
-    var C = info.filter(function (x) { return x.spare >= (phone ? 120 : 280) && QUOTES[x.slug] && (x.slug !== "ai" || !phone); }).sort(function (a, b) { return b.spare - a.spare; });
-    var Q = [], pl = 1;
-    if (C.length) {
-      var pool = C.slice(0, Math.max(1, Math.ceil(C.length / 2))); pl = pool.length; var q1 = pool[day % pool.length], L = info[info.length - 1]; Q.push(q1);
-      if (!phone && L !== q1 && C.indexOf(L) >= 0 && L.spare >= 600 && L.idx - q1.idx >= 2) Q.push(L);
-    }
+    /* Restraint: at most 1 bookend + 1 signature topic sketch per spine shelf — clean and calm, never cluttered */
     info.forEach(function (x) {
       if (x.spare < 60) return;
       if (x.spare >= 100 && x.last.classList.contains("sp")) x.last.classList.add(x.idx % 2 ? "is-lean-left" : "is-lean-right");
       var lr = x.last.getBoundingClientRect(), rr = x.r.getBoundingClientRect(), lean = x.last.classList.contains("is-lean-right");
-      var gap = lean ? (phone ? 8 : 10) : 4; /* a 5° lean meets the bookend top (~100px tall) about 9px out */
+      var gap = lean ? (phone ? 8 : 10) : 4;
       var box = el("div", "props"); box.setAttribute("aria-hidden", "true");
       box.style.left = (lr.right - rr.left + gap) + "px"; box.style.width = Math.max(0, x.right - lr.right - gap) + "px";
       box.style.top = (x.sc.getBoundingClientRect().top - rr.top) + "px";
       box.appendChild(prop("end"));
       if (x.spare >= 130 && TOPIC_PROP[x.slug] && (x.slug !== "ai" || !phone)) box.appendChild(prop(TOPIC_PROP[x.slug]));
-      var frame = null, big = Q.indexOf(x) >= 0 && x.spare >= 280;
-      if (Q.indexOf(x) >= 0) {
-        var lines = QUOTES[x.slug]; frame = el("span", "pr-quote" + (big ? "" : " sm")); frame.innerHTML = PROP.pin.replace("<svg ", '<svg fill="none" stroke="currentColor" focusable="false" ');
-        var qt = el("span"); lines[(Math.floor(day / pl) + x.idx) % lines.length].split(". ").forEach(function (t, i, A) { qt.appendChild(el("b", "", t + (i < A.length - 1 ? "." : ""))); }); frame.appendChild(qt);
-        if (big) box.appendChild(frame);
-      }
-      if (x.spare >= 420) box.appendChild(prop("plant"));
-      if (x.spare >= 560 && Q.indexOf(x) < 0) box.appendChild(prop(x.idx % 2 ? "cup" : "stack"));
       x.r.appendChild(box);
-      while (box.lastChild && box.scrollWidth > box.clientWidth + 1) box.removeChild(box.lastChild); /* never crowd: drop from the end until it fits */
+      while (box.lastChild && box.scrollWidth > box.clientWidth + 1) box.removeChild(box.lastChild);
       if (!box.firstChild) { box.remove(); x.last.classList.remove("is-lean-left", "is-lean-right"); }
-      /* narrow screens: a compact frame hangs on the wall above the props (out of the flow, so it never pushes the bookend or prop) */
-      if (frame && !big && box.parentNode) { box.appendChild(frame); var fr = frame.lastChild.getBoundingClientRect(), bx = box.getBoundingClientRect(); if (fr.left < bx.left || fr.right > bx.right || frame.offsetTop + frame.offsetHeight > box.clientHeight - 112) frame.remove(); }
     });
   }
   var propT = 0; function fitPropsSoon() { cancelAnimationFrame(propT); propT = requestAnimationFrame(fitProps); }
   addEventListener("resize", fitPropsSoon); addEventListener("load", fitPropsSoon);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPropsSoon);
-  function pathRow() {
-    var P = (lib.path || []).map(find).filter(Boolean); if (P.length < 2) return null;
-    var s = el("section", "path-sec"); s.setAttribute("aria-labelledby", "path-h");
-    var h = el("h2", "rw-h", "New to Pulse? Start here"); h.id = "path-h";
-    s.appendChild(rowHead(h, "One easy book from each shelf, in this order."));
-    s.appendChild(swipeRow("Start here", P.map(function (b, i) { return cover(b, { step: i + 1, eager: i < 3 }); }), "covers path"));
-    return s;
-  }
-  /* seasonal "Year in review" shelf: only while js/season.js says the season is on (it retires itself on its end date) */
-  function yearRow() {
-    var S = window.PSNAP_SEASON; if (!S || !S.active || !S.best) return null;
-    var B = S.best.map(find).filter(Boolean); if (B.length < 3) return null;
-    var s = el("section", "year-sec"); s.id = "year"; s.setAttribute("aria-labelledby", "year-h");
-    var h = el("h2", "rw-h", S.bestTitle || "Year in review"); h.id = "year-h";
-    s.appendChild(rowHead(h, S.bestSub || ""));
-    s.appendChild(swipeRow(S.bestTitle || "Year in review", B.map(function (b) { return cover(b); }), "covers"));
-    return s;
-  }
-  function newRow() {
-    var F = freshSet(), B = lib.books.filter(function (b) { return F[b.id]; }); if (!B.length) return null;
-    var s = el("section", "new-sec"); s.setAttribute("aria-labelledby", "new-h");
-    var h = el("h2", "rw-h", "New this week"); h.id = "new-h";
-    var un = B.filter(function (b) { return !opens[b.id]; }).length; if (un) { h.appendChild(document.createTextNode(" ")); h.appendChild(el("span", "nw", un + " new")); }
-    var opened = TOPICS.filter(function (t) { var bs = booksOf(t.name); return bs.length && bs.every(function (b) { return F[b.id]; }); }).map(function (t) { return t.name; });
-    s.appendChild(rowHead(h, opened.length ? "Fresh off the press: the " + opened.join(" and ") + " shelf opens." : "Fresh off the press."));
-    s.appendChild(swipeRow("New this week", B.map(function (b) { return cover(b); }), "covers"));
-    return s;
-  }
   function continueCard() {
     var L = ls(LS.last); if (!L || !find(L.id) || ls(LS.lastX) === L.id + "/" + L.p) return null;
     var b = find(L.id); if (isDone(b) || L.p > np(b) + 1) return null;
@@ -622,7 +657,7 @@
     x.onclick = function () { ls(LS.lastX, L.id + "/" + L.p); w.remove(); var f2 = document.querySelector("#shelves a"); if (f2) f2.focus(); };
     w.appendChild(a); w.appendChild(x); return w;
   }
-  /* one shelf: header, sub-topic chips (shelves of 8+ books, sub-topics of 3+), order, and a hide-read switch */
+  /* one shelf: header, sub-topic chips (shelves of 6+ books, sub-topics of 2+), order, and a hide-read switch */
   function renderTopic(host, t) {
     var all = booksOf(t.name), read = all.filter(isDone).length, total = all.reduce(function (s, b) { return s + (b.minutes || 5); }, 0);
     var hero = el("section", "tp-hero " + tcls(t.name));
@@ -635,7 +670,7 @@
     var pf = el("i"); pf.style.width = Math.round(read / all.length * 100) + "%"; pb.appendChild(pf); hero.appendChild(pb);
     host.appendChild(hero);
     var ctl = el("div", "tp-ctl");
-    var subs = all.length >= 8 ? (t.subs || []).filter(function (s) { return all.filter(function (b) { return b.sub === s; }).length >= 3; }) : [];
+    var subs = all.length >= 6 ? (t.subs || []).filter(function (s) { return all.filter(function (b) { return b.sub === s; }).length >= 2; }) : [];
     if (subs.indexOf(tSub) < 0) tSub = "All";
     if (subs.length >= 2) {
       var sc = el("div", "subchips"); sc.setAttribute("role", "group"); sc.setAttribute("aria-label", t.name + " sub-topics");
@@ -746,7 +781,7 @@
     if (document.body.classList.contains("searching")) return;
     document.body.classList.add("searching"); renderResults();
     // phones: bring the bar to the top of the screen so the results have the room above the keyboard
-    if (touch) requestAnimationFrame(function () { var nv = document.querySelector("header.topnav-wrap"), y = $("bar-anchor").getBoundingClientRect().top + (window.pageYOffset || 0) - (nv ? nv.offsetHeight : 0); if (Math.abs((window.pageYOffset || 0) - y) > 2) window.scrollTo({ top: y, behavior: "instant" }); fitResults(); });
+    if (touch) requestAnimationFrame(function () { var y = $("bar-anchor").getBoundingClientRect().top + (window.pageYOffset || 0); if (Math.abs((window.pageYOffset || 0) - y) > 2) window.scrollTo({ top: y, behavior: "instant" }); fitResults(); });
   }
   function closeSearch() { searchClosedAt = Date.now(); document.body.classList.remove("searching"); $("lib-results").hidden = true; $("lib-results").innerHTML = ""; $("ask-hint").textContent = ""; }
   /* the search field only takes focus when the reader taps it (or presses "/" on a keyboard device); never as a side effect, so no phone keyboard pops up */
@@ -1000,7 +1035,14 @@
     $("rd-more").hidden = true;
     $("rd-count").textContent = end ? "Finished" : P[i].gist ? "Summary" : "Page " + i + " of " + (P.length - 1);
     var dots = $("rd-dots"); dots.innerHTML = ""; dots.classList.toggle("seg", P.length - 1 > 9); // long books: a slim segmented bar, always one row
-    P.forEach(function (q, k) { if (q.gist) return; var d = el("button", "dot" + (k === i ? " on" : "")); d.type = "button"; d.setAttribute("aria-label", "Page " + k + " of " + (P.length - 1)); if (k === i) d.setAttribute("aria-current", "page"); d.dataset.i = k; d.onclick = function (e) { go(nearestDot(e, k)); }; dots.appendChild(d); }); // one dot per drawn page
+    P.forEach(function (q, k) {
+      var d = el("button", "dot" + (q.gist ? " dot-sum" : "") + (k === i ? " on" : k < i ? " seen" : ""));
+      d.type = "button";
+      d.setAttribute("aria-label", q.gist ? "Summary (60-second version)" : "Page " + k + " of " + (P.length - 1));
+      if (k === i) d.setAttribute("aria-current", "page");
+      d.dataset.i = k; d.onclick = function (e) { go(nearestDot(e, k)); };
+      dots.appendChild(d);
+    }); // index 0 = Summary pill, 1..N = drawn pages
     var bk = $("book"), base = parseFloat(bk.dataset.ar || "0.58");
     var baseClamped = Math.max(0.54, Math.min(0.78, base));
     var pgObj = !end && i > 0 ? cur.pages[i - 1] : null;
@@ -1077,10 +1119,9 @@
       askReset(); if (!$("rd-askp").hidden) { $("rd-askp").hidden = true; $("rd-ask").setAttribute("aria-expanded", "false"); }
       opens[id] = (opens[id] || 0) + 1; ls(LS.opens, opens);
       var bk = $("book"); bk.classList.remove("opening"); void bk.offsetWidth;
-      /* the shelf's signature: a closed cloth cover lands first (the shelf morph lands on it), then the moment plays across it and it swings open.
-         Once per book per visit, only when opening at the start, never under reduced motion; tap to skip. AI keeps the plain open. */
-      var sig = idx === 0 && !sigSeen[id] && window.PulseSig && PulseSig.has(b.topic) && !reduce() && PulseSig.cover(bk, b.topic, { title: b.title, cls: tcls(b.topic) });
-      if (sig) { sigSeen[id] = 1; setTimeout(function () { if (cur === b) PulseSig.play(); }, vtOn ? 400 : 140); }
+      /* the shelf's signature: plays once per shelf topic per session so book #1 feels magical (~1s) and subsequent books open fast (~0.34s). */
+      var sig = idx === 0 && !sigSeen[b.topic] && window.PulseSig && PulseSig.has(b.topic) && !reduce() && PulseSig.cover(bk, b.topic, { title: b.title, cls: tcls(b.topic) });
+      if (sig) { sigSeen[b.topic] = 1; setTimeout(function () { if (cur === b) PulseSig.play(); }, vtOn ? 220 : 80); }
       else if (!reduce() && !vtOn) bk.classList.add("opening");
       setTimeout(function () { if (cur) { var cb = $("rd-close"); cb.classList.toggle("nofv", !kbdNav); cb.focus({ preventScroll: true }); } }, 30);
     }
@@ -1301,9 +1342,16 @@
   }
   function fallbackCopy(t) { try { var ta = el("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); ta.remove(); return ok; } catch (e) { return false; } }
 
+  var pendingSub = "";
   function route() {
     var h = location.hash;
     if (h === "#topics") { history.replaceState(null, "", location.pathname + location.search); h = ""; } // the old Topics view is now the home rows
+    if (h === "#year") {
+      featTab = "best"; yearHandled = false;
+      if (libSlug) { libSlug = ""; tSub = "All"; }
+      if (cur) { var wy = cur; hideReader(wy); } else renderLib();
+      return;
+    }
     var m = h.match(/^#book\/([a-z0-9-]+)(?:\/(\d+))?/);
     if (m && moved(m[1])) {
       var mv = moved(m[1]), to = mv.to && find(mv.to);
@@ -1318,7 +1366,9 @@
     }
     var s = h.match(/^#shelf\/([a-z0-9-]+)/), want = s ? s[1] : "";
     if (want && !TOPICS.some(function (t) { return t.slug === want; })) { history.replaceState(null, "", location.pathname + location.search); want = ""; toast("That shelf isn\u2019t here"); }
-    var changed = want !== libSlug; if (changed) { cancelRestore(); libSlug = want; tSub = "All"; if (want) emitPulse("pulse shelf", { shelf: want }); }
+    var changed = want !== libSlug;
+    if (changed) { cancelRestore(); libSlug = want; tSub = pendingSub || "All"; pendingSub = ""; if (want) emitPulse("pulse shelf", { shelf: want }); }
+    else if (pendingSub) { tSub = pendingSub; pendingSub = ""; renderLib(); }
     if (cur) { var was = cur; withVT($("book"), dstOf(was), function () { if (changed) libY = 0; hideReader(was); }); }
     else if (changed) { renderLib(); jump(0); }
   }
@@ -1462,13 +1512,13 @@
     // close the search sheet when tapping empty background or empty whitespace inside #lib-results (never during touch-scroll, #ask-hint / detached clicks, or a tap that began in #lib-bar before hero collapse)
     var sDown = null;
     document.addEventListener("pointerdown", function (e) {
-      sDown = { x: e.clientX, y: e.clientY, inBar: !!(e.target && e.target.closest && e.target.closest("#lib-bar, #ask-hint")) };
+      sDown = { x: e.clientX, y: e.clientY, inBar: !!(e.target && e.target.closest && e.target.closest("#lib-bar, #ask-hint, .cur-q")) };
     }, { passive: true, capture: true });
     document.addEventListener("click", function (e) {
       if (!document.body.classList.contains("searching") || !$("reader").hidden || !$("saved").hidden) return;
       if (!e.target || !e.target.isConnected) return;
       if (sDown && (sDown.inBar || Math.hypot(e.clientX - sDown.x, e.clientY - sDown.y) > 8)) return;
-      if (e.target.closest && e.target.closest("#lib-bar, #ask-hint, #lib-results a, #lib-results button, #lib-results input, .res, .best, .nores")) return;
+      if (e.target.closest && e.target.closest("#lib-bar, #ask-hint, .cur-q, #lib-results a, #lib-results button, #lib-results input, .res, .best, .nores")) return;
       blurSearch(); clearQuery(); closeSearch();
     });
     if (window.visualViewport) visualViewport.addEventListener("resize", fitResults);
@@ -1518,9 +1568,8 @@
       lib = { books: d.books.filter(function (b) { if (TOP[b.topic]) return true; console.error("Pulse: \u201c" + b.id + "\u201d is on an unknown shelf (" + b.topic + "), so it is not shown"); return false; }),
         path: d.path || [], popular: d.popular || [], questions: d.questions || [], updated: d.updated };
       wire(); wireTips(); wireKbdDismiss(); savedBadge(); heroMeta(); rotateHints();
-      // the site's own sticky header stays on top; our search bar sticks just under it
-      var navH = function () { var n = document.querySelector("header.topnav-wrap"); document.documentElement.style.setProperty("--nav-h", (n ? n.offsetHeight : 0) + "px"); };
-      navH(); addEventListener("resize", navH); if (document.fonts) document.fonts.ready.then(navH);
+      // on Pulse, the site nav scrolls naturally so .lib-bar pins cleanly at top:0 (reclaiming 60px on phones)
+      document.documentElement.style.setProperty("--nav-h", "0px");
       var s = location.hash.match(/^#shelf\/([a-z0-9-]+)/); libSlug = s && TOPICS.some(function (t) { return t.slug === s[1]; }) ? s[1] : "";
       renderLib();
       if (location.hash && !/^#shelf\//.test(location.hash) || (s && !libSlug)) route();

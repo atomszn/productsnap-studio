@@ -128,8 +128,9 @@
     if (!hero || !host) return;
     var btn = document.createElement("button");
     btn.type = "button"; btn.className = "snow-toggle"; btn.id = "snow-toggle";
-    btn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.2 6.5l15.6 11M4.2 17.5l15.6-11M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2"/></svg><span class="snow-l"></span>';
-    hero.appendChild(btn);
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.2 6.5l15.6 11M4.2 17.5l15.6-11M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2"/></svg><span class="snow-l"></span>';
+    var foot = document.querySelector("footer.footer .foot-inner");
+    (foot || hero).appendChild(btn);
 
     var on = false, raf = 0, last = 0, flakes = [], W = 0, H = 0, dpr = 1, visible = true, phone = false;
     var cv = document.createElement("canvas"); cv.className = "snow-canvas"; cv.setAttribute("aria-hidden", "true");
