@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('psnap-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+        document.documentElement.className += ' js';
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6efe1" />
+    <title>How AI Compute Works — Plain-English Explainer · Pulse | ProductSnap Studio</title>
+    <meta name="description" content="Stoves, gas lines, counter space and a kitchen in orbit. Compute is the math chips do to cook each AI (artificial intelligence) answer: GPUs (graphics processing…" />
+    <link rel="canonical" href="https://productsnap.studio/books/ai-compute.html" />
+    <link rel="alternate" type="application/atom+xml" title="Pulse — Picture-Book Explainers" href="https://productsnap.studio/feed.xml" />
+    <link rel="alternate" type="text/markdown" title="Full Pulse Markdown Catalog" href="https://productsnap.studio/llms-full.txt" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ProductSnap Studio" />
+    <meta property="og:title" content="How AI Compute Works — Pulse" />
+    <meta property="og:description" content="Stoves, gas lines, counter space and a kitchen in orbit. Compute is the math chips do to cook each AI (artificial intelligence) answer: GPUs (graphics processing…" />
+    <meta property="og:url" content="https://productsnap.studio/books/ai-compute.html" />
+    <meta property="og:image" content="https://productsnap.studio/assets/pulse/og/ai-compute.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cover artwork for How AI Compute Works: Stoves, gas lines, counter space and a kitchen in orbit." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How AI Compute Works — Pulse" />
+    <meta name="twitter:description" content="Stoves, gas lines, counter space and a kitchen in orbit. Compute is the math chips do to cook each AI (artificial intelligence) answer: GPUs (graphics processing…" />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/pulse/og/ai-compute.png" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../css/style.css?v=20261207f" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
+    <link rel="stylesheet" href="../css/book-page.css?v=20261209c" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://productsnap.studio/books/ai-compute.html#book",
+      "name": "How AI Compute Works",
+      "headline": "Stoves, gas lines, counter space and a kitchen in orbit.",
+      "description": "Stoves, gas lines, counter space and a kitchen in orbit. Compute is the math chips do to cook each AI (artificial intelligence) answer: GPUs (graphics processing…",
+      "url": "https://productsnap.studio/books/ai-compute.html",
+      "image": "https://productsnap.studio/assets/pulse/og/ai-compute.png",
+      "inLanguage": "en-US",
+      "learningResourceType": "Illustrated picture-book explainer",
+      "educationalLevel": "Beginner",
+      "isAccessibleForFree": true,
+      "timeRequired": "PT7M",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "about": "AI",
+      "author": {
+        "@type": "Person",
+        "@id": "https://productsnap.studio/#jeevan",
+        "name": "Jeevan Koppu",
+        "url": "https://productsnap.studio"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://productsnap.studio/pulse#library",
+        "name": "Pulse — the sketch library",
+        "url": "https://productsnap.studio/pulse"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProductSnap Studio",
+          "item": "https://productsnap.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pulse",
+          "item": "https://productsnap.studio/pulse"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How AI Compute Works",
+          "item": "https://productsnap.studio/books/ai-compute.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A friend asks: “Why do people keep talking about power plants when the topic is AI software?”",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Think of AI as a giant kitchen: GPUs are the stoves, HBM memory is the counter space, and electricity is the gas line. You can’t keep adding hotter stoves without upgrading the power and cooling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is GPU (the stove)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Specialized math chips (mostly Nvidia’s Hopper, Blackwell, and Rubin) built to cook thousands of AI calculations side by side."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Electricity (the gas line)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Even if you buy more stoves, you can’t cook without enough power — grid hookups and power plants are now the biggest bottleneck."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is HBM (counter space)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "High Bandwidth Memory stacked right beside the chip so ingredients reach the stove fast instead of waiting in the pantry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Orbital data centers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The sci-fi long shot: putting solar-powered AI servers in space — still an early test kitchen as of late 2026."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+  </head>
+  <body class="page-book t-ai">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="paper" aria-hidden="true"></div>
+    <div class="paper-dots" aria-hidden="true"></div>
+    <header class="topnav-wrap">
+      <div class="topnav">
+      <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="7" width="22" height="26" rx="2.5" />
+            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+            <circle cx="6" cy="11" r="1.1" /><circle cx="6" cy="17" r="1.1" /><circle cx="6" cy="23" r="1.1" /><circle cx="6" cy="29" r="1.1" />
+            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+            <path d="M27 31 h3" stroke-width="1.75" />
+            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+          </svg>
+        </span>
+        <span class="brand-word"><span class="brand-word-1">ProductSnap</span><span class="brand-word-2">Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html" class="is-active">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+      </nav>
+      <button class="theme-toggle theme-toggle-desktop" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <button class="theme-toggle theme-toggle-compact" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+        <button class="theme-toggle theme-toggle-panel" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      </div>
+    </header>
+    <main class="bk-page" id="main">
+      <nav class="bk-crumb" aria-label="Breadcrumb">
+        <a href="../index.html">ProductSnap Studio</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html">Pulse</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html#shelf/ai">AI</a><span aria-hidden="true">›</span>
+        <span aria-current="page">How AI Compute Works</span>
+      </nav>
+      <header class="bk-hero">
+        <div class="bk-cover-wrap"><img src="../assets/pulse/ai-compute/cover.webp?v=20261208c" alt="Illustrated cover for How AI Compute Works" width="640" height="480" /></div>
+        <div>
+          <p class="bk-kicker">Pulse · AI</p>
+          <h1 class="bk-h1">How AI Compute Works</h1>
+          <p class="bk-tag">Stoves, gas lines, counter space and a kitchen in orbit.</p>
+          <p class="bk-meta">12 illustrated pages · about 7 min read · free, no account needed</p>
+          <div class="bk-cta-row">
+            <a class="bk-cta" href="../pulse.html#book/ai-compute/1">Read the picture book →</a>
+            
+          </div>
+        </div>
+      </header>
+      <section class="bk-sec" aria-labelledby="h-gist">
+        <h2 id="h-gist">The 60-second version</h2>
+        <div class="bk-card">
+          <ol class="bk-gist">
+            <li><strong>Compute is the math chips do</strong> to cook each AI (artificial intelligence) answer: GPUs (graphics processing units) are the stoves, and Nvidia makes most of them.</li>
+            <li><strong>Each new Nvidia chip burns more power</strong> but, Nvidia says, uses less per answer; electricity, memory, cooling and land are now the tight spots.</li>
+            <li><strong>As of Nov 2026, builders chase power</strong> with nuclear deals, their own gas plants and spare grid room, while orbit is still a test kitchen.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-words">
+        <h2 id="h-words">Words in this book (plain-English analogies)</h2>
+        <ul class="bk-words">
+          <li><b>GPU (the stove)</b><p>Specialized math chips (mostly Nvidia’s Hopper, Blackwell, and Rubin) built to cook thousands of AI calculations side by side.</p></li>
+          <li><b>Electricity (the gas line)</b><p>Even if you buy more stoves, you can’t cook without enough power — grid hookups and power plants are now the biggest bottleneck.</p></li>
+          <li><b>HBM (counter space)</b><p>High Bandwidth Memory stacked right beside the chip so ingredients reach the stove fast instead of waiting in the pantry.</p></li>
+          <li><b>Orbital data centers</b><p>The sci-fi long shot: putting solar-powered AI servers in space — still an early test kitchen as of late 2026.</p></li>
+        </ul>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-qa">
+        <h2 id="h-qa">Explain it back</h2>
+        <div class="bk-qa">
+          <p class="bk-qa-q">A friend asks: “Why do people keep talking about power plants when the topic is AI software?”</p>
+          <p class="bk-qa-a">Think of AI as a giant kitchen: GPUs are the stoves, HBM memory is the counter space, and electricity is the gas line. You can’t keep adding hotter stoves without upgrading the power and cooling.</p>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-pages">
+        <h2 id="h-pages">Inside the 12 sketch pages</h2>
+        <ol class="bk-pages">
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 1</span>Inside the AI kitchen</span><p class="bk-pg-t">Compute is the math chips do to cook each AI (artificial intelligence) answer; picture a kitchen where chips (GPUs, graphics processing units) are stoves, electricity is the gas line, high bandwidth memory (HBM), stacked memory chips right next to the chip, is counter space, the data center is the building, land is the lot and orbit is the long shot.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 2</span>The stove: an AI chip</span><p class="bk-pg-t">A GPU (graphics processing unit) has thousands of small cores that run AI's tiny sums at once; Bloomberg Intelligence expects Nvidia to keep 70 to 75% of the AI chip market through 2030 (a forecast).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 3</span>Three stove models</span><p class="bk-pg-t">Nvidia's Hopper H100 (80 GB of memory, 3.35 TB/s of memory speed, 700 watts), Blackwell (180 GB, 8 TB/s) and newest Rubin (288 GB, 19.2 TB/s, ramping in 2027) each burn more power but, Nvidia claims, use far less energy per answer.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 4</span>The gas line: electricity</span><p class="bk-pg-t">OpenAI's computing power grew from 0.2 GW in 2023 to about 1.9 GW in 2025, says finance chief Sarah Friar; 1.9 GW is about 1.5 million US homes' worth (our arithmetic).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 5</span>Waiting on the gas company</span><p class="bk-pg-t">Grid hookups are slow, so builders sign nuclear deals, build their own gas plants (about 90 GW announced, about 2 GW running in mid-2026, per Cleanview) or use spare grid room (Duke: 76 GW if loads power down 0.25% of the year).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 6</span>Counter space: memory</span><p class="bk-pg-t">High bandwidth memory (HBM) sits beside the GPU like counter space; chip math has grown about 3x every two years vs memory speed 1.6x, and SK hynix (50%), Samsung (33%) and Micron (18%) make it (April to June 2026).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 7</span>The building runs hot</span><p class="bk-pg-t">An AI rack uses about 132 kW vs almost 9 kW for an average rack, about 15x (our arithmetic), so direct-to-chip liquid cooling carries the heat out; Microsoft says its closed loops reuse one fill for 6+ years.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 8</span>The lot: land near power</span><p class="bk-pg-t">Data centers need flat land near a substation and fiber; only 1.4% of space is empty in top North American markets and 0.2% in Northern Virginia, says CBRE (H1 2026).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 9</span>A kitchen in orbit</span><p class="bk-pg-t">Orbit offers near-constant sun (up to 8x more solar power, Google says), no grid line and no water fights; Starcloud trained a small model on an H100 in orbit and Google's Suncatcher test is online.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 10</span>Orbit's fine print</span><p class="bk-pg-t">Orbit's catch: heat leaves only through big radiators (the space station needs about 6 tonnes for 70 kW), launches must get much cheaper, and radiation wears chips out in about five years with no repairs.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 11</span>Five ways to get gas</span><p class="bk-pg-t">Five ways to get power for the next data center, the grid, own gas, nuclear deals, spare grid room and orbit, each with a status and a catch as of Nov 2026; our read: expect a mix.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 12</span>Kai's kitchen, start to finish</span><p class="bk-pg-t">Recap: stoves (GPUs), gas (power), counter (HBM), building (cooling), lot (land) and orbit; our read: AI's hard part moved from building chips to finding power and land.</p></li>
+        </ol>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-src">
+        <h2 id="h-src">Sources (14)</h2>
+        <div class="bk-card">
+          <ul class="bk-src">
+          <li><a href="https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/" target="_blank" rel="noopener noreferrer">OpenAI – A business that scales with the value of intelligence</a></li>
+          <li><a href="https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing" target="_blank" rel="noopener noreferrer">NVIDIA – Blackwell platform arrives to power a new era of computing</a></li>
+          <li><a href="https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform" target="_blank" rel="noopener noreferrer">NVIDIA – Vera Rubin opens the agentic AI frontier</a></li>
+          <li><a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/" target="_blank" rel="noopener noreferrer">NVIDIA – Vera Rubin NVL72 specs: Rubin GPU 288 GB HBM4, 19.2 TB/s</a></li>
+          <li><a href="https://www.bloomberg.com/company/press/ai-accelerator-market-looks-set-to-exceed-600-billion-by-2033-driven-by-hyperscale-spending-and-asic-adoption-according-to-bloomberg-intelligence/" target="_blank" rel="noopener noreferrer">Bloomberg Intelligence – AI accelerator market set to exceed $600 billion by 2033</a></li>
+          <li><a href="https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share" target="_blank" rel="noopener noreferrer">Counterpoint Research – Global DRAM and HBM market share, Q2 2026</a></li>
+          <li><a href="https://arxiv.org/abs/2403.14123" target="_blank" rel="noopener noreferrer">arXiv – AI and Memory Wall</a></li>
+          <li><a href="https://www.trendforce.com/news/2026/10/27/news-nvidias-memory-shake-up-rubin-ultra-rethinks-12-hi-hbm4e-for-8-hi-hbm4-rubin-gpu-bandwidth-cut-13/" target="_blank" rel="noopener noreferrer">TrendForce – Nvidia's memory shake-up: Rubin GPU bandwidth cut 13%</a></li>
+          <li><a href="https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf" target="_blank" rel="noopener noreferrer">Uptime Institute – Global Data Center Survey 2025, rack density</a></li>
+          <li><a href="https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/" target="_blank" rel="noopener noreferrer">Microsoft – Infinite scale: the architecture behind the Azure AI superfactory</a></li>
+          <li><a href="https://cleanview.co/reports/behind-the-meter-data-centers" target="_blank" rel="noopener noreferrer">Cleanview – Data center developers are building their own power plants</a></li>
+          <li><a href="https://nicholasinstitute.duke.edu/publications/rethinking-load-growth" target="_blank" rel="noopener noreferrer">Duke Nicholas Institute – Rethinking Load Growth</a></li>
+          <li><a href="https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction-activity" target="_blank" rel="noopener noreferrer">CBRE – North American data center demand continues to outpace supply</a></li>
+          <li><a href="https://arstechnica.com/space/2026/07/how-hard-is-it-to-build-orbital-data-centers-actually/" target="_blank" rel="noopener noreferrer">Ars Technica – How hard is it to build orbital data centers, actually?</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-rel">
+        <h2 id="h-rel">Read next on Pulse</h2>
+        <ul class="bk-rel">
+          <li><a href="nuclear-for-ai.html"><b>Nuclear for AI</b><span>Chatbots, chain reactions and a very long waiting line.</span></a></li>
+          <li><a href="ai-basics.html"><b>AI Basics</b><span>Maths, not magic.</span></a></li>
+          <li><a href="ai-wrong.html"><b>When AI Gets It Wrong</b><span>Confident isn't correct.</span></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="foot-inner">
+        <span class="foot-brand">ProductSnap Studio</span>
+        <span class="foot-meta">Pulse · How AI Compute Works</span>
+        <span class="foot-links"><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></span>
+        <span class="foot-hand">built by Jeevan · made by hand, mostly</span>
+      </div>
+    </footer>
+    <script src="../js/nav.js?v=20261208b" defer></script>
+    <script src="../js/theme.js?v=20261208b" defer></script>
+    <script src="../js/analytics.js?v=20261208b" defer></script>
+  </body>
+</html>

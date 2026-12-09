@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('psnap-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+        document.documentElement.className += ' js';
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6efe1" />
+    <title>How The Boring Company Digs — Plain-English Explainer · Pulse | ProductSnap Studio</title>
+    <meta name="description" content="Smaller tunnels, no pits, no stopping. Does it scale? Tunnels are slow and costly: a standard TBM (tunnel boring machine) digs a mile in 8 to 12 weeks, and…" />
+    <link rel="canonical" href="https://productsnap.studio/books/boring-company.html" />
+    <link rel="alternate" type="application/atom+xml" title="Pulse — Picture-Book Explainers" href="https://productsnap.studio/feed.xml" />
+    <link rel="alternate" type="text/markdown" title="Full Pulse Markdown Catalog" href="https://productsnap.studio/llms-full.txt" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ProductSnap Studio" />
+    <meta property="og:title" content="How The Boring Company Digs — Pulse" />
+    <meta property="og:description" content="Smaller tunnels, no pits, no stopping. Does it scale? Tunnels are slow and costly: a standard TBM (tunnel boring machine) digs a mile in 8 to 12 weeks, and…" />
+    <meta property="og:url" content="https://productsnap.studio/books/boring-company.html" />
+    <meta property="og:image" content="https://productsnap.studio/assets/pulse/og/boring-company.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cover artwork for How The Boring Company Digs: Smaller tunnels, no pits, no stopping. Does it scale?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How The Boring Company Digs — Pulse" />
+    <meta name="twitter:description" content="Smaller tunnels, no pits, no stopping. Does it scale? Tunnels are slow and costly: a standard TBM (tunnel boring machine) digs a mile in 8 to 12 weeks, and…" />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/pulse/og/boring-company.png" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../css/style.css?v=20261207f" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
+    <link rel="stylesheet" href="../css/book-page.css?v=20261209c" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://productsnap.studio/books/boring-company.html#book",
+      "name": "How The Boring Company Digs",
+      "headline": "Smaller tunnels, no pits, no stopping. Does it scale?",
+      "description": "Smaller tunnels, no pits, no stopping. Does it scale? Tunnels are slow and costly: a standard TBM (tunnel boring machine) digs a mile in 8 to 12 weeks, and…",
+      "url": "https://productsnap.studio/books/boring-company.html",
+      "image": "https://productsnap.studio/assets/pulse/og/boring-company.png",
+      "inLanguage": "en-US",
+      "learningResourceType": "Illustrated picture-book explainer",
+      "educationalLevel": "Beginner",
+      "isAccessibleForFree": true,
+      "timeRequired": "PT7M",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "about": "Frontier Tech",
+      "author": {
+        "@type": "Person",
+        "@id": "https://productsnap.studio/#jeevan",
+        "name": "Jeevan Koppu",
+        "url": "https://productsnap.studio"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://productsnap.studio/pulse#library",
+        "name": "Pulse — the sketch library",
+        "url": "https://productsnap.studio/pulse"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProductSnap Studio",
+          "item": "https://productsnap.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pulse",
+          "item": "https://productsnap.studio/pulse"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How The Boring Company Digs",
+          "item": "https://productsnap.studio/books/boring-company.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A friend says: “If Boring digs tunnels so cheaply, why don’t we replace every subway with car tunnels?”",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shrinking the tunnel to 12 feet cuts digging costs, but single cars carry far fewer people per hour than trains (about 4,400 audited vs. up to 36,000 on a subway), so it works best for short loops, not rush-hour mega-cities."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Tunnel boring machine (TBM)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A giant mechanical earthworm that chews through rock at the front and lines the tunnel wall behind it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Prufrock?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Boring’s smaller, faster-launching TBM designed to dive straight from the surface without digging a massive starter pit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Route mile vs. station cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Digging the tube is only part of the bill — big-city subways cost $100M–$1B+ a mile mostly because of huge underground stations and utilities."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Throughput (riders/hour)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "How many people a tunnel actually moves: single cars in Vegas move thousands an hour, while a subway train moves tens of thousands."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+  </head>
+  <body class="page-book t-frontier-tech">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="paper" aria-hidden="true"></div>
+    <div class="paper-dots" aria-hidden="true"></div>
+    <header class="topnav-wrap">
+      <div class="topnav">
+      <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="7" width="22" height="26" rx="2.5" />
+            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+            <circle cx="6" cy="11" r="1.1" /><circle cx="6" cy="17" r="1.1" /><circle cx="6" cy="23" r="1.1" /><circle cx="6" cy="29" r="1.1" />
+            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+            <path d="M27 31 h3" stroke-width="1.75" />
+            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+          </svg>
+        </span>
+        <span class="brand-word"><span class="brand-word-1">ProductSnap</span><span class="brand-word-2">Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html" class="is-active">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+      </nav>
+      <button class="theme-toggle theme-toggle-desktop" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <button class="theme-toggle theme-toggle-compact" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+        <button class="theme-toggle theme-toggle-panel" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      </div>
+    </header>
+    <main class="bk-page" id="main">
+      <nav class="bk-crumb" aria-label="Breadcrumb">
+        <a href="../index.html">ProductSnap Studio</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html">Pulse</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html#shelf/frontier-tech">Frontier Tech</a><span aria-hidden="true">›</span>
+        <span aria-current="page">How The Boring Company Digs</span>
+      </nav>
+      <header class="bk-hero">
+        <div class="bk-cover-wrap"><img src="../assets/pulse/boring-company/cover.webp?v=20261208c" alt="Illustrated cover for How The Boring Company Digs" width="640" height="480" /></div>
+        <div>
+          <p class="bk-kicker">Pulse · Frontier Tech</p>
+          <h1 class="bk-h1">How The Boring Company Digs</h1>
+          <p class="bk-tag">Smaller tunnels, no pits, no stopping. Does it scale?</p>
+          <p class="bk-meta">12 illustrated pages · about 7 min read · free, no account needed</p>
+          <div class="bk-cta-row">
+            <a class="bk-cta" href="../pulse.html#book/boring-company/1">Read the picture book →</a>
+            
+          </div>
+        </div>
+      </header>
+      <section class="bk-sec" aria-labelledby="h-gist">
+        <h2 id="h-gist">The 60-second version</h2>
+        <div class="bk-card">
+          <ol class="bk-gist">
+            <li><strong>Tunnels are slow and costly</strong>: a standard TBM (tunnel boring machine) digs a mile in 8 to 12 weeks, and big-city lines cost $100 million to $1 billion+ a mile, mostly in stations.</li>
+            <li><strong>Boring shrinks the tunnel to 12 feet</strong> and builds its own Prufrock machines; the first Vegas Loop cost about $60 million a route mile, and Prufrock digs about a mile a month against a mile-a-week goal.</li>
+            <li><strong>The Vegas Loop has 14 stations</strong> and 4 million+ riders, but cars carry far fewer people than trains (4,431 an hour audited vs up to 36,000), and safety and oversight questions remain.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-words">
+        <h2 id="h-words">Words in this book (plain-English analogies)</h2>
+        <ul class="bk-words">
+          <li><b>Tunnel boring machine (TBM)</b><p>A giant mechanical earthworm that chews through rock at the front and lines the tunnel wall behind it.</p></li>
+          <li><b>Prufrock</b><p>Boring’s smaller, faster-launching TBM designed to dive straight from the surface without digging a massive starter pit.</p></li>
+          <li><b>Route mile vs. station cost</b><p>Digging the tube is only part of the bill — big-city subways cost $100M–$1B+ a mile mostly because of huge underground stations and utilities.</p></li>
+          <li><b>Throughput (riders/hour)</b><p>How many people a tunnel actually moves: single cars in Vegas move thousands an hour, while a subway train moves tens of thousands.</p></li>
+        </ul>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-qa">
+        <h2 id="h-qa">Explain it back</h2>
+        <div class="bk-qa">
+          <p class="bk-qa-q">A friend says: “If Boring digs tunnels so cheaply, why don’t we replace every subway with car tunnels?”</p>
+          <p class="bk-qa-a">Shrinking the tunnel to 12 feet cuts digging costs, but single cars carry far fewer people per hour than trains (about 4,400 audited vs. up to 36,000 on a subway), so it works best for short loops, not rush-hour mega-cities.</p>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-pages">
+        <h2 id="h-pages">Inside the 12 sketch pages</h2>
+        <ol class="bk-pages">
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 1</span>Can a tunnel beat traffic?</span><p class="bk-pg-t">A typical Chicago driver lost 112 hours to traffic in 2025, almost five days; in Dec 2016 Elon Musk tweeted he would build a tunnel boring machine and start digging.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 2</span>Why tunnels cost so much</span><p class="bk-pg-t">Subway tunnels usually cost $100 million to $1 billion+ a mile, mostly in stations, width and deep pits; Wren's one mile at New York Second Avenue Subway prices is about $2.7 billion.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 3</span>Guess first: snail or machine?</span><p class="bk-pg-t">A garden snail is about 14 times faster than a standard TBM (tunnel boring machine), says the Boring Company: a TBM digs one mile in 8 to 12 weeks because it stops to build lining.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 4</span>How a TBM digs</span><p class="bk-pg-t">A soft-ground TBM cuts with a spinning wheel, holds up the face with packed soil, pulls muck (dug-out dirt) out with a screw conveyor, then pushes forward and sets a concrete ring.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 5</span>Fix 1: a smaller hole</span><p class="bk-pg-t">Loop tunnels are 12 feet inside vs 20 feet for London's Crossrail, so a Crossrail-size machine digs about 2.6 times as much dirt (our arithmetic); the trade-off is cars, not trains.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 6</span>Fix 2: Prufrock, goal vs today</span><p class="bk-pg-t">Boring's Prufrock machine is designed to dive in from the surface, line while digging and run with nobody underground; the goal is a mile a week, today it digs about a mile a month (Jul 2026).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 7</span>Riding the Vegas Loop</span><p class="bk-pg-t">The Vegas Loop runs Teslas with drivers (some self-driving with a driver watching) between 14 stations with no stops, in 2 to 8 minutes, with 4 million+ riders since 2021.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 8</span>Loop vs subway</span><p class="bk-pg-t">Loop vs London's Elizabeth line: an audited 4,431 people an hour (2021) vs up to 36,000, against a 90,000-an-hour Vegas goal; Loop wins on small stations, trains win on crowds.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 9</span>What one mile costs</span><p class="bk-pg-t">Cost per route mile: New York Second Avenue Subway $2.7 billion, London Crossrail $1.4 billion, Madrid Line 9 extension $130 million, Vegas first Loop about $60 million (our arithmetic).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 10</span>Promised vs delivered</span><p class="bk-pg-t">Promised vs delivered: 150 mph vs about 35 mph; about $10 million a mile vs about $60 million; 90,000 riders an hour vs 4,431 audited; 68 miles approved vs 10+ dug; other cities dropped by 2021.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 11</span>The critiques, and Boring's side</span><p class="bk-pg-t">Critiques: a $112,000+ fine after worker chemical burns (2023), a $425,000 firefighter fine withdrawn the next day (2025), tunnelling without county permits and 67+ breaches; Boring cites its safety systems.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 12</span>Wren's verdict</span><p class="bk-pg-t">So far a busy Vegas system at about $60 million a route mile; next, more Vegas stations and a privately funded Nashville Loop; the 90,000-an-hour goal is unproven.</p></li>
+        </ol>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-src">
+        <h2 id="h-src">Sources (14)</h2>
+        <div class="bk-card">
+          <ul class="bk-src">
+          <li><a href="https://www.boringcompany.com/prufrock" target="_blank" rel="noopener noreferrer">Boring Company – Prufrock</a></li>
+          <li><a href="https://www.boringcompany.com/loop" target="_blank" rel="noopener noreferrer">Boring Company – Loop</a></li>
+          <li><a href="https://www.boringcompany.com/tunnels" target="_blank" rel="noopener noreferrer">Boring Company – Tunnels and Las Vegas Convention Center Loop facts</a></li>
+          <li><a href="https://boringcompany.com/projects/las-vegas-loop" target="_blank" rel="noopener noreferrer">Boring Company – Vegas Loop project page</a></li>
+          <li><a href="https://boringcompany.com/projects/music-city-loop" target="_blank" rel="noopener noreferrer">Boring Company – Music City Loop project page and FAQ</a></li>
+          <li><a href="https://web.archive.org/web/20201112053938/https://www.boringcompany.com/faq/" target="_blank" rel="noopener noreferrer">Boring Company – FAQ, archived Nov 2020</a></li>
+          <li><a href="https://transitcosts.com/projects/" target="_blank" rel="noopener noreferrer">Transit Costs Project – Cost per km by project</a></li>
+          <li><a href="https://transitcosts.com/wp-content/uploads/TCP_Final_Report.pdf" target="_blank" rel="noopener noreferrer">Transit Costs Project – Final report</a></li>
+          <li><a href="https://www.propublica.org/article/elon-musk-boring-company-las-vegas-loop-oversight" target="_blank" rel="noopener noreferrer">ProPublica – Boring is tunnelling beneath Las Vegas with little oversight</a></li>
+          <li><a href="https://www.reviewjournal.com/business/tourism/boring-co-s-transit-system-passes-lvcva-capacity-tests-2373803/" target="_blank" rel="noopener noreferrer">Las Vegas Review-Journal – Boring transit system passes Las Vegas Convention and Visitors Authority capacity tests</a></li>
+          <li><a href="https://x.com/Mike__Baier/status/2081926475742167487" target="_blank" rel="noopener noreferrer">Mike Baier on X – About a mile a month</a></li>
+          <li><a href="https://www.herrenknecht.com/en/products/productdetail/epb-shield/" target="_blank" rel="noopener noreferrer">Herrenknecht – Earth Pressure Balance Shield, how a soft-ground machine works</a></li>
+          <li><a href="https://inrix.com/press-releases/2025-global-traffic-scorecard-us/" target="_blank" rel="noopener noreferrer">INRIX – 2025 Global Traffic Scorecard</a></li>
+          <li><a href="https://lasvegassun.com/news/2026/feb/14/federal-regulators-uphold-nevada-oshas-withdrawal/" target="_blank" rel="noopener noreferrer">Las Vegas Sun – Federal regulators uphold the Nevada workplace-safety agency's fine withdrawal</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-rel">
+        <h2 id="h-rel">Read next on Pulse</h2>
+        <ul class="bk-rel">
+          <li><a href="how-starlink-works.html"><b>How Starlink Works</b><span>The cell tower moves to the sky.</span></a></li>
+          <li><a href="spacex-rockets.html"><b>How SpaceX Rockets Work</b><span>Land it, fly it again, fill it up.</span></a></li>
+          <li><a href="how-neuralink-works.html"><b>How Neuralink Works</b><span>Hair-thin threads, a robot surgeon and a cursor moved by thought.</span></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="foot-inner">
+        <span class="foot-brand">ProductSnap Studio</span>
+        <span class="foot-meta">Pulse · How The Boring Company Digs</span>
+        <span class="foot-links"><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></span>
+        <span class="foot-hand">built by Jeevan · made by hand, mostly</span>
+      </div>
+    </footer>
+    <script src="../js/nav.js?v=20261208b" defer></script>
+    <script src="../js/theme.js?v=20261208b" defer></script>
+    <script src="../js/analytics.js?v=20261208b" defer></script>
+  </body>
+</html>

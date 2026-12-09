@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('psnap-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+        document.documentElement.className += ' js';
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6efe1" />
+    <title>How Electric Cars Work — Plain-English Explainer · Pulse | ProductSnap Studio</title>
+    <meta name="description" content="Lithium on a shuttle, magnets that chase, and one 400-mile road trip. Around 2010 EVs (electric vehicles) were stuck on short range, costly batteries and slow…" />
+    <link rel="canonical" href="https://productsnap.studio/books/how-electric-cars-work.html" />
+    <link rel="alternate" type="application/atom+xml" title="Pulse — Picture-Book Explainers" href="https://productsnap.studio/feed.xml" />
+    <link rel="alternate" type="text/markdown" title="Full Pulse Markdown Catalog" href="https://productsnap.studio/llms-full.txt" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ProductSnap Studio" />
+    <meta property="og:title" content="How Electric Cars Work — Pulse" />
+    <meta property="og:description" content="Lithium on a shuttle, magnets that chase, and one 400-mile road trip. Around 2010 EVs (electric vehicles) were stuck on short range, costly batteries and slow…" />
+    <meta property="og:url" content="https://productsnap.studio/books/how-electric-cars-work.html" />
+    <meta property="og:image" content="https://productsnap.studio/assets/pulse/og/how-electric-cars-work.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cover artwork for How Electric Cars Work: Lithium on a shuttle, magnets that chase, and one 400-mile road trip." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How Electric Cars Work — Pulse" />
+    <meta name="twitter:description" content="Lithium on a shuttle, magnets that chase, and one 400-mile road trip. Around 2010 EVs (electric vehicles) were stuck on short range, costly batteries and slow…" />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/pulse/og/how-electric-cars-work.png" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../css/style.css?v=20261207f" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
+    <link rel="stylesheet" href="../css/book-page.css?v=20261209c" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://productsnap.studio/books/how-electric-cars-work.html#book",
+      "name": "How Electric Cars Work",
+      "headline": "Lithium on a shuttle, magnets that chase, and one 400-mile road trip.",
+      "description": "Lithium on a shuttle, magnets that chase, and one 400-mile road trip. Around 2010 EVs (electric vehicles) were stuck on short range, costly batteries and slow…",
+      "url": "https://productsnap.studio/books/how-electric-cars-work.html",
+      "image": "https://productsnap.studio/assets/pulse/og/how-electric-cars-work.png",
+      "inLanguage": "en-US",
+      "learningResourceType": "Illustrated picture-book explainer",
+      "educationalLevel": "Beginner",
+      "isAccessibleForFree": true,
+      "timeRequired": "PT7M",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "about": "Frontier Tech",
+      "author": {
+        "@type": "Person",
+        "@id": "https://productsnap.studio/#jeevan",
+        "name": "Jeevan Koppu",
+        "url": "https://productsnap.studio"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://productsnap.studio/pulse#library",
+        "name": "Pulse — the sketch library",
+        "url": "https://productsnap.studio/pulse"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProductSnap Studio",
+          "item": "https://productsnap.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pulse",
+          "item": "https://productsnap.studio/pulse"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Electric Cars Work",
+          "item": "https://productsnap.studio/books/how-electric-cars-work.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Your neighbor asks: “Why are electric cars suddenly everywhere when they flopped 15 years ago?”",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Battery packs got 93% cheaper, fast chargers made road trips realistic, and electric motors turn about 90% of their energy into motion versus ~30% for gas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Lithium-ion shuttle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Charging pushes lithium ions to one side of the battery like lifting water uphill; driving lets them flow back and power the wheels."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Energy efficiency (87–91% vs ~30%)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An EV turns almost all of its stored energy into rolling forward, whereas a gas engine loses most of its energy as heat out the tailpipe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Pack cost drop (93%)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Battery prices fell 93% since 2010 — the main reason EVs moved from pricey science projects to everyday cars."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Lidar vs. cameras?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two ways self-driving cars “see”: Waymo bounces laser beams to measure exact distance; Tesla bets on cameras alone."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+  </head>
+  <body class="page-book t-frontier-tech">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="paper" aria-hidden="true"></div>
+    <div class="paper-dots" aria-hidden="true"></div>
+    <header class="topnav-wrap">
+      <div class="topnav">
+      <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="7" width="22" height="26" rx="2.5" />
+            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+            <circle cx="6" cy="11" r="1.1" /><circle cx="6" cy="17" r="1.1" /><circle cx="6" cy="23" r="1.1" /><circle cx="6" cy="29" r="1.1" />
+            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+            <path d="M27 31 h3" stroke-width="1.75" />
+            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+          </svg>
+        </span>
+        <span class="brand-word"><span class="brand-word-1">ProductSnap</span><span class="brand-word-2">Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html" class="is-active">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+      </nav>
+      <button class="theme-toggle theme-toggle-desktop" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <button class="theme-toggle theme-toggle-compact" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+        <button class="theme-toggle theme-toggle-panel" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      </div>
+    </header>
+    <main class="bk-page" id="main">
+      <nav class="bk-crumb" aria-label="Breadcrumb">
+        <a href="../index.html">ProductSnap Studio</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html">Pulse</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html#shelf/frontier-tech">Frontier Tech</a><span aria-hidden="true">›</span>
+        <span aria-current="page">How Electric Cars Work</span>
+      </nav>
+      <header class="bk-hero">
+        <div class="bk-cover-wrap"><img src="../assets/pulse/how-electric-cars-work/cover.webp?v=20261208c" alt="Illustrated cover for How Electric Cars Work" width="640" height="480" /></div>
+        <div>
+          <p class="bk-kicker">Pulse · Frontier Tech</p>
+          <h1 class="bk-h1">How Electric Cars Work</h1>
+          <p class="bk-tag">Lithium on a shuttle, magnets that chase, and one 400-mile road trip.</p>
+          <p class="bk-meta">12 illustrated pages · about 7 min read · free, no account needed</p>
+          <div class="bk-cta-row">
+            <a class="bk-cta" href="../pulse.html#book/how-electric-cars-work/1">Read the picture book →</a>
+            
+          </div>
+        </div>
+      </header>
+      <section class="bk-sec" aria-labelledby="h-gist">
+        <h2 id="h-gist">The 60-second version</h2>
+        <div class="bk-card">
+          <ol class="bk-gist">
+            <li><strong>Around 2010 EVs</strong> (electric vehicles) were stuck on short range, costly batteries and slow charging; battery packs are now 93% cheaper.</li>
+            <li><strong>A battery shuttles lithium ions</strong>, a motor chases a spinning magnetic field, and an EV turns 87 to 91% of its energy into motion vs about 30% for gas.</li>
+            <li><strong>Tesla proved the cars and chargers</strong>; now China and BYD lead sales, and the next race is self-driving, Waymo's lidar (laser radar) vs Tesla's cameras.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-words">
+        <h2 id="h-words">Words in this book (plain-English analogies)</h2>
+        <ul class="bk-words">
+          <li><b>Lithium-ion shuttle</b><p>Charging pushes lithium ions to one side of the battery like lifting water uphill; driving lets them flow back and power the wheels.</p></li>
+          <li><b>Energy efficiency (87–91% vs ~30%)</b><p>An EV turns almost all of its stored energy into rolling forward, whereas a gas engine loses most of its energy as heat out the tailpipe.</p></li>
+          <li><b>Pack cost drop (93%)</b><p>Battery prices fell 93% since 2010 — the main reason EVs moved from pricey science projects to everyday cars.</p></li>
+          <li><b>Lidar vs. cameras</b><p>Two ways self-driving cars “see”: Waymo bounces laser beams to measure exact distance; Tesla bets on cameras alone.</p></li>
+        </ul>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-qa">
+        <h2 id="h-qa">Explain it back</h2>
+        <div class="bk-qa">
+          <p class="bk-qa-q">Your neighbor asks: “Why are electric cars suddenly everywhere when they flopped 15 years ago?”</p>
+          <p class="bk-qa-a">Battery packs got 93% cheaper, fast chargers made road trips realistic, and electric motors turn about 90% of their energy into motion versus ~30% for gas.</p>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-pages">
+        <h2 id="h-pages">Inside the 12 sketch pages</h2>
+        <ol class="bk-pages">
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 1</span>Why did cars go electric?</span><p class="bk-pg-t">1 in 4 new cars sold worldwide in 2025 was an EV (electric vehicle, counting plug-in hybrids); a 2011 Nissan Leaf went 73 miles, a 2026 Model Y is rated at 321.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 2</span>Why EVs were stuck</span><p class="bk-pg-t">Around 2010 EVs were stuck: 73 miles of range, a 60 kWh (kilowatt-hour) battery at about $88,000 in today's dollars, and 3 to 12 hour recharges.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 3</span>What's inside an electric car</span><p class="bk-pg-t">An EV is a battery, power electronics, a motor and a charge port; the motor chases a spinning magnetic field, and regen (regenerative) braking wins back about 22% of the energy.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 4</span>The battery: lithium on a shuttle</span><p class="bk-pg-t">Lithium ions shuttle between anode and cathode while electrons run through the motor; a 2026 Model Y uses 24 kWh per 100 miles, so Remy's 400 miles take 96 kWh.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 5</span>Guess first: where does the energy go?</span><p class="bk-pg-t">A gas car at 27.2 mpg (miles per gallon) burns about 495 kWh of fuel for Remy's trip vs 96 kWh for the EV (our arithmetic): EVs are 87 to 91% efficient, gas cars about 30%.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 6</span>How Tesla made people want one</span><p class="bk-pg-t">Tesla's 2006 plan went sports car, then cheaper cars (Model S 2012, Model 3 2017 at $35,000); it built its own chargers, from 6 Supercharger stations in 2012 to 8,904 by Sep 2026.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 7</span>Charging on Remy's trip</span><p class="bk-pg-t">A wall socket adds about 5 miles per hour, a 240-volt charger about 25, a highway fast charger 100 to 200+ miles in 30 minutes; Tesla's NACS (North American Charging Standard) plug is now the norm.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 8</span>What Remy's 400 miles cost</span><p class="bk-pg-t">Remy's 96 kWh costs about $17 at home and $39 at public chargers; a 27.2 mpg gas car needs about $63 of gas (US averages, Oct 2026; our arithmetic).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 9</span>EV vs gas car</span><p class="bk-pg-t">EVs win on efficiency, running cost and tailpipe; they cost more up front ($55,879 vs $50,562 for all new cars, Sep 2026) and power plants can still pollute.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 10</span>The world switches, China leads</span><p class="bk-pg-t">In 2025 EVs were nearly 55% of new cars in China, 28% in Europe and just under 10% in the US; China's BYD sold 2.26 million battery EVs vs Tesla's 1.64 million.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 11</span>Self-driving: Tesla vs Waymo</span><p class="bk-pg-t">Tesla bets on cameras only and sells FSD (Full Self-Driving) Supervised, which needs a watching driver; Waymo uses cameras, lidar (laser radar) and radar with no one in the driver's seat, at 500,000 paid rides a week.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 12</span>Remy's verdict</span><p class="bk-pg-t">So far: batteries 93% cheaper than in 2010 and 400 miles on about $17 of home power; not yet: a US price match, self-driving in your own car and a Cybercab price.</p></li>
+        </ol>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-src">
+        <h2 id="h-src">Sources (14)</h2>
+        <div class="bk-card">
+          <ul class="bk-src">
+          <li><a href="https://www.iea.org/reports/global-ev-outlook-2026" target="_blank" rel="noopener noreferrer">International Energy Agency – Global EV Outlook 2026, trends in electric car markets</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/exhibit9914.htm" target="_blank" rel="noopener noreferrer">Tesla – Third-quarter 2026 update, shareholder deck filed with the US Securities and Exchange Commission</a></li>
+          <li><a href="https://about.bnef.com/insights/clean-transport/lithium-ion-battery-pack-prices-fall-to-108-per-kilowatt-hour-despite-rising-metal-prices-bloombergnef/" target="_blank" rel="noopener noreferrer">BloombergNEF – Lithium-ion battery pack prices fall to $108 per kilowatt-hour despite rising metal prices</a></li>
+          <li><a href="https://www.energy.gov/cmei/vehicles/articles/fotw-1360-sept-16-2024-typical-ev-87-91-efficient-compared-30-conventional" target="_blank" rel="noopener noreferrer">US Department of Energy – Fact of the Week 1360, a typical EV is 87 to 91 percent efficient compared to 30 percent for a gasoline vehicle</a></li>
+          <li><a href="https://www.fueleconomy.gov/feg/evtech.shtml" target="_blank" rel="noopener noreferrer">fueleconomy.gov – All-Electric Vehicles, how they work, pros and cons</a></li>
+          <li><a href="https://afdc.energy.gov/fuels/electricity-stations" target="_blank" rel="noopener noreferrer">Alternative Fuels Data Center, US DOE – Electric Vehicle Charging Stations, charging levels and speeds</a></li>
+          <li><a href="https://www.tesla.com/support/charging/supercharging-other-evs" target="_blank" rel="noopener noreferrer">Tesla Support – Supercharging Other EVs, the North American Charging Standard plug</a></li>
+          <li><a href="https://ir.tesla.com/press-release/tesla-motors-launches-revolutionary-supercharger-enabling" target="_blank" rel="noopener noreferrer">Tesla – Tesla Motors launches revolutionary Supercharger, press release</a></li>
+          <li><a href="https://www.cnbc.com/2026/01/02/chinas-byd-to-overtake-tesla-as-worlds-top-ev-seller-for-first-time.html" target="_blank" rel="noopener noreferrer">CNBC – China's BYD to overtake Tesla as world's top EV seller for first time</a></li>
+          <li><a href="https://techcrunch.com/2026/09/24/waymo-is-scaling-fast-heres-what-the-fleet-data-shows/" target="_blank" rel="noopener noreferrer">TechCrunch – Waymo is scaling fast, here's what the fleet data shows</a></li>
+          <li><a href="https://waymo.com/blog/2024/08/meet-the-6th-generation-waymo-driver" target="_blank" rel="noopener noreferrer">Waymo – Meet the 6th-generation Waymo Driver</a></li>
+          <li><a href="https://techcrunch.com/2026/10/21/tesla-says-it-will-start-selling-cybercabs-by-end-of-year/" target="_blank" rel="noopener noreferrer">TechCrunch – Tesla says it will start selling Cybercabs by end of year</a></li>
+          <li><a href="https://newsroom.aaa.com/2026/10/national-average-falls-6-cents-but-crude-oil-nears-100-barrel/" target="_blank" rel="noopener noreferrer">American Automobile Association – National average falls 6 cents but crude oil nears $100 a barrel</a></li>
+          <li><a href="https://www.coxautoinc.com/insights/sept-2026-atp-report/" target="_blank" rel="noopener noreferrer">Cox Automotive and Kelley Blue Book – September 2026 average transaction price report</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-rel">
+        <h2 id="h-rel">Read next on Pulse</h2>
+        <ul class="bk-rel">
+          <li><a href="how-starlink-works.html"><b>How Starlink Works</b><span>The cell tower moves to the sky.</span></a></li>
+          <li><a href="spacex-rockets.html"><b>How SpaceX Rockets Work</b><span>Land it, fly it again, fill it up.</span></a></li>
+          <li><a href="boring-company.html"><b>How The Boring Company Digs</b><span>Smaller tunnels, no pits, no stopping. Does it scale?</span></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="foot-inner">
+        <span class="foot-brand">ProductSnap Studio</span>
+        <span class="foot-meta">Pulse · How Electric Cars Work</span>
+        <span class="foot-links"><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></span>
+        <span class="foot-hand">built by Jeevan · made by hand, mostly</span>
+      </div>
+    </footer>
+    <script src="../js/nav.js?v=20261208b" defer></script>
+    <script src="../js/theme.js?v=20261208b" defer></script>
+    <script src="../js/analytics.js?v=20261208b" defer></script>
+  </body>
+</html>

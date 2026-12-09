@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://productsnap.studio/context.schema.json",
+  "title": "ProductSnap Studio Context",
+  "description": "Structured machine-readable description of ProductSnap Studio, its creator, and its five live products.",
+  "type": "object",
+  "required": [
+    "type",
+    "name",
+    "url",
+    "summary",
+    "person",
+    "products",
+    "pages"
+  ],
+  "properties": {
+    "type": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "is_commercial": {
+      "type": "boolean"
+    },
+    "is_financial_advice": {
+      "type": "boolean"
+    },
+    "person": {
+      "type": "object"
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "themes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "how_to_discover": {
+      "type": "string"
+    },
+    "when_to_use": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "machine_feeds": {
+      "type": "object"
+    },
+    "disclaimer": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('psnap-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+        document.documentElement.className += ' js';
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6efe1" />
+    <title>How Neuralink Works — Plain-English Explainer · Pulse | ProductSnap Studio</title>
+    <meta name="description" content="Hair-thin threads, a robot surgeon and a cursor moved by thought. Paralysis cuts the path from brain to muscle, but the motor cortex still fires; a BCI…" />
+    <link rel="canonical" href="https://productsnap.studio/books/how-neuralink-works.html" />
+    <link rel="alternate" type="application/atom+xml" title="Pulse — Picture-Book Explainers" href="https://productsnap.studio/feed.xml" />
+    <link rel="alternate" type="text/markdown" title="Full Pulse Markdown Catalog" href="https://productsnap.studio/llms-full.txt" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ProductSnap Studio" />
+    <meta property="og:title" content="How Neuralink Works — Pulse" />
+    <meta property="og:description" content="Hair-thin threads, a robot surgeon and a cursor moved by thought. Paralysis cuts the path from brain to muscle, but the motor cortex still fires; a BCI…" />
+    <meta property="og:url" content="https://productsnap.studio/books/how-neuralink-works.html" />
+    <meta property="og:image" content="https://productsnap.studio/assets/pulse/og/how-neuralink-works.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cover artwork for How Neuralink Works: Hair-thin threads, a robot surgeon and a cursor moved by thought." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How Neuralink Works — Pulse" />
+    <meta name="twitter:description" content="Hair-thin threads, a robot surgeon and a cursor moved by thought. Paralysis cuts the path from brain to muscle, but the motor cortex still fires; a BCI…" />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/pulse/og/how-neuralink-works.png" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../css/style.css?v=20261207f" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
+    <link rel="stylesheet" href="../css/book-page.css?v=20261209c" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://productsnap.studio/books/how-neuralink-works.html#book",
+      "name": "How Neuralink Works",
+      "headline": "Hair-thin threads, a robot surgeon and a cursor moved by thought.",
+      "description": "Hair-thin threads, a robot surgeon and a cursor moved by thought. Paralysis cuts the path from brain to muscle, but the motor cortex still fires; a BCI…",
+      "url": "https://productsnap.studio/books/how-neuralink-works.html",
+      "image": "https://productsnap.studio/assets/pulse/og/how-neuralink-works.png",
+      "inLanguage": "en-US",
+      "learningResourceType": "Illustrated picture-book explainer",
+      "educationalLevel": "Beginner",
+      "isAccessibleForFree": true,
+      "timeRequired": "PT7M",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "about": "Frontier Tech",
+      "author": {
+        "@type": "Person",
+        "@id": "https://productsnap.studio/#jeevan",
+        "name": "Jeevan Koppu",
+        "url": "https://productsnap.studio"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://productsnap.studio/pulse#library",
+        "name": "Pulse — the sketch library",
+        "url": "https://productsnap.studio/pulse"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProductSnap Studio",
+          "item": "https://productsnap.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pulse",
+          "item": "https://productsnap.studio/pulse"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Neuralink Works",
+          "item": "https://productsnap.studio/books/how-neuralink-works.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Someone asks at dinner: “Can Neuralink read your private thoughts?”",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — it listens to specific movement signals in the motor cortex so a paralyzed person can move a cursor or type. It’s in early human trials (21 people enrolled as of Jan 2026) and isn’t approved for sale yet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Motor cortex?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The brain’s movement control room — even after paralysis cuts the wire to a hand, this room still fires “move” signals."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Brain-computer interface (BCI)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A translator that listens to tiny electrical spikes in the brain and turns them into cursor clicks or typed words."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Electrode threads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hair-thin flexible wires placed by a surgical robot so over 1,000 tiny listening posts sit next to firing neurons."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Bits per second (BPS)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The speedometer for cursor control — Neuralink’s trial record of 11.32 BPS is getting close to an everyday computer mouse."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+  </head>
+  <body class="page-book t-frontier-tech">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="paper" aria-hidden="true"></div>
+    <div class="paper-dots" aria-hidden="true"></div>
+    <header class="topnav-wrap">
+      <div class="topnav">
+      <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="7" width="22" height="26" rx="2.5" />
+            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+            <circle cx="6" cy="11" r="1.1" /><circle cx="6" cy="17" r="1.1" /><circle cx="6" cy="23" r="1.1" /><circle cx="6" cy="29" r="1.1" />
+            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+            <path d="M27 31 h3" stroke-width="1.75" />
+            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+          </svg>
+        </span>
+        <span class="brand-word"><span class="brand-word-1">ProductSnap</span><span class="brand-word-2">Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html" class="is-active">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+      </nav>
+      <button class="theme-toggle theme-toggle-desktop" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <button class="theme-toggle theme-toggle-compact" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+        <button class="theme-toggle theme-toggle-panel" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      </div>
+    </header>
+    <main class="bk-page" id="main">
+      <nav class="bk-crumb" aria-label="Breadcrumb">
+        <a href="../index.html">ProductSnap Studio</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html">Pulse</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html#shelf/frontier-tech">Frontier Tech</a><span aria-hidden="true">›</span>
+        <span aria-current="page">How Neuralink Works</span>
+      </nav>
+      <header class="bk-hero">
+        <div class="bk-cover-wrap"><img src="../assets/pulse/how-neuralink-works/cover.webp?v=20261208c" alt="Illustrated cover for How Neuralink Works" width="640" height="480" /></div>
+        <div>
+          <p class="bk-kicker">Pulse · Frontier Tech</p>
+          <h1 class="bk-h1">How Neuralink Works</h1>
+          <p class="bk-tag">Hair-thin threads, a robot surgeon and a cursor moved by thought.</p>
+          <p class="bk-meta">12 illustrated pages · about 7 min read · free, no account needed</p>
+          <div class="bk-cta-row">
+            <a class="bk-cta" href="../pulse.html#book/how-neuralink-works/1">Read the picture book →</a>
+            
+          </div>
+        </div>
+      </header>
+      <section class="bk-sec" aria-labelledby="h-gist">
+        <h2 id="h-gist">The 60-second version</h2>
+        <div class="bk-card">
+          <ol class="bk-gist">
+            <li><strong>Paralysis cuts the path from brain to muscle</strong>, but the motor cortex still fires; a BCI (brain-computer interface) reads those spikes and turns them into actions.</li>
+            <li><strong>Neuralink's N1 puts 1,000+ electrodes</strong> on hair-thin threads placed by a robot; the record is 11.32 BPS (bits per second), close to a mouse, and typing reaches 40 words a minute.</li>
+            <li><strong>Neuralink had 21 people enrolled</strong> (Jan 2026) but no approval to sell; safety, animal welfare, price and Musk's timelines are still open questions.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-words">
+        <h2 id="h-words">Words in this book (plain-English analogies)</h2>
+        <ul class="bk-words">
+          <li><b>Motor cortex</b><p>The brain’s movement control room — even after paralysis cuts the wire to a hand, this room still fires “move” signals.</p></li>
+          <li><b>Brain-computer interface (BCI)</b><p>A translator that listens to tiny electrical spikes in the brain and turns them into cursor clicks or typed words.</p></li>
+          <li><b>Electrode threads</b><p>Hair-thin flexible wires placed by a surgical robot so over 1,000 tiny listening posts sit next to firing neurons.</p></li>
+          <li><b>Bits per second (BPS)</b><p>The speedometer for cursor control — Neuralink’s trial record of 11.32 BPS is getting close to an everyday computer mouse.</p></li>
+        </ul>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-qa">
+        <h2 id="h-qa">Explain it back</h2>
+        <div class="bk-qa">
+          <p class="bk-qa-q">Someone asks at dinner: “Can Neuralink read your private thoughts?”</p>
+          <p class="bk-qa-a">No — it listens to specific movement signals in the motor cortex so a paralyzed person can move a cursor or type. It’s in early human trials (21 people enrolled as of Jan 2026) and isn’t approved for sale yet.</p>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-pages">
+        <h2 id="h-pages">Inside the 12 sketch pages</h2>
+        <ol class="bk-pages">
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 1</span>Moving a cursor just by thinking</span><p class="bk-pg-t">About 180,000 Americans live with quadriplegia (arms and legs paralysed), Neuralink estimates; its first participant used a stick held in his teeth, a tool that needs no surgery.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 2</span>How the brain says &quot;move&quot;</span><p class="bk-pg-t">The motor cortex (the brain strip that plans movement) still fires spikes after an injury or ALS (a nerve disease) cuts the spinal cord; a brain has 86 billion nerve cells vs about 1,000 electrodes listening, and the skull blurs signals.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 3</span>The implant: a coin with 1,000+ electrodes</span><p class="bk-pg-t">Neuralink's N1 is a coin-wide sealed implant with 1,000+ electrodes on threads, a wirelessly charged battery and a wireless link, placed in the hand area of the motor cortex.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 4</span>The robot surgeon</span><p class="bk-pg-t">A robot with five cameras and a light scan places each hair-thin thread, dodging blood vessels; the first two people went home the next day.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 5</span>From spike to cursor</span><p class="bk-pg-t">Five steps turn a thought into a click: listen, process, send, decode, recalibrate; by Oct 2026 Neuralink had 50,000+ hours of recordings and pretrains each user's decoder.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 6</span>Guess first: how fast is thought?</span><p class="bk-pg-t">On Neuralink's grid test, scored in BPS (bits per second), the first session hit 4.6, engineers with a mouse score about 10, and the 2026 record is 11.32 by Neuralink's count.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 7</span>Beyond the cursor</span><p class="bk-pg-t">Participants type up to 40 words a minute and fed themselves with a robot arm; a Sep 2026 demo turned thought words into a natural voice, with no published speed yet (talking runs about 160 words a minute).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 8</span>Ways to listen to the brain</span><p class="bk-pg-t">Ways to listen: Neuralink (1,000+ electrodes in the brain), the Utah array (96 needles, since 2004), Synchron's stent in a vein (16) and an EEG (brain-wave) cap on the scalp; deeper hears more but needs more surgery.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 9</span>Where Neuralink stands</span><p class="bk-pg-t">21 people enrolled by Jan 2026 in trials in the US, Canada, UK and UAE; the FDA (US medical-device regulator) allowed a first study in May 2023, Neuralink is not approved for sale, and China approved Neuracle's NEO in Mar 2026.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 10</span>Safety and open questions</span><p class="bk-pg-t">Threads slid out in the first participant before software fixes beat the first score; the FDA raised battery and removal concerns in 2022; Reuters estimated about 1,500 animals put down; no price is published.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 11</span>Promised vs delivered</span><p class="bk-pg-t">Musk's promises vs delivery: human trials 'soon' from 2019 (first implant Jan 2024), FDA go-ahead 'this spring' (May 2023), Blindsight 'ready' (no human implant by Oct 2026), memories 'save and replay' (nothing shown).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 12</span>Juno's verdict</span><p class="bk-pg-t">So far, in trials: near-mouse cursor control, typing up to 40 words a minute and a robot arm; not yet: published speech numbers, vision and a price.</p></li>
+        </ol>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-src">
+        <h2 id="h-src">Sources (14)</h2>
+        <div class="bk-card">
+          <ul class="bk-src">
+          <li><a href="https://neuralink.com/updates/prime-study-progress-update-user-experience/" target="_blank" rel="noopener noreferrer">Neuralink – PRIME Study Progress Update, User Experience</a></li>
+          <li><a href="https://neuralink.com/updates/pretraining-on-50000-hours/" target="_blank" rel="noopener noreferrer">Neuralink – Pretraining on 50,000 hours of unlabeled brain data</a></li>
+          <li><a href="https://neuralink.com/updates/two-years-of-telepathy/" target="_blank" rel="noopener noreferrer">Neuralink – Two Years of Telepathy</a></li>
+          <li><a href="https://neuralink.com/technology/" target="_blank" rel="noopener noreferrer">Neuralink – Technology page, implant and robot</a></li>
+          <li><a href="https://neuralink.com/updates/prime-study-progress-update-second-participant/" target="_blank" rel="noopener noreferrer">Neuralink – PRIME Study Progress Update, Second Participant</a></li>
+          <li><a href="https://clinicaltrials.gov/study/NCT06429735" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov – PRIME study record NCT06429735</a></li>
+          <li><a href="https://www.cnbc.com/2023/03/02/us-regulators-rejected-elon-musks-bid-to-test-brain-chips-in-humans-citing-safety-risks.html" target="_blank" rel="noopener noreferrer">Reuters via CNBC – US regulators rejected Elon Musk's bid to test brain chips in humans</a></li>
+          <li><a href="https://www.theguardian.com/technology/2022/dec/05/neuralink-animal-testing-elon-musk-investigation" target="_blank" rel="noopener noreferrer">Reuters via The Guardian – Neuralink faces federal inquiry after killing 1,500 animals in testing</a></li>
+          <li><a href="https://m.economictimes.com/tech/technology/regulator-says-found-no-animal-welfare-breaches-at-elon-musk-firm-beyond-2019-incident/articleshow/101965058.cms" target="_blank" rel="noopener noreferrer">Reuters via Economic Times – US Department of Agriculture found no animal-welfare breaches beyond a 2019 incident</a></li>
+          <li><a href="https://www.nature.com/articles/nature04970" target="_blank" rel="noopener noreferrer">Nature – Hochberg et al., Neuronal ensemble control of prosthetic devices by a human with tetraplegia</a></li>
+          <li><a href="https://jamanetwork.com/journals/jamaneurology/fullarticle/2799839" target="_blank" rel="noopener noreferrer">JAMA Neurology – Safety of a fully implanted brain-computer interface in a blood vessel, the SWITCH study</a></li>
+          <li><a href="https://www.nature.com/articles/s41586-023-06377-x" target="_blank" rel="noopener noreferrer">Nature – Willett et al., A high-performance speech neuroprosthesis</a></li>
+          <li><a href="https://english.news.cn/20260313/0d8d04954ef845c4b6de502c725c832f/c.html" target="_blank" rel="noopener noreferrer">Xinhua – China grants world's first market approval for an invasive brain-computer interface product</a></li>
+          <li><a href="https://www.newsweek.com/elon-musk-neuralink-blindsight-brain-chip-2052917" target="_blank" rel="noopener noreferrer">Newsweek – Musk says Blindsight first human implant later this year</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-rel">
+        <h2 id="h-rel">Read next on Pulse</h2>
+        <ul class="bk-rel">
+          <li><a href="how-starlink-works.html"><b>How Starlink Works</b><span>The cell tower moves to the sky.</span></a></li>
+          <li><a href="spacex-rockets.html"><b>How SpaceX Rockets Work</b><span>Land it, fly it again, fill it up.</span></a></li>
+          <li><a href="boring-company.html"><b>How The Boring Company Digs</b><span>Smaller tunnels, no pits, no stopping. Does it scale?</span></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="foot-inner">
+        <span class="foot-brand">ProductSnap Studio</span>
+        <span class="foot-meta">Pulse · How Neuralink Works</span>
+        <span class="foot-links"><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></span>
+        <span class="foot-hand">built by Jeevan · made by hand, mostly</span>
+      </div>
+    </footer>
+    <script src="../js/nav.js?v=20261208b" defer></script>
+    <script src="../js/theme.js?v=20261208b" defer></script>
+    <script src="../js/analytics.js?v=20261208b" defer></script>
+  </body>
+</html>

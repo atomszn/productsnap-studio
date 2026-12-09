@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('psnap-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+        document.documentElement.className += ' js';
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6efe1" />
+    <title>Open vs Closed AI — Plain-English Explainer · Pulse | ProductSnap Studio</title>
+    <meta name="description" content="Read the licence; know where your data goes. Open-weight models can be downloaded and run yourself; closed ones are used via an app or API." />
+    <link rel="canonical" href="https://productsnap.studio/books/open-closed.html" />
+    <link rel="alternate" type="application/atom+xml" title="Pulse — Picture-Book Explainers" href="https://productsnap.studio/feed.xml" />
+    <link rel="alternate" type="text/markdown" title="Full Pulse Markdown Catalog" href="https://productsnap.studio/llms-full.txt" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ProductSnap Studio" />
+    <meta property="og:title" content="Open vs Closed AI — Pulse" />
+    <meta property="og:description" content="Read the licence; know where your data goes. Open-weight models can be downloaded and run yourself; closed ones are used via an app or API." />
+    <meta property="og:url" content="https://productsnap.studio/books/open-closed.html" />
+    <meta property="og:image" content="https://productsnap.studio/assets/pulse/og/open-closed.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cover artwork for Open vs Closed AI: Read the licence; know where your data goes." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Open vs Closed AI — Pulse" />
+    <meta name="twitter:description" content="Read the licence; know where your data goes. Open-weight models can be downloaded and run yourself; closed ones are used via an app or API." />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/pulse/og/open-closed.png" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../css/style.css?v=20261207f" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
+    <link rel="stylesheet" href="../css/book-page.css?v=20261209c" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://productsnap.studio/books/open-closed.html#book",
+      "name": "Open vs Closed AI",
+      "headline": "Read the licence; know where your data goes.",
+      "description": "Read the licence; know where your data goes. Open-weight models can be downloaded and run yourself; closed ones are used via an app or API.",
+      "url": "https://productsnap.studio/books/open-closed.html",
+      "image": "https://productsnap.studio/assets/pulse/og/open-closed.png",
+      "inLanguage": "en-US",
+      "learningResourceType": "Illustrated picture-book explainer",
+      "educationalLevel": "Beginner",
+      "isAccessibleForFree": true,
+      "timeRequired": "PT6M",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "about": "AI",
+      "author": {
+        "@type": "Person",
+        "@id": "https://productsnap.studio/#jeevan",
+        "name": "Jeevan Koppu",
+        "url": "https://productsnap.studio"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://productsnap.studio/pulse#library",
+        "name": "Pulse — the sketch library",
+        "url": "https://productsnap.studio/pulse"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProductSnap Studio",
+          "item": "https://productsnap.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pulse",
+          "item": "https://productsnap.studio/pulse"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Open vs Closed AI",
+          "item": "https://productsnap.studio/books/open-closed.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A bakery owner asks: “What’s the difference between open and closed AI for my shop?”",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Closed AI is rented through an app — easy to start, but your data goes to the provider. Open-weight models can be downloaded and run privately, as long as you read the license and handle the setup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Open-weight model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Like buying the recipe book and cooking in your own kitchen — you can download the model and keep your data on your own hardware."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Closed (hosted) model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Like ordering from a restaurant via an app or API — super convenient and often top-tier, but your order travels to their kitchen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Model license?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The fine print saying whether you’re allowed to use a free-to-download model for a business, and under what limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A digital waiter that carries your request from your app to a remote AI model and brings back the answer."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+  </head>
+  <body class="page-book t-ai">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="paper" aria-hidden="true"></div>
+    <div class="paper-dots" aria-hidden="true"></div>
+    <header class="topnav-wrap">
+      <div class="topnav">
+      <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="7" width="22" height="26" rx="2.5" />
+            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+            <circle cx="6" cy="11" r="1.1" /><circle cx="6" cy="17" r="1.1" /><circle cx="6" cy="23" r="1.1" /><circle cx="6" cy="29" r="1.1" />
+            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+            <path d="M27 31 h3" stroke-width="1.75" />
+            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+          </svg>
+        </span>
+        <span class="brand-word"><span class="brand-word-1">ProductSnap</span><span class="brand-word-2">Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html" class="is-active">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+      </nav>
+      <button class="theme-toggle theme-toggle-desktop" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <button class="theme-toggle theme-toggle-compact" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+        <button class="theme-toggle theme-toggle-panel" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      </div>
+    </header>
+    <main class="bk-page" id="main">
+      <nav class="bk-crumb" aria-label="Breadcrumb">
+        <a href="../index.html">ProductSnap Studio</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html">Pulse</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html#shelf/ai">AI</a><span aria-hidden="true">›</span>
+        <span aria-current="page">Open vs Closed AI</span>
+      </nav>
+      <header class="bk-hero">
+        <div class="bk-cover-wrap"><img src="../assets/pulse/open-closed/cover.webp?v=20261208c" alt="Illustrated cover for Open vs Closed AI" width="640" height="480" /></div>
+        <div>
+          <p class="bk-kicker">Pulse · AI</p>
+          <h1 class="bk-h1">Open vs Closed AI</h1>
+          <p class="bk-tag">Read the licence; know where your data goes.</p>
+          <p class="bk-meta">10 illustrated pages · about 6 min read · free, no account needed</p>
+          <div class="bk-cta-row">
+            <a class="bk-cta" href="../pulse.html#book/open-closed/1">Read the picture book →</a>
+            
+          </div>
+        </div>
+      </header>
+      <section class="bk-sec" aria-labelledby="h-gist">
+        <h2 id="h-gist">The 60-second version</h2>
+        <div class="bk-card">
+          <ol class="bk-gist">
+            <li><strong>Open-weight models can be downloaded</strong> and run yourself; closed ones are used via an app or API.</li>
+            <li><strong>Read the licence</strong> before you build on a model.</li>
+            <li><strong>Know where your data goes.</strong></li>
+          </ol>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-words">
+        <h2 id="h-words">Words in this book (plain-English analogies)</h2>
+        <ul class="bk-words">
+          <li><b>Open-weight model</b><p>Like buying the recipe book and cooking in your own kitchen — you can download the model and keep your data on your own hardware.</p></li>
+          <li><b>Closed (hosted) model</b><p>Like ordering from a restaurant via an app or API — super convenient and often top-tier, but your order travels to their kitchen.</p></li>
+          <li><b>Model license</b><p>The fine print saying whether you’re allowed to use a free-to-download model for a business, and under what limits.</p></li>
+          <li><b>API</b><p>A digital waiter that carries your request from your app to a remote AI model and brings back the answer.</p></li>
+        </ul>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-qa">
+        <h2 id="h-qa">Explain it back</h2>
+        <div class="bk-qa">
+          <p class="bk-qa-q">A bakery owner asks: “What’s the difference between open and closed AI for my shop?”</p>
+          <p class="bk-qa-a">Closed AI is rented through an app — easy to start, but your data goes to the provider. Open-weight models can be downloaded and run privately, as long as you read the license and handle the setup.</p>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-pages">
+        <h2 id="h-pages">Inside the 10 sketch pages</h2>
+        <ol class="bk-pages">
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 1</span>Open vs closed AI</span><p class="bk-pg-t">Open-weight models can be downloaded and run on your own machine, while closed models run on the provider's servers through an app or API.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 2</span>Parts list</span><p class="bk-pg-t">Four key words: weights (learned settings), licence (allowed uses), open source (weights plus code and training details), and self-hosting.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 3</span>Same job, two choices</span><p class="bk-pg-t">A small shop handling 50 emails a day faces a practical choice: run a downloadable open-weight model locally, or pay per use on a closed API.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 4</span>Sealed box or flat-pack?</span><p class="bk-pg-t">Choosing open vs closed trades off hardware vs pay-per-use cost, where customer emails travel, and who controls updates and safety filters.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 5</span>What the makers say</span><p class="bk-pg-t">Mistral says Mistral Small 3 uses the Apache 2.0 licence; Anthropic says it doesn't train on API data by default (as of Oct 21, 2026).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 6</span>Is &quot;open&quot; really open?</span><p class="bk-pg-t">Open-weight is not the same as open source (OSI wants code and data details too).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 7</span>Laptop or server room?</span><p class="bk-pg-t">You don't always need a server room: compact open-weight models like Mistral Small can run on a single strong PC or well-equipped laptop.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 8</span>Some assembly required</span><p class="bk-pg-t">Open models carry no per-token fee and keep data in-house, but you supply the hardware and safety checks; closed models stay convenient under the maker's control.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 9</span>Who sets the rules</span><p class="bk-pg-t">EU gives truly open-source models lighter paperwork since 2 Aug 2025.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 10</span>Pick the right box</span><p class="bk-pg-t">Read the licence before building on any model, check where your data travels, and consider starting closed while testing open when ready.</p></li>
+        </ol>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-src">
+        <h2 id="h-src">Sources (4)</h2>
+        <div class="bk-card">
+          <ul class="bk-src">
+          <li><a href="https://opensource.org/ai/open-source-ai-definition" target="_blank" rel="noopener noreferrer">Open Source Initiative — Open Source AI Definition 1.0</a></li>
+          <li><a href="https://huggingface.co/mistralai" target="_blank" rel="noopener noreferrer">Mistral AI — Mistral Small 3 Model Card (Hugging Face)</a></li>
+          <li><a href="https://privacy.anthropic.com/" target="_blank" rel="noopener noreferrer">Anthropic — Privacy Center (API Data Usage)</a></li>
+          <li><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener noreferrer">European Commission — AI Act General-Purpose AI Guidance</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-rel">
+        <h2 id="h-rel">Read next on Pulse</h2>
+        <ul class="bk-rel">
+          <li><a href="ai-basics.html"><b>AI Basics</b><span>Maths, not magic.</span></a></li>
+          <li><a href="ai-wrong.html"><b>When AI Gets It Wrong</b><span>Confident isn't correct.</span></a></li>
+          <li><a href="searching-ai.html"><b>Searching with AI</b><span>The summary is a starting card, not the book.</span></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="foot-inner">
+        <span class="foot-brand">ProductSnap Studio</span>
+        <span class="foot-meta">Pulse · Open vs Closed AI</span>
+        <span class="foot-links"><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></span>
+        <span class="foot-hand">built by Jeevan · made by hand, mostly</span>
+      </div>
+    </footer>
+    <script src="../js/nav.js?v=20261208b" defer></script>
+    <script src="../js/theme.js?v=20261208b" defer></script>
+    <script src="../js/analytics.js?v=20261208b" defer></script>
+  </body>
+</html>

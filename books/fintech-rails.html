@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('psnap-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+        document.documentElement.className += ' js';
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6efe1" />
+    <title>Fintech Rails — Plain-English Explainer · Pulse | ProductSnap Studio</title>
+    <meta name="description" content="Five roads for one $600 bike. A card tap is approved in seconds, but the money follows later, in batches between banks." />
+    <link rel="canonical" href="https://productsnap.studio/books/fintech-rails.html" />
+    <link rel="alternate" type="application/atom+xml" title="Pulse — Picture-Book Explainers" href="https://productsnap.studio/feed.xml" />
+    <link rel="alternate" type="text/markdown" title="Full Pulse Markdown Catalog" href="https://productsnap.studio/llms-full.txt" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ProductSnap Studio" />
+    <meta property="og:title" content="Fintech Rails — Pulse" />
+    <meta property="og:description" content="Five roads for one $600 bike. A card tap is approved in seconds, but the money follows later, in batches between banks." />
+    <meta property="og:url" content="https://productsnap.studio/books/fintech-rails.html" />
+    <meta property="og:image" content="https://productsnap.studio/assets/pulse/og/fintech-rails.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cover artwork for Fintech Rails: Five roads for one $600 bike." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fintech Rails — Pulse" />
+    <meta name="twitter:description" content="Five roads for one $600 bike. A card tap is approved in seconds, but the money follows later, in batches between banks." />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/pulse/og/fintech-rails.png" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../css/style.css?v=20261207f" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
+    <link rel="stylesheet" href="../css/book-page.css?v=20261209c" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://productsnap.studio/books/fintech-rails.html#book",
+      "name": "Fintech Rails",
+      "headline": "Five roads for one $600 bike.",
+      "description": "Five roads for one $600 bike. A card tap is approved in seconds, but the money follows later, in batches between banks.",
+      "url": "https://productsnap.studio/books/fintech-rails.html",
+      "image": "https://productsnap.studio/assets/pulse/og/fintech-rails.png",
+      "inLanguage": "en-US",
+      "learningResourceType": "Illustrated picture-book explainer",
+      "educationalLevel": "Beginner",
+      "isAccessibleForFree": true,
+      "timeRequired": "PT6M",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "about": "Fintech",
+      "author": {
+        "@type": "Person",
+        "@id": "https://productsnap.studio/#jeevan",
+        "name": "Jeevan Koppu",
+        "url": "https://productsnap.studio"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://productsnap.studio/pulse#library",
+        "name": "Pulse — the sketch library",
+        "url": "https://productsnap.studio/pulse"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProductSnap Studio",
+          "item": "https://productsnap.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pulse",
+          "item": "https://productsnap.studio/pulse"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fintech Rails",
+          "item": "https://productsnap.studio/books/fintech-rails.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Someone asks: “If my card approves in 2 seconds, why does the shop pay a fee and wait days for the money?”",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because card networks give you instant approval plus dispute protection, while settling cash in batches later. Instant rails move cash immediately for less, but usually have no undo button."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Payment rail?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The road money travels on from buyer to seller — card, ACH, wire, instant bank transfer, or stablecoin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Authorization vs. settlement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A card tap says “approved” in seconds, like signing a check — the actual cash moves between banks later in batches."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Finality (no undo)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Instant rails like FedNow, RTP, wires, and stablecoins land in seconds, but once sent, you usually can’t call them back."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Chargeback?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The built-in “undo” button on credit cards (usually a 60-day dispute window) when a bike never arrives — part of why card fees cost merchants more."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+  </head>
+  <body class="page-book t-fintech">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="paper" aria-hidden="true"></div>
+    <div class="paper-dots" aria-hidden="true"></div>
+    <header class="topnav-wrap">
+      <div class="topnav">
+      <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="7" width="22" height="26" rx="2.5" />
+            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+            <circle cx="6" cy="11" r="1.1" /><circle cx="6" cy="17" r="1.1" /><circle cx="6" cy="23" r="1.1" /><circle cx="6" cy="29" r="1.1" />
+            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+            <path d="M27 31 h3" stroke-width="1.75" />
+            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+          </svg>
+        </span>
+        <span class="brand-word"><span class="brand-word-1">ProductSnap</span><span class="brand-word-2">Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html" class="is-active">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+      </nav>
+      <button class="theme-toggle theme-toggle-desktop" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <button class="theme-toggle theme-toggle-compact" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+        <button class="theme-toggle theme-toggle-panel" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      </div>
+    </header>
+    <main class="bk-page" id="main">
+      <nav class="bk-crumb" aria-label="Breadcrumb">
+        <a href="../index.html">ProductSnap Studio</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html">Pulse</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html#shelf/fintech">Fintech</a><span aria-hidden="true">›</span>
+        <span aria-current="page">Fintech Rails</span>
+      </nav>
+      <header class="bk-hero">
+        <div class="bk-cover-wrap"><img src="../assets/pulse/fintech-rails/cover.webp?v=20261208c" alt="Illustrated cover for Fintech Rails" width="640" height="480" /></div>
+        <div>
+          <p class="bk-kicker">Pulse · Fintech</p>
+          <h1 class="bk-h1">Fintech Rails</h1>
+          <p class="bk-tag">Five roads for one $600 bike.</p>
+          <p class="bk-meta">10 illustrated pages · about 6 min read · free, no account needed</p>
+          <div class="bk-cta-row">
+            <a class="bk-cta" href="../pulse.html#book/fintech-rails/1">Read the picture book →</a>
+            
+          </div>
+        </div>
+      </header>
+      <section class="bk-sec" aria-labelledby="h-gist">
+        <h2 id="h-gist">The 60-second version</h2>
+        <div class="bk-card">
+          <ol class="bk-gist">
+            <li><strong>A card tap is approved in seconds, but the money follows later</strong>, in batches between banks.</li>
+            <li><strong>Instant rails like RTP and FedNow move money in seconds</strong>, any day, but those payments are final.</li>
+            <li><strong>Speed and safety pull in opposite directions</strong>: card buyers can dispute charges, instant payers usually can't.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-words">
+        <h2 id="h-words">Words in this book (plain-English analogies)</h2>
+        <ul class="bk-words">
+          <li><b>Payment rail</b><p>The road money travels on from buyer to seller — card, ACH, wire, instant bank transfer, or stablecoin.</p></li>
+          <li><b>Authorization vs. settlement</b><p>A card tap says “approved” in seconds, like signing a check — the actual cash moves between banks later in batches.</p></li>
+          <li><b>Finality (no undo)</b><p>Instant rails like FedNow, RTP, wires, and stablecoins land in seconds, but once sent, you usually can’t call them back.</p></li>
+          <li><b>Chargeback</b><p>The built-in “undo” button on credit cards (usually a 60-day dispute window) when a bike never arrives — part of why card fees cost merchants more.</p></li>
+        </ul>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-qa">
+        <h2 id="h-qa">Explain it back</h2>
+        <div class="bk-qa">
+          <p class="bk-qa-q">Someone asks: “If my card approves in 2 seconds, why does the shop pay a fee and wait days for the money?”</p>
+          <p class="bk-qa-a">Because card networks give you instant approval plus dispute protection, while settling cash in batches later. Instant rails move cash immediately for less, but usually have no undo button.</p>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-pages">
+        <h2 id="h-pages">Inside the 10 sketch pages</h2>
+        <ol class="bk-pages">
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 1</span>Five roads for one bike</span><p class="bk-pg-t">A payment rail is the road carrying money between banks, and settlement is the moment cash truly lands and can no longer bounce.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 2</span>Six rails to know</span><p class="bk-pg-t">Six payment roads to know: card networks, ACH bank batches, Fedwire, instant RTP, the Fed's FedNow, and $1-backed stablecoins.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 3</span>Felix taps his card</span><p class="bk-pg-t">A card approval is a promise; the money follows later.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 4</span>Same $600, five arrivals</span><p class="bk-pg-t">The same $600 bike sale behaves differently on each road: cards deduct fees and settle later, ACH batches take a day, while RTP and FedNow land in seconds.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 5</span>What the shop weighs</span><p class="bk-pg-t">Merchants weigh fees and reversibility: big-bank debit fees are capped (~52¢ on $600) while credit cards aren't, and card sales can be disputed.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 6</span>How big, how fast</span><p class="bk-pg-t">Fedwire settles final on weekdays, Same Day ACH runs in daily windows, and RTP/FedNow run 24/7 — though your own bank can cap your transfer limit.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 7</span>A dollar on a blockchain</span><p class="bk-pg-t">Under the 2025 US GENIUS Act, stablecoins must hold $1 of cash or short T-bills per coin with monthly reserve reports, though shops still swap back to dollars.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 8</span>Which road has an undo?</span><p class="bk-pg-t">Credit card charges can be disputed; instant transfers are final.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 9</span>One fast road for all</span><p class="bk-pg-t">India's UPI and Brazil's Pix each gave consumers one unified 24/7 fast payment rail, whereas the US splits instant transfers across several networks.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 10</span>Felix picks a road</span><p class="bk-pg-t">Anyone who says you must pay by wire, crypto, gift card or app is probably a scammer.</p></li>
+        </ol>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-src">
+        <h2 id="h-src">Sources (10)</h2>
+        <div class="bk-card">
+          <ul class="bk-src">
+          <li><a href="https://www.ecfr.gov/current/title-12/chapter-II/subchapter-A/part-235" target="_blank" rel="noopener noreferrer">eCFR: 12 CFR 235.3 and 235.4 (Regulation II debit interchange cap)</a></li>
+          <li><a href="https://www.frbservices.org/resources/financial-services/wires/operating-hours.html" target="_blank" rel="noopener noreferrer">Federal Reserve Financial Services: Fedwire Funds Service operating hours</a></li>
+          <li><a href="https://www.nacha.org/million" target="_blank" rel="noopener noreferrer">Nacha: Increasing the Same Day ACH dollar limit ($1 million)</a></li>
+          <li><a href="https://www.theclearinghouse.org/payment-systems/rtp" target="_blank" rel="noopener noreferrer">The Clearing House: RTP network</a></li>
+          <li><a href="https://www.frbservices.org/news/press-releases/090525-fednow-transaction-limit-increase" target="_blank" rel="noopener noreferrer">FRFS: FedNow Service will raise transaction limit to $10 million (Sep 9, 2025)</a></li>
+          <li><a href="https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm" target="_blank" rel="noopener noreferrer">GENIUS Act, Public Law 119-27 (govinfo)</a></li>
+          <li><a href="https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-a-charge-on-my-credit-card-bill-en-61/" target="_blank" rel="noopener noreferrer">CFPB: How do I dispute a charge on my credit card bill?</a></li>
+          <li><a href="https://consumer.ftc.gov/consumer-alerts/2026/07/way-spot-scams-how-someone-asks-you-pay" target="_blank" rel="noopener noreferrer">FTC: A way to spot scams: how someone asks you to pay (Jul 22, 2026)</a></li>
+          <li><a href="https://www.npci.org.in/product/upi" target="_blank" rel="noopener noreferrer">NPCI: UPI</a></li>
+          <li><a href="https://www.bcb.gov.br/en/financialstability/pix_en" target="_blank" rel="noopener noreferrer">Banco Central do Brasil: Pix</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-rel">
+        <h2 id="h-rel">Read next on Pulse</h2>
+        <ul class="bk-rel">
+          <li><a href="tokenization.html"><b>Tokenization</b><span>Same fund, new receipt.</span></a></li>
+          <li><a href="stablecoins.html"><b>Stablecoins</b><span>A $1 ticket that never sleeps.</span></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="foot-inner">
+        <span class="foot-brand">ProductSnap Studio</span>
+        <span class="foot-meta">Pulse · Fintech Rails</span>
+        <span class="foot-links"><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></span>
+        <span class="foot-hand">built by Jeevan · made by hand, mostly</span>
+      </div>
+    </footer>
+    <script src="../js/nav.js?v=20261208b" defer></script>
+    <script src="../js/theme.js?v=20261208b" defer></script>
+    <script src="../js/analytics.js?v=20261208b" defer></script>
+  </body>
+</html>

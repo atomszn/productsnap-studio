@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('psnap-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+        document.documentElement.className += ' js';
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6efe1" />
+    <title>Priced Before Profit — Plain-English Explainer · Pulse | ProductSnap Studio</title>
+    <meta name="description" content="How a company that burned $474M a month was priced at $1.5 trillion. Investors price a startup on where it is heading: run rate and ARR measure the speed of…" />
+    <link rel="canonical" href="https://productsnap.studio/books/priced-before-profit.html" />
+    <link rel="alternate" type="application/atom+xml" title="Pulse — Picture-Book Explainers" href="https://productsnap.studio/feed.xml" />
+    <link rel="alternate" type="text/markdown" title="Full Pulse Markdown Catalog" href="https://productsnap.studio/llms-full.txt" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ProductSnap Studio" />
+    <meta property="og:title" content="Priced Before Profit — Pulse" />
+    <meta property="og:description" content="How a company that burned $474M a month was priced at $1.5 trillion. Investors price a startup on where it is heading: run rate and ARR measure the speed of…" />
+    <meta property="og:url" content="https://productsnap.studio/books/priced-before-profit.html" />
+    <meta property="og:image" content="https://productsnap.studio/assets/pulse/og/priced-before-profit.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cover artwork for Priced Before Profit: How a company that burned $474M a month was priced at $1.5 trillion." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Priced Before Profit — Pulse" />
+    <meta name="twitter:description" content="How a company that burned $474M a month was priced at $1.5 trillion. Investors price a startup on where it is heading: run rate and ARR measure the speed of…" />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/pulse/og/priced-before-profit.png" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../css/style.css?v=20261207f" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
+    <link rel="stylesheet" href="../css/book-page.css?v=20261209c" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://productsnap.studio/books/priced-before-profit.html#book",
+      "name": "Priced Before Profit",
+      "headline": "How a company that burned $474M a month was priced at $1.5 trillion.",
+      "description": "How a company that burned $474M a month was priced at $1.5 trillion. Investors price a startup on where it is heading: run rate and ARR measure the speed of…",
+      "url": "https://productsnap.studio/books/priced-before-profit.html",
+      "image": "https://productsnap.studio/assets/pulse/og/priced-before-profit.png",
+      "inLanguage": "en-US",
+      "learningResourceType": "Illustrated picture-book explainer",
+      "educationalLevel": "Beginner",
+      "isAccessibleForFree": true,
+      "timeRequired": "PT8M",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "about": "Money Talk",
+      "author": {
+        "@type": "Person",
+        "@id": "https://productsnap.studio/#jeevan",
+        "name": "Jeevan Koppu",
+        "url": "https://productsnap.studio"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://productsnap.studio/pulse#library",
+        "name": "Pulse — the sketch library",
+        "url": "https://productsnap.studio/pulse"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProductSnap Studio",
+          "item": "https://productsnap.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pulse",
+          "item": "https://productsnap.studio/pulse"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Priced Before Profit",
+          "item": "https://productsnap.studio/books/priced-before-profit.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Someone asks: “How can a startup losing hundreds of millions a month be valued in the hundreds of billions?”",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Investors aren’t pricing last year’s profit — they’re pricing how fast sales are climbing (run rate/ARR) and what the profits could look like later. Just always check the cash runway too, because valuations like WeWork’s can collapse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is ARR / Run rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Taking today’s monthly sales speed and multiplying by 12 — like checking your speedometer instead of counting miles driven all year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Burn rate & runway?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Burn rate is how much cash leaves the tank each month; runway is how many months until the tank hits empty."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Pre-money vs. post-money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The pie’s value right before new investors add cash (pre-money) versus right after their check lands in the bank (post-money)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Dilution?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your percentage slice gets smaller in each funding round, even while a much bigger pie can make your slice worth far more."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+  </head>
+  <body class="page-book t-money-talk">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="paper" aria-hidden="true"></div>
+    <div class="paper-dots" aria-hidden="true"></div>
+    <header class="topnav-wrap">
+      <div class="topnav">
+      <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="7" width="22" height="26" rx="2.5" />
+            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+            <circle cx="6" cy="11" r="1.1" /><circle cx="6" cy="17" r="1.1" /><circle cx="6" cy="23" r="1.1" /><circle cx="6" cy="29" r="1.1" />
+            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+            <path d="M27 31 h3" stroke-width="1.75" />
+            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+          </svg>
+        </span>
+        <span class="brand-word"><span class="brand-word-1">ProductSnap</span><span class="brand-word-2">Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html" class="is-active">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+      </nav>
+      <button class="theme-toggle theme-toggle-desktop" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <button class="theme-toggle theme-toggle-compact" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+        <button class="theme-toggle theme-toggle-panel" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      </div>
+    </header>
+    <main class="bk-page" id="main">
+      <nav class="bk-crumb" aria-label="Breadcrumb">
+        <a href="../index.html">ProductSnap Studio</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html">Pulse</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html#shelf/money-talk">Money Talk</a><span aria-hidden="true">›</span>
+        <span aria-current="page">Priced Before Profit</span>
+      </nav>
+      <header class="bk-hero">
+        <div class="bk-cover-wrap"><img src="../assets/pulse/priced-before-profit/cover.webp?v=20261208c" alt="Illustrated cover for Priced Before Profit" width="640" height="480" /></div>
+        <div>
+          <p class="bk-kicker">Pulse · Money Talk</p>
+          <h1 class="bk-h1">Priced Before Profit</h1>
+          <p class="bk-tag">How a company that burned $474M a month was priced at $1.5 trillion.</p>
+          <p class="bk-meta">13 illustrated pages · about 8 min read · free, no account needed</p>
+          <div class="bk-cta-row">
+            <a class="bk-cta" href="../pulse.html#book/priced-before-profit/1">Read the picture book →</a>
+            
+          </div>
+        </div>
+      </header>
+      <section class="bk-sec" aria-labelledby="h-gist">
+        <h2 id="h-gist">The 60-second version</h2>
+        <div class="bk-card">
+          <ol class="bk-gist">
+            <li><strong>Investors price a startup on where it is heading</strong>: run rate and ARR measure the speed of sales, burn rate and runway measure how long the cash lasts.</li>
+            <li><strong>A valuation is price per share times all the shares</strong>, set by the last deal; Anthropic's went from $61.5B (Mar 2025) to about $1.5T at its Nov 2026 IPO.</li>
+            <li><strong>Every funding round and the IPO dilute existing owners' percentages</strong>, but the stake can still be worth far more; WeWork shows a valuation can also collapse.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-words">
+        <h2 id="h-words">Words in this book (plain-English analogies)</h2>
+        <ul class="bk-words">
+          <li><b>ARR / Run rate</b><p>Taking today’s monthly sales speed and multiplying by 12 — like checking your speedometer instead of counting miles driven all year.</p></li>
+          <li><b>Burn rate &amp; runway</b><p>Burn rate is how much cash leaves the tank each month; runway is how many months until the tank hits empty.</p></li>
+          <li><b>Pre-money vs. post-money</b><p>The pie’s value right before new investors add cash (pre-money) versus right after their check lands in the bank (post-money).</p></li>
+          <li><b>Dilution</b><p>Your percentage slice gets smaller in each funding round, even while a much bigger pie can make your slice worth far more.</p></li>
+        </ul>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-qa">
+        <h2 id="h-qa">Explain it back</h2>
+        <div class="bk-qa">
+          <p class="bk-qa-q">Someone asks: “How can a startup losing hundreds of millions a month be valued in the hundreds of billions?”</p>
+          <p class="bk-qa-a">Investors aren’t pricing last year’s profit — they’re pricing how fast sales are climbing (run rate/ARR) and what the profits could look like later. Just always check the cash runway too, because valuations like WeWork’s can collapse.</p>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-pages">
+        <h2 id="h-pages">Inside the 13 sketch pages</h2>
+        <ol class="bk-pages">
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 1</span>From $61.5 billion to $1.5 trillion</span><p class="bk-pg-t">Investors priced Anthropic at $61.5B in Mar 2025 (Series E) and about $1.5T fully diluted at its Nov 2026 IPO — before it turned a profit.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 2</span>Run rate: a speedometer, not an odometer</span><p class="bk-pg-t">Run rate stretches a recent stretch of sales into a full year, like a speedometer reading; actual revenue is the odometer. Anthropic's run rate was about $81B at Oct 31, 2026, while its actual revenue for the nine months to Sep 30, 2026 was $33.2B (Q3, the third quarter, alone: $17.0B). The run rate is the company's own measure, not checked by outside auditors and not a forecast.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 3</span>ARR: only the regulars count</span><p class="bk-pg-t">ARR (annual recurring revenue) counts only subscription money that repeats; a run rate also counts pay-per-use walk-ins. Shopify's MRR (monthly recurring revenue) of $230M in Q3 2026 is about $2.8B of ARR (our math, times 12).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 4</span>Burn rate: cash out minus cash in</span><p class="bk-pg-t">Burn rate is how much more cash leaves than arrives, usually per month. Anthropic's cash from operations was -$1.6B in 2023, -$5.7B in 2024 (about $474M a month, our math), -$2.6B in 2025 and +$6.6B in the first nine months of 2026.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 5</span>Guess first: how long is the runway?</span><p class="bk-pg-t">Runway = cash divided by monthly burn. With $3.1B in cash at Dec 31, 2024 and about $474M burned a month, Anthropic had about 6.6 months of runway (our math, ignoring new funding). It raised $3.5B (Series E) two months later.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 6</span>When the runway ends</span><p class="bk-pg-t">Money raised is not money left: Northvolt raised over $8B yet filed Chapter 11 with about one week of cash left. Always check the runway.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 7</span>What a valuation is</span><p class="bk-pg-t">A valuation is price per share times all the shares, set by the last deal: a price someone agreed to pay, not a measured fact. Anthropic's post-money value went from $61.5B (Series E, Mar 2025) to $183B, $380B and $965B (Series H, May 2026), then about $1.5T at its Nov 2026 IPO: about 24 times in 20.5 months (our math).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 8</span>Pre-money vs post-money</span><p class="bk-pg-t">Pre-money value plus new cash equals post-money value, and new investors own new cash divided by post-money. Series G (Feb 12, 2026): $350B + $30B = $380B, so new investors got 7.9% of Anthropic right after the round (our math, simplified).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 9</span>Check it yourself: Mistral</span><p class="bk-pg-t">Post-money minus the new round gives pre-money: Mistral raised €1.7B at €11.7B post-money (€10.0B pre-money), and lead investor ASML's €1.3B check equaled an ~11.1% stake.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 10</span>Dilution: smaller slice, bigger cake</span><p class="bk-pg-t">Dilution means new shares shrink every owner's percentage even when the company is worth more. Across Series F, G and H an owner who did nothing kept about 80% of their original percentage while the price tag grew about 16 times, so the stake was worth over 12 times more (our math, simplified).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 11</span>The IPO: the last big cut</span><p class="bk-pg-t">In an IPO the company sells shares to the public, which dilutes the old owners once more. Anthropic's Nov 18, 2026 IPO was an $81.3B offering (980 million shares at $83), the size of the sale rather than cash to the company; existing owners went from 100% to 90.2% of the shares.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 12</span>The twist: valuations can fall</span><p class="bk-pg-t">A private valuation can vanish when the business cannot back it up. WeWork went from a $47B peak (Jan 2019) to a withdrawn IPO (Sep 2019), an $8B rescue (Oct 2019), a $9B SPAC (special purpose acquisition company) listing (2021) and bankruptcy (Nov 2023); $8B is 83% below the peak (our math).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 13</span>What the money bought</span><p class="bk-pg-t">Funding buys time, and the business has to turn it into cash. Anthropic went from burning about $474M a month in 2024 to +$6.6B of cash from operations in the first nine months of 2026, with $131.8B of cash and short-term investments at Sep 30, 2026 (before the IPO cash). Six terms: run rate, ARR, burn rate, runway, valuation, dilution.</p></li>
+        </ol>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-src">
+        <h2 id="h-src">Sources (14)</h2>
+        <div class="bk-card">
+          <ul class="bk-src">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" target="_blank" rel="noopener noreferrer">Anthropic – Final IPO prospectus</a></li>
+          <li><a href="https://www.anthropic.com/news/anthropic-prices-initial-public-offering" target="_blank" rel="noopener noreferrer">Anthropic – Anthropic prices initial public offering</a></li>
+          <li><a href="https://www.investing.com/news/stock-market-news/anthropic-valued-at-15-trillion-as-ipo-raises-record-81-billion-5037110" target="_blank" rel="noopener noreferrer">Reuters – Anthropic valued at $1.5 trillion as IPO raises record $81 billion</a></li>
+          <li><a href="https://www.anthropic.com/news/anthropic-raises-series-e-at-usd61-5b-post-money-valuation" target="_blank" rel="noopener noreferrer">Anthropic – Series E at $61.5B post-money</a></li>
+          <li><a href="https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation" target="_blank" rel="noopener noreferrer">Anthropic – Series F at $183B post-money</a></li>
+          <li><a href="https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation" target="_blank" rel="noopener noreferrer">Anthropic – Series G, $30 billion at $380B post-money</a></li>
+          <li><a href="https://www.anthropic.com/news/series-h" target="_blank" rel="noopener noreferrer">Anthropic – Series H, $65 billion at $965B post-money</a></li>
+          <li><a href="https://www.shopify.com/investors/press-releases/shopify-sustains-rapid-growth-revenue-32-and-free-cash-flow" target="_blank" rel="noopener noreferrer">Shopify – Q3 2026 results</a></li>
+          <li><a href="https://openai.com/index/accelerating-the-next-phase-ai/" target="_blank" rel="noopener noreferrer">OpenAI – Accelerating the next phase of AI</a></li>
+          <li><a href="https://cases.stretto.com/public/x382/13325/PLEADINGS/1332511212480000000208.pdf" target="_blank" rel="noopener noreferrer">Northvolt – Chapter 11 first-day declaration</a></li>
+          <li><a href="https://mistral.ai/news/mistral-ai-raises-1-7-b-to-accelerate-technological-progress-with-ai/" target="_blank" rel="noopener noreferrer">Mistral AI – Series C</a></li>
+          <li><a href="https://investor.asml.com/news-releases/news-release-details/asml-mistral-ai-enter-strategic-partnership" target="_blank" rel="noopener noreferrer">ASML – ASML and Mistral AI enter strategic partnership</a></li>
+          <li><a href="https://finance.yahoo.com/news/timeline-softbanks-bets-wework-totaled-194817277.html" target="_blank" rel="noopener noreferrer">Reuters – Timeline of SoftBank's WeWork bets</a></li>
+          <li><a href="https://www.reuters.com/article/business/wework-agrees-9-billion-spac-merger-to-finally-get-stock-market-listing-idUSKBN2BI1DD/" target="_blank" rel="noopener noreferrer">Reuters – WeWork $9 billion SPAC deal</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-rel">
+        <h2 id="h-rel">Read next on Pulse</h2>
+        <ul class="bk-rel">
+          <li><a href="where-the-money-goes.html"><b>Where the Money Goes</b><span>A ride, a receipt, and the four gauges that show whether a company keeps its money.</span></a></li>
+          <li><a href="same-price-different-story.html"><b>Same Price, Different Story</b><span>Same price tag. Four times the profit. Why?</span></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="foot-inner">
+        <span class="foot-brand">ProductSnap Studio</span>
+        <span class="foot-meta">Pulse · Priced Before Profit</span>
+        <span class="foot-links"><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></span>
+        <span class="foot-hand">built by Jeevan · made by hand, mostly</span>
+      </div>
+    </footer>
+    <script src="../js/nav.js?v=20261208b" defer></script>
+    <script src="../js/theme.js?v=20261208b" defer></script>
+    <script src="../js/analytics.js?v=20261208b" defer></script>
+  </body>
+</html>

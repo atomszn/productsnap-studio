@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('psnap-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+        document.documentElement.className += ' js';
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6efe1" />
+    <title>How SpaceX Rockets Work — Plain-English Explainer · Pulse | ProductSnap Studio</title>
+    <meta name="description" content="Land it, fly it again, fill it up. A Falcon 9 launch lists at $74 million; propellant (fuel plus oxygen) is under 1% and the raw materials about 2%, so the cost…" />
+    <link rel="canonical" href="https://productsnap.studio/books/spacex-rockets.html" />
+    <link rel="alternate" type="application/atom+xml" title="Pulse — Picture-Book Explainers" href="https://productsnap.studio/feed.xml" />
+    <link rel="alternate" type="text/markdown" title="Full Pulse Markdown Catalog" href="https://productsnap.studio/llms-full.txt" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ProductSnap Studio" />
+    <meta property="og:title" content="How SpaceX Rockets Work — Pulse" />
+    <meta property="og:description" content="Land it, fly it again, fill it up. A Falcon 9 launch lists at $74 million; propellant (fuel plus oxygen) is under 1% and the raw materials about 2%, so the cost…" />
+    <meta property="og:url" content="https://productsnap.studio/books/spacex-rockets.html" />
+    <meta property="og:image" content="https://productsnap.studio/assets/pulse/og/spacex-rockets.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cover artwork for How SpaceX Rockets Work: Land it, fly it again, fill it up." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How SpaceX Rockets Work — Pulse" />
+    <meta name="twitter:description" content="Land it, fly it again, fill it up. A Falcon 9 launch lists at $74 million; propellant (fuel plus oxygen) is under 1% and the raw materials about 2%, so the cost…" />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/pulse/og/spacex-rockets.png" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../css/style.css?v=20261207f" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
+    <link rel="stylesheet" href="../css/book-page.css?v=20261209c" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://productsnap.studio/books/spacex-rockets.html#book",
+      "name": "How SpaceX Rockets Work",
+      "headline": "Land it, fly it again, fill it up.",
+      "description": "Land it, fly it again, fill it up. A Falcon 9 launch lists at $74 million; propellant (fuel plus oxygen) is under 1% and the raw materials about 2%, so the cost…",
+      "url": "https://productsnap.studio/books/spacex-rockets.html",
+      "image": "https://productsnap.studio/assets/pulse/og/spacex-rockets.png",
+      "inLanguage": "en-US",
+      "learningResourceType": "Illustrated picture-book explainer",
+      "educationalLevel": "Beginner",
+      "isAccessibleForFree": true,
+      "timeRequired": "PT7M",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "about": "Frontier Tech",
+      "author": {
+        "@type": "Person",
+        "@id": "https://productsnap.studio/#jeevan",
+        "name": "Jeevan Koppu",
+        "url": "https://productsnap.studio"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://productsnap.studio/pulse#library",
+        "name": "Pulse — the sketch library",
+        "url": "https://productsnap.studio/pulse"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProductSnap Studio",
+          "item": "https://productsnap.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pulse",
+          "item": "https://productsnap.studio/pulse"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How SpaceX Rockets Work",
+          "item": "https://productsnap.studio/books/spacex-rockets.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Someone asks: “Why does landing a rocket actually cut the price so much?”",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because fuel is less than 1% of a $74 million Falcon 9 launch — almost the whole bill is the rocket hardware itself. Reusing the booster is the difference between refueling an airliner and scrapping it after one trip."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Propellant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fuel plus liquid oxygen — under 1% of a Falcon 9 launch price, like buying jet fuel versus throwing away the whole airplane after one flight."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is First-stage booster?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The giant bottom engine section that does the heavy lifting off the pad, then flips around and lands to fly again (up to 37 times so far)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Orbital refilling?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Top-up fuel tanker flights in space — Starship needs an estimated 6 to 22 tanker launches just to fill its tank before heading to the Moon."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Tower catch (“chopsticks”)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Instead of carrying heavy landing legs on the rocket, the launch tower catches the returning booster mid-air."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+  </head>
+  <body class="page-book t-frontier-tech">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="paper" aria-hidden="true"></div>
+    <div class="paper-dots" aria-hidden="true"></div>
+    <header class="topnav-wrap">
+      <div class="topnav">
+      <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="7" width="22" height="26" rx="2.5" />
+            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+            <circle cx="6" cy="11" r="1.1" /><circle cx="6" cy="17" r="1.1" /><circle cx="6" cy="23" r="1.1" /><circle cx="6" cy="29" r="1.1" />
+            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+            <path d="M27 31 h3" stroke-width="1.75" />
+            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+          </svg>
+        </span>
+        <span class="brand-word"><span class="brand-word-1">ProductSnap</span><span class="brand-word-2">Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html" class="is-active">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+      </nav>
+      <button class="theme-toggle theme-toggle-desktop" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <button class="theme-toggle theme-toggle-compact" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+        <button class="theme-toggle theme-toggle-panel" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      </div>
+    </header>
+    <main class="bk-page" id="main">
+      <nav class="bk-crumb" aria-label="Breadcrumb">
+        <a href="../index.html">ProductSnap Studio</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html">Pulse</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html#shelf/frontier-tech">Frontier Tech</a><span aria-hidden="true">›</span>
+        <span aria-current="page">How SpaceX Rockets Work</span>
+      </nav>
+      <header class="bk-hero">
+        <div class="bk-cover-wrap"><img src="../assets/pulse/spacex-rockets/cover.webp?v=20261208c" alt="Illustrated cover for How SpaceX Rockets Work" width="640" height="480" /></div>
+        <div>
+          <p class="bk-kicker">Pulse · Frontier Tech</p>
+          <h1 class="bk-h1">How SpaceX Rockets Work</h1>
+          <p class="bk-tag">Land it, fly it again, fill it up.</p>
+          <p class="bk-meta">11 illustrated pages · about 7 min read · free, no account needed</p>
+          <div class="bk-cta-row">
+            <a class="bk-cta" href="../pulse.html#book/spacex-rockets/1">Read the picture book →</a>
+            
+          </div>
+        </div>
+      </header>
+      <section class="bk-sec" aria-labelledby="h-gist">
+        <h2 id="h-gist">The 60-second version</h2>
+        <div class="bk-card">
+          <ol class="bk-gist">
+            <li><strong>A Falcon 9 launch lists at $74 million</strong>; propellant (fuel plus oxygen) is under 1% and the raw materials about 2%, so the cost is mostly hardware.</li>
+            <li><strong>Reuse means only the upper stage is lost.</strong> One booster has flown 37 times; Starship's Super Heavy booster is caught by its tower.</li>
+            <li><strong>Starship needs 6 to 22 launches</strong> to refill in orbit for the Moon; NASA plans a 2027 docking test and a first landing in early 2028.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-words">
+        <h2 id="h-words">Words in this book (plain-English analogies)</h2>
+        <ul class="bk-words">
+          <li><b>Propellant</b><p>Fuel plus liquid oxygen — under 1% of a Falcon 9 launch price, like buying jet fuel versus throwing away the whole airplane after one flight.</p></li>
+          <li><b>First-stage booster</b><p>The giant bottom engine section that does the heavy lifting off the pad, then flips around and lands to fly again (up to 37 times so far).</p></li>
+          <li><b>Orbital refilling</b><p>Top-up fuel tanker flights in space — Starship needs an estimated 6 to 22 tanker launches just to fill its tank before heading to the Moon.</p></li>
+          <li><b>Tower catch (“chopsticks”)</b><p>Instead of carrying heavy landing legs on the rocket, the launch tower catches the returning booster mid-air.</p></li>
+        </ul>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-qa">
+        <h2 id="h-qa">Explain it back</h2>
+        <div class="bk-qa">
+          <p class="bk-qa-q">Someone asks: “Why does landing a rocket actually cut the price so much?”</p>
+          <p class="bk-qa-a">Because fuel is less than 1% of a $74 million Falcon 9 launch — almost the whole bill is the rocket hardware itself. Reusing the booster is the difference between refueling an airliner and scrapping it after one trip.</p>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-pages">
+        <h2 id="h-pages">Inside the 11 sketch pages</h2>
+        <ol class="bk-pages">
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 1</span>Why does SpaceX land its rockets?</span><p class="bk-pg-t">Falcon 9 flew 165 times in 2025, more than all the world's other orbital rockets combined; Nia's poster goes cost, reuse, landing, Starship, rivals, refilling, Moon, Mars.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 2</span>Why rockets cost so much</span><p class="bk-pg-t">A Falcon 9 launch lists at $74 million and propellant (fuel plus oxygen) is under 1% of that; Musk found the raw materials were about 2% of a rocket's price.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 3</span>Thrown away vs flown again</span><p class="bk-pg-t">Reuse means only the upper (top) stage is lost; one Falcon 9 booster has flown 37 times and the fastest turnaround was 9 days (2025).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 4</span>How a Falcon 9 booster lands</span><p class="bk-pg-t">A Falcon 9 booster separates, flips back or arcs to a drone ship (robot barge), relights to slow down, steers with grid fins and lands on legs.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 5</span>Starship: caught by the tower</span><p class="bk-pg-t">Starship's Super Heavy booster has no legs: the launch tower's 'chopsticks' arms catch it; the full stack is 124 m tall vs 70 m for Falcon 9, with a goal of 100+ tonnes to orbit, fully reusable.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 6</span>SpaceX vs the world's big rockets</span><p class="bk-pg-t">Lift to low Earth orbit: NASA's SLS (Space Launch System) 95 tonnes, reuses nothing; New Glenn 45; Falcon 9 22.8 (booster thrown away), and its boosters fly up to 37 times; one SLS launch costs about $4.1 billion vs $74 million for Falcon 9.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 7</span>Refilling in orbit</span><p class="bk-pg-t">To land on the Moon, Starship must refill in orbit: tanker Starships fill a depot, which fuels the lander; the first ship-to-ship test is due in early 2027.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 8</span>6 to 8 fill-ups, or about 22?</span><p class="bk-pg-t">How many tanker launches for one Moon landing? Musk says 6 to 8; a NASA safety panel member says about 22; nobody knows until transfer tests fly.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 9</span>How a 2028 landing would work</span><p class="bk-pg-t">In NASA's new route the lander fills up and meets Orion in Earth orbit, then pushes both to low orbit around the Moon; a docking test is due in 2027 and the first landing in early 2028.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 10</span>Moon first, then Mars</span><p class="bk-pg-t">The Moon is about 3 days away with a chance to go about every 10 days; Mars takes 6 to 10 months with a window every 26 months; SpaceX lists cargo at $100 million per tonne.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 11</span>What Nia tells her class</span><p class="bk-pg-t">Nia's poster: rockets cost $74 million and up, mostly hardware; one booster has flown 37 times; refilling needs 6 to 22 launches; landings are planned for 2028.</p></li>
+        </ol>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-src">
+        <h2 id="h-src">Sources (14)</h2>
+        <div class="bk-card">
+          <ul class="bk-src">
+          <li><a href="https://www.nasa.gov/missions/artemis/nasa-partners-accelerate-lander-development-for-2028-moon-missions/" target="_blank" rel="noopener noreferrer">NASA – Moon lander update for 2028 missions</a></li>
+          <li><a href="https://x.com/elonmusk/status/2113377866478231647" target="_blank" rel="noopener noreferrer">Elon Musk on X – 6 to 8 refills</a></li>
+          <li><a href="https://www.nasa.gov/news-release/nasa-adds-mission-to-artemis-lunar-program-updates-architecture/" target="_blank" rel="noopener noreferrer">NASA – Artemis III becomes a 2027 test mission</a></li>
+          <li><a href="https://www.spacex.com/vehicles/starship/" target="_blank" rel="noopener noreferrer">SpaceX – Starship</a></li>
+          <li><a href="https://web.archive.org/web/20261005131135/https://www.spacex.com/assets/media/Capabilities%26Services.pdf" target="_blank" rel="noopener noreferrer">SpaceX – Capabilities and Services, launch price list, archived copy</a></li>
+          <li><a href="https://www.cnbc.com/2018/05/11/full-elon-musk-transcript-about-spacex-falcon-9-block-5.html" target="_blank" rel="noopener noreferrer">CNBC – Musk on Falcon 9 costs, May 2018 transcript</a></li>
+          <li><a href="https://www.wired.com/2012/10/ff-elon-musk-qa/" target="_blank" rel="noopener noreferrer">WIRED – Elon Musk interview with Chris Anderson</a></li>
+          <li><a href="https://arstechnica.com/space/2026/10/latest-estimate-for-starship-launches-required-to-support-a-moon-landing-22/" target="_blank" rel="noopener noreferrer">Ars Technica – Latest estimate, 22 Starship launches to support a Moon landing</a></li>
+          <li><a href="https://arstechnica.com/space/2026/10/nasa-updates-lander-plans-for-moon-landings-finally-solves-long-festering-orion-issue/" target="_blank" rel="noopener noreferrer">Ars Technica – NASA changes its Moon lander plans</a></li>
+          <li><a href="https://arstechnica.com/space/2026/10/spacex-will-attempt-to-reach-weekly-starship-launches-by-early-2027/" target="_blank" rel="noopener noreferrer">Ars Technica – SpaceX refueling test early 2027</a></li>
+          <li><a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-record-37th-booster-flight-100-falcon-9-launches" target="_blank" rel="noopener noreferrer">Space.com – Falcon 9 booster's record 37th flight</a></li>
+          <li><a href="https://oig.nasa.gov/wp-content/uploads/2024/02/IG-22-003.pdf" target="_blank" rel="noopener noreferrer">NASA Office of Inspector General – Artemis missions cost report IG-22-003</a></li>
+          <li><a href="https://www.space.com/space-exploration/launches-spacecraft/making-history-china-lands-rocket-during-an-orbital-launch-for-1st-time-ever" target="_blank" rel="noopener noreferrer">Space.com – China lands its Long March 10B rocket</a></li>
+          <li><a href="https://www.nasa.gov/directorates/smd/how-long-does-it-take-to-get-to-the-moon-mars-jupiter-we-asked-a-nasa-expert-episode-51/" target="_blank" rel="noopener noreferrer">NASA – How long does it take to get to the Moon and Mars?</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-rel">
+        <h2 id="h-rel">Read next on Pulse</h2>
+        <ul class="bk-rel">
+          <li><a href="how-starlink-works.html"><b>How Starlink Works</b><span>The cell tower moves to the sky.</span></a></li>
+          <li><a href="boring-company.html"><b>How The Boring Company Digs</b><span>Smaller tunnels, no pits, no stopping. Does it scale?</span></a></li>
+          <li><a href="how-neuralink-works.html"><b>How Neuralink Works</b><span>Hair-thin threads, a robot surgeon and a cursor moved by thought.</span></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="foot-inner">
+        <span class="foot-brand">ProductSnap Studio</span>
+        <span class="foot-meta">Pulse · How SpaceX Rockets Work</span>
+        <span class="foot-links"><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></span>
+        <span class="foot-hand">built by Jeevan · made by hand, mostly</span>
+      </div>
+    </footer>
+    <script src="../js/nav.js?v=20261208b" defer></script>
+    <script src="../js/theme.js?v=20261208b" defer></script>
+    <script src="../js/analytics.js?v=20261208b" defer></script>
+  </body>
+</html>

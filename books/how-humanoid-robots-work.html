@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('psnap-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+        document.documentElement.className += ' js';
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6efe1" />
+    <title>How Humanoid Robots Work — Plain-English Explainer · Pulse | ProductSnap Studio</title>
+    <meta name="description" content="Controlled falling, fussy hands and chores that still wait. Humanoids are shaped like us because the world is built for us, but walking, hands and battery life…" />
+    <link rel="canonical" href="https://productsnap.studio/books/how-humanoid-robots-work.html" />
+    <link rel="alternate" type="application/atom+xml" title="Pulse — Picture-Book Explainers" href="https://productsnap.studio/feed.xml" />
+    <link rel="alternate" type="text/markdown" title="Full Pulse Markdown Catalog" href="https://productsnap.studio/llms-full.txt" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ProductSnap Studio" />
+    <meta property="og:title" content="How Humanoid Robots Work — Pulse" />
+    <meta property="og:description" content="Controlled falling, fussy hands and chores that still wait. Humanoids are shaped like us because the world is built for us, but walking, hands and battery life…" />
+    <meta property="og:url" content="https://productsnap.studio/books/how-humanoid-robots-work.html" />
+    <meta property="og:image" content="https://productsnap.studio/assets/pulse/og/how-humanoid-robots-work.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cover artwork for How Humanoid Robots Work: Controlled falling, fussy hands and chores that still wait." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How Humanoid Robots Work — Pulse" />
+    <meta name="twitter:description" content="Controlled falling, fussy hands and chores that still wait. Humanoids are shaped like us because the world is built for us, but walking, hands and battery life…" />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/pulse/og/how-humanoid-robots-work.png" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../css/style.css?v=20261207f" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
+    <link rel="stylesheet" href="../css/book-page.css?v=20261209c" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://productsnap.studio/books/how-humanoid-robots-work.html#book",
+      "name": "How Humanoid Robots Work",
+      "headline": "Controlled falling, fussy hands and chores that still wait.",
+      "description": "Controlled falling, fussy hands and chores that still wait. Humanoids are shaped like us because the world is built for us, but walking, hands and battery life…",
+      "url": "https://productsnap.studio/books/how-humanoid-robots-work.html",
+      "image": "https://productsnap.studio/assets/pulse/og/how-humanoid-robots-work.png",
+      "inLanguage": "en-US",
+      "learningResourceType": "Illustrated picture-book explainer",
+      "educationalLevel": "Beginner",
+      "isAccessibleForFree": true,
+      "timeRequired": "PT7M",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "about": "Frontier Tech",
+      "author": {
+        "@type": "Person",
+        "@id": "https://productsnap.studio/#jeevan",
+        "name": "Jeevan Koppu",
+        "url": "https://productsnap.studio"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://productsnap.studio/pulse#library",
+        "name": "Pulse — the sketch library",
+        "url": "https://productsnap.studio/pulse"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProductSnap Studio",
+          "item": "https://productsnap.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pulse",
+          "item": "https://productsnap.studio/pulse"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Humanoid Robots Work",
+          "item": "https://productsnap.studio/books/how-humanoid-robots-work.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A friend sees a slick humanoid robot video and asks: “Are these doing our dishes next year?”",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Probably not soon — walking, fussy fingers, and battery life are still hard. Only about 13,000–18,000 shipped globally in 2025, mostly for shows, schools, labs, and early factory trials — not messy homes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Controlled falling?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Walking on two legs is really catching yourself over and over — easy for humans, surprisingly tricky and power-hungry for robots."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Actuators?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The robot’s muscles — electric motors and gears inside every joint that decide how gently a hand can grip an egg or lift a box."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Sim-to-real training?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Practicing a chore a million times inside a video-game physics simulator before trying it once on a real factory floor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Slow brain, fast brain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Splitting the robot’s brain in two: a slow planner that understands “fold the laundry” and a fast reflex controller that keeps it from dropping the shirt."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+  </head>
+  <body class="page-book t-frontier-tech">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="paper" aria-hidden="true"></div>
+    <div class="paper-dots" aria-hidden="true"></div>
+    <header class="topnav-wrap">
+      <div class="topnav">
+      <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="7" width="22" height="26" rx="2.5" />
+            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+            <circle cx="6" cy="11" r="1.1" /><circle cx="6" cy="17" r="1.1" /><circle cx="6" cy="23" r="1.1" /><circle cx="6" cy="29" r="1.1" />
+            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+            <path d="M27 31 h3" stroke-width="1.75" />
+            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+          </svg>
+        </span>
+        <span class="brand-word"><span class="brand-word-1">ProductSnap</span><span class="brand-word-2">Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html" class="is-active">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+      </nav>
+      <button class="theme-toggle theme-toggle-desktop" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <button class="theme-toggle theme-toggle-compact" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+        <button class="theme-toggle theme-toggle-panel" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      </div>
+    </header>
+    <main class="bk-page" id="main">
+      <nav class="bk-crumb" aria-label="Breadcrumb">
+        <a href="../index.html">ProductSnap Studio</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html">Pulse</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html#shelf/frontier-tech">Frontier Tech</a><span aria-hidden="true">›</span>
+        <span aria-current="page">How Humanoid Robots Work</span>
+      </nav>
+      <header class="bk-hero">
+        <div class="bk-cover-wrap"><img src="../assets/pulse/how-humanoid-robots-work/cover.webp?v=20261208c" alt="Illustrated cover for How Humanoid Robots Work" width="640" height="480" /></div>
+        <div>
+          <p class="bk-kicker">Pulse · Frontier Tech</p>
+          <h1 class="bk-h1">How Humanoid Robots Work</h1>
+          <p class="bk-tag">Controlled falling, fussy hands and chores that still wait.</p>
+          <p class="bk-meta">12 illustrated pages · about 7 min read · free, no account needed</p>
+          <div class="bk-cta-row">
+            <a class="bk-cta" href="../pulse.html#book/how-humanoid-robots-work/1">Read the picture book →</a>
+            
+          </div>
+        </div>
+      </header>
+      <section class="bk-sec" aria-labelledby="h-gist">
+        <h2 id="h-gist">The 60-second version</h2>
+        <div class="bk-card">
+          <ol class="bk-gist">
+            <li><strong>Humanoids are shaped like us</strong> because the world is built for us, but walking, hands and battery life are still hard.</li>
+            <li><strong>Robots learn in simulation</strong>, from human drivers and videos, and from big AI (artificial intelligence) models that split thinking slow from moving fast.</li>
+            <li><strong>As of Oct 2026 only 13,000 to 18,000 shipped</strong> in 2025, mostly from China; real jobs are in factories and warehouses, and homes are still a promise.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-words">
+        <h2 id="h-words">Words in this book (plain-English analogies)</h2>
+        <ul class="bk-words">
+          <li><b>Controlled falling</b><p>Walking on two legs is really catching yourself over and over — easy for humans, surprisingly tricky and power-hungry for robots.</p></li>
+          <li><b>Actuators</b><p>The robot’s muscles — electric motors and gears inside every joint that decide how gently a hand can grip an egg or lift a box.</p></li>
+          <li><b>Sim-to-real training</b><p>Practicing a chore a million times inside a video-game physics simulator before trying it once on a real factory floor.</p></li>
+          <li><b>Slow brain, fast brain</b><p>Splitting the robot’s brain in two: a slow planner that understands “fold the laundry” and a fast reflex controller that keeps it from dropping the shirt.</p></li>
+        </ul>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-qa">
+        <h2 id="h-qa">Explain it back</h2>
+        <div class="bk-qa">
+          <p class="bk-qa-q">A friend sees a slick humanoid robot video and asks: “Are these doing our dishes next year?”</p>
+          <p class="bk-qa-a">Probably not soon — walking, fussy fingers, and battery life are still hard. Only about 13,000–18,000 shipped globally in 2025, mostly for shows, schools, labs, and early factory trials — not messy homes.</p>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-pages">
+        <h2 id="h-pages">Inside the 12 sketch pages</h2>
+        <ol class="bk-pages">
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 1</span>Can a robot do my chores?</span><p class="bk-pg-t">13,000 to 18,000 humanoid (human-shaped) robots shipped worldwide in 2025 depending on who counts; Unitree's R1 starts at $4,900, and we found no confirmed home deliveries.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 2</span>Why shaped like a person?</span><p class="bk-pg-t">Robots get human shapes because stairs, handles and shelves are built for people; for one fixed job an arm or wheeled cart is usually simpler (our read).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 3</span>Walking is controlled falling</span><p class="bk-pg-t">Walking is controlled falling: tip, catch, and keep the balance point inside the foot; in Beijing's 2025 half-marathon only 6 of 21 humanoids finished.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 4</span>Hands: the hardest few inches</span><p class="bk-pg-t">Your hand has 27 bones and 20 to 24 separate ways to move; NEO has 22 joint motions per hand, Figure 03 adds touch sensors, and Musk says Optimus hands still need work.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 5</span>What's inside: muscles and batteries</span><p class="bk-pg-t">Inside a humanoid: cameras, a computer, a battery and actuators (motor plus gears that trade speed for force); Atlas, Figure 03 and NEO run about 4 to 5 hours a charge (company figures).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 6</span>Guess first: chess or laundry?</span><p class="bk-pg-t">Moravec's paradox: a computer beat the chess champion in 1997, but folding a T-shirt is still hard because seeing and moving took millions of years to evolve.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 7</span>How robots think and learn</span><p class="bk-pg-t">Robot AI (artificial intelligence) splits a slow brain that understands the scene from a fast one that moves joints 200 times a second, and learns from simulation, people driving in VR (virtual reality) headsets and videos.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 8</span>The line-up, as of Oct 2026</span><p class="bk-pg-t">As of Oct 2026: Optimus in early production, Figure 03 at BMW, Digit at 9 sites for about $8,500 a month, Unitree from $4,900 and NEO on pre-order at $20,000; most humanoids came from China.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 9</span>Real work vs promises</span><p class="bk-pg-t">Real work so far: Digit moved 100,000 totes and Figure 02 helped build 30,000 BMW cars, yet Agility had $1.8 million in 2025 sales, and promised Optimus volumes and NEO home deliveries have not arrived.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 10</span>Demo or the real thing?</span><p class="bk-pg-t">Demos can hide humans or tricks (Optimus bartenders were human-assisted); ask who is driving, whether the video is sped up and how often it fails.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 11</span>Safety, cost and hype</span><p class="bk-pg-t">A 61 kg robot falling is a real hazard, the safety standard is still a draft, building one cost $30,000 to $150,000 (2024), and Figure's $39 billion value dwarfs 2025 shipments (our read).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 12</span>Mo's verdict</span><p class="bk-pg-t">Company plans put factories first (Optimus outside sales about end of 2027, Atlas parts work in 2028) and homes later; Mo's chores are still his.</p></li>
+        </ol>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-src">
+        <h2 id="h-src">Sources (14)</h2>
+        <div class="bk-card">
+          <ul class="bk-src">
+          <li><a href="https://www.forbes.com/sites/johnkoetsier/2026/01/09/top-10-humanoid-robot-companies-by-shipments-revealed/" target="_blank" rel="noopener noreferrer">Omdia via Forbes – Top 10 humanoid robot companies by shipments revealed</a></li>
+          <li><a href="https://www.idc.com/resource-center/blog/humanoid-robotics-commercialization-2026/" target="_blank" rel="noopener noreferrer">International Data Corporation – Humanoid robotics commercialization trends 2026</a></li>
+          <li><a href="https://techcrunch.com/2026/10/21/tesla-stars-optimus-robot-production-in-california-as-profit-falls-43/" target="_blank" rel="noopener noreferrer">TechCrunch – Tesla starts Optimus robot production in California as profit falls 43%</a></li>
+          <li><a href="https://www.theverge.com/tech/1016492/tesla-optimus-robots-production-musk-q3-earnings" target="_blank" rel="noopener noreferrer">The Verge – Just because Tesla's Optimus is in production doesn't mean it's actually ready</a></li>
+          <li><a href="https://www.figure.ai/news/helix" target="_blank" rel="noopener noreferrer">Figure – Helix, a vision-language-action model for generalist humanoid control</a></li>
+          <li><a href="https://www.figure.ai/news/introducing-figure-03" target="_blank" rel="noopener noreferrer">Figure – Introducing Figure 03</a></li>
+          <li><a href="https://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale" target="_blank" rel="noopener noreferrer">Agility Robotics – Agility unveils Digit 5, built for cooperatively safe work at scale</a></li>
+          <li><a href="https://www.therobotreport.com/agility-robotics-reports-18m-revenue-ahead-of-humanoid-spac/" target="_blank" rel="noopener noreferrer">The Robot Report – Agility Robotics reports $1.8M revenue ahead of humanoid SPAC deal</a></li>
+          <li><a href="https://bostondynamics.com/blog/training-a-humanoid-robot-for-hard-work/" target="_blank" rel="noopener noreferrer">Boston Dynamics – Training a humanoid robot for hard work, blog</a></li>
+          <li><a href="https://www.hyundaimotorgroup.com/en/story/hyundai-motor-group-bloomberg-atlas-boston-dynamics-rmac" target="_blank" rel="noopener noreferrer">Hyundai Motor Group – Inside the robotics race, Atlas learns the real world</a></li>
+          <li><a href="https://www.1x.tech/neo" target="_blank" rel="noopener noreferrer">1X – NEO home robot, specs and order page</a></li>
+          <li><a href="https://shop.unitree.com/" target="_blank" rel="noopener noreferrer">Unitree – Official online store, humanoid prices</a></li>
+          <li><a href="https://techcrunch.com/2024/10/14/tesla-optimus-bots-were-controlled-by-humans-during-the-we-robot-event/" target="_blank" rel="noopener noreferrer">TechCrunch – Tesla Optimus bots were controlled by humans during the We, Robot event</a></li>
+          <li><a href="https://www.goldmansachs.com/insights/articles/the-global-market-for-robots-could-reach-38-billion-by-2035" target="_blank" rel="noopener noreferrer">Goldman Sachs – The global market for humanoid robots could reach $38 billion by 2035</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-rel">
+        <h2 id="h-rel">Read next on Pulse</h2>
+        <ul class="bk-rel">
+          <li><a href="how-starlink-works.html"><b>How Starlink Works</b><span>The cell tower moves to the sky.</span></a></li>
+          <li><a href="spacex-rockets.html"><b>How SpaceX Rockets Work</b><span>Land it, fly it again, fill it up.</span></a></li>
+          <li><a href="boring-company.html"><b>How The Boring Company Digs</b><span>Smaller tunnels, no pits, no stopping. Does it scale?</span></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="foot-inner">
+        <span class="foot-brand">ProductSnap Studio</span>
+        <span class="foot-meta">Pulse · How Humanoid Robots Work</span>
+        <span class="foot-links"><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></span>
+        <span class="foot-hand">built by Jeevan · made by hand, mostly</span>
+      </div>
+    </footer>
+    <script src="../js/nav.js?v=20261208b" defer></script>
+    <script src="../js/theme.js?v=20261208b" defer></script>
+    <script src="../js/analytics.js?v=20261208b" defer></script>
+  </body>
+</html>

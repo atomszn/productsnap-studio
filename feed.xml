@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Pulse — Picture-Book Explainers · ProductSnap Studio</title>
+  <subtitle>Hand-drawn picture books explaining frontier tech, AI, fintech, macro, and corporate money in about 5 minutes each.</subtitle>
+  <link href="https://productsnap.studio/feed.xml" rel="self" type="application/atom+xml" />
+  <link href="https://productsnap.studio/pulse" rel="alternate" type="text/html" />
+  <id>https://productsnap.studio/feed.xml</id>
+  <updated>2026-12-09T12:00:00Z</updated>
+  <author>
+    <name>Jeevan</name>
+    <uri>https://productsnap.studio/</uri>
+  </author>
+  <entry>
+    <title>How an AI Agent Is Built</title>
+    <link href="https://productsnap.studio/books/agent-built.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/agent-built.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="AI" />
+    <summary>A good agent is a short recipe with a human taster. An agent is a model with tools and instructions. Give it only the access the job needs. For money moves, a person should approve first.</summary>
+  </entry>
+  <entry>
+    <title>AI Agents</title>
+    <link href="https://productsnap.studio/books/ai-agents.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/ai-agents.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="AI" />
+    <summary>A chatbot answers. An agent does. An AI agent does the job (books the table), not just chats. You pay by subscription, or ads pay for free plans, so ask whose side it is on. When it slips up, the restaurant is the first stop, then the bank; keep the agent on a valet key.</summary>
+  </entry>
+  <entry>
+    <title>AI Basics</title>
+    <link href="https://productsnap.studio/books/ai-basics.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/ai-basics.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="AI" />
+    <summary>Maths, not magic. A chatbot runs on an LLM (large language model) that learned by guessing missing words. It answers one word at a time, so it can sound sure and be wrong. Give it details, keep secrets out, and check what matters.</summary>
+  </entry>
+  <entry>
+    <title>How AI Compute Works</title>
+    <link href="https://productsnap.studio/books/ai-compute.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/ai-compute.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="AI" />
+    <summary>Stoves, gas lines, counter space and a kitchen in orbit. Compute is the math chips do to cook each AI (artificial intelligence) answer: GPUs (graphics processing units) are the stoves, and Nvidia makes most of them. Each new Nvidia chip burns more power but, Nvidia says, uses less per answer; electricity, memory, cooling and land are now the tight spots. As of Nov 2026, builders chase power with nuclear deals, their own gas plants and spare grid room, while orbit is still a test kitchen.</summary>
+  </entry>
+  <entry>
+    <title>When AI Gets It Wrong</title>
+    <link href="https://productsnap.studio/books/ai-wrong.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/ai-wrong.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="AI" />
+    <summary>Confident isn&apos;t correct. Chatbots can make up answers that sound true (hallucinations). They can agree too easily and repeat old biases from their training data. Open the source, ask how sure it is, and check a second place.</summary>
+  </entry>
+  <entry>
+    <title>How The Boring Company Digs</title>
+    <link href="https://productsnap.studio/books/boring-company.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/boring-company.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Frontier Tech" />
+    <summary>Smaller tunnels, no pits, no stopping. Does it scale? Tunnels are slow and costly: a standard TBM (tunnel boring machine) digs a mile in 8 to 12 weeks, and big-city lines cost $100 million to $1 billion+ a mile, mostly in stations. Boring shrinks the tunnel to 12 feet and builds its own Prufrock machines; the first Vegas Loop cost about $60 million a route mile, and Prufrock digs about a mile a month against a mile-a-week goal. The Vegas Loop has 14 stations and 4 million+ riders, but cars carry far fewer people than trains (4,431 an hour audited vs up to 36,000), and safety and oversight questions remain.</summary>
+  </entry>
+  <entry>
+    <title>The Debt Loop</title>
+    <link href="https://productsnap.studio/books/debt-loop.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/debt-loop.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Macro" />
+    <summary>A second card paying the first. What could go wrong? Borrowing to pay interest makes debt grow on itself: in 2026 about half of new US borrowing just covered interest. When lots of borrowed money moves at once, a calm market can suddenly panic. New money reaches some people before prices rise, and others after.</summary>
+  </entry>
+  <entry>
+    <title>Deepfakes &amp; Scams</title>
+    <link href="https://productsnap.studio/books/deepfakes.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/deepfakes.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="AI" />
+    <summary>Checking beats spotting. AI can copy a voice or face from a short clip. Rush, secrecy and odd payment methods are the biggest clues. Hang up, call back on a known number, and use a family safe word.</summary>
+  </entry>
+  <entry>
+    <title>Dollar, Gold and Yen</title>
+    <link href="https://productsnap.studio/books/dollar-gold-yen.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/dollar-gold-yen.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Macro" />
+    <summary>Two rulers, one canary, and a trip to Japan. A dollar can look strong against other money and still buy less at the shop. Money tends to move toward higher interest rates, which moves exchange rates. A sudden jump in the yen can be an early sign of market stress.</summary>
+  </entry>
+  <entry>
+    <title>Fintech Rails</title>
+    <link href="https://productsnap.studio/books/fintech-rails.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/fintech-rails.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Fintech" />
+    <summary>Five roads for one $600 bike. A card tap is approved in seconds, but the money follows later, in batches between banks. Instant rails like RTP and FedNow move money in seconds, any day, but those payments are final. Speed and safety pull in opposite directions: card buyers can dispute charges, instant payers usually can&apos;t.</summary>
+  </entry>
+  <entry>
+    <title>AI and Your Health</title>
+    <link href="https://productsnap.studio/books/health.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/health.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="AI" />
+    <summary>Prepare with AI. Decide with a clinician. Chatbots can explain, but they can&apos;t examine you. In one study, people with chatbots decided no better than people without. In an emergency, call your local emergency number.</summary>
+  </entry>
+  <entry>
+    <title>How Electric Cars Work</title>
+    <link href="https://productsnap.studio/books/how-electric-cars-work.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/how-electric-cars-work.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Frontier Tech" />
+    <summary>Lithium on a shuttle, magnets that chase, and one 400-mile road trip. Around 2010 EVs (electric vehicles) were stuck on short range, costly batteries and slow charging; battery packs are now 93% cheaper. A battery shuttles lithium ions, a motor chases a spinning magnetic field, and an EV turns 87 to 91% of its energy into motion vs about 30% for gas. Tesla proved the cars and chargers; now China and BYD lead sales, and the next race is self-driving, Waymo&apos;s lidar (laser radar) vs Tesla&apos;s cameras.</summary>
+  </entry>
+  <entry>
+    <title>How Humanoid Robots Work</title>
+    <link href="https://productsnap.studio/books/how-humanoid-robots-work.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/how-humanoid-robots-work.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Frontier Tech" />
+    <summary>Controlled falling, fussy hands and chores that still wait. Humanoids are shaped like us because the world is built for us, but walking, hands and battery life are still hard. Robots learn in simulation, from human drivers and videos, and from big AI (artificial intelligence) models that split thinking slow from moving fast. As of Oct 2026 only 13,000 to 18,000 shipped in 2025, mostly from China; real jobs are in factories and warehouses, and homes are still a promise.</summary>
+  </entry>
+  <entry>
+    <title>How Neuralink Works</title>
+    <link href="https://productsnap.studio/books/how-neuralink-works.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/how-neuralink-works.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Frontier Tech" />
+    <summary>Hair-thin threads, a robot surgeon and a cursor moved by thought. Paralysis cuts the path from brain to muscle, but the motor cortex still fires; a BCI (brain-computer interface) reads those spikes and turns them into actions. Neuralink&apos;s N1 puts 1,000+ electrodes on hair-thin threads placed by a robot; the record is 11.32 BPS (bits per second), close to a mouse, and typing reaches 40 words a minute. Neuralink had 21 people enrolled (Jan 2026) but no approval to sell; safety, animal welfare, price and Musk&apos;s timelines are still open questions.</summary>
+  </entry>
+  <entry>
+    <title>How Starlink Works</title>
+    <link href="https://productsnap.studio/books/how-starlink-works.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/how-starlink-works.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Frontier Tech" />
+    <summary>The cell tower moves to the sky. Starlink beams internet from thousands of satellites flying about 480 km up, so homes far from cables can get online with a small dish. Each satellite passes overhead in minutes; the dish hands off between them, and the data drops to ground stations wired to fiber. Ordinary phones are next: texting via satellite works today, and fuller phone service is SpaceX&apos;s goal for around 2028.</summary>
+  </entry>
+  <entry>
+    <title>Why is everything so expensive?</title>
+    <link href="https://productsnap.studio/books/inflation.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/inflation.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Macro" />
+    <summary>Same cart. Bigger receipt. Bruh. Inflation means the same money buys less: US prices roughly doubled since 2000. The 2021-22 spike had several causes stacked together: money and demand, supply chains, energy and some company pricing. Inflation quietly moves buying power between shoppers, savers, workers, borrowers and governments.</summary>
+  </entry>
+  <entry>
+    <title>AI, Jobs &amp; School</title>
+    <link href="https://productsnap.studio/books/jobs-school.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/jobs-school.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="AI" />
+    <summary>Use AI to think harder, not to skip the thinking. Schools set their own AI rules; check yours. AI tends to change the tasks in a job more than erase it. Employers still want people who can explain their thinking.</summary>
+  </entry>
+  <entry>
+    <title>Why Your Mortgage Moves</title>
+    <link href="https://productsnap.studio/books/mortgage-rates.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/mortgage-rates.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Macro" />
+    <summary>Your rate rides the bond market, not just the Fed. A mortgage rate is set by investors in the bond market, not directly by the Fed. Mortgage rates tend to move with the 10-year Treasury yield. Get at least three written offers and compare the APR.</summary>
+  </entry>
+  <entry>
+    <title>Nuclear for AI</title>
+    <link href="https://productsnap.studio/books/nuclear-for-ai.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/nuclear-for-ai.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Frontier Tech" />
+    <summary>Chatbots, chain reactions and a very long waiting line. AI (artificial intelligence) data centres need huge amounts of power around the clock, and nuclear runs about 91% of the time with no carbon emissions. A reactor is a kettle: splitting atoms makes heat, steam spins a turbine, and control rods keep the chain reaction on a leash. As of Oct 2026 big tech has signed gigawatts of deals, but new small reactors are still years away, so old plants, restarts and gas fill the gap.</summary>
+  </entry>
+  <entry>
+    <title>Open vs Closed AI</title>
+    <link href="https://productsnap.studio/books/open-closed.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/open-closed.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="AI" />
+    <summary>Read the licence; know where your data goes. Open-weight models can be downloaded and run yourself; closed ones are used via an app or API. Read the licence before you build on a model. Know where your data goes.</summary>
+  </entry>
+  <entry>
+    <title>Priced Before Profit</title>
+    <link href="https://productsnap.studio/books/priced-before-profit.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/priced-before-profit.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Money Talk" />
+    <summary>How a company that burned $474M a month was priced at $1.5 trillion. Investors price a startup on where it is heading: run rate and ARR measure the speed of sales, burn rate and runway measure how long the cash lasts. A valuation is price per share times all the shares, set by the last deal; Anthropic&apos;s went from $61.5B (Mar 2025) to about $1.5T at its Nov 2026 IPO. Every funding round and the IPO dilute existing owners&apos; percentages, but the stake can still be worth far more; WeWork shows a valuation can also collapse.</summary>
+  </entry>
+  <entry>
+    <title>Your Data, Privacy &amp; Copyright</title>
+    <link href="https://productsnap.studio/books/privacy.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/privacy.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="AI" />
+    <summary>Your data, your art, your face. Chats can train AI unless you switch it off. Prompts alone don&apos;t make you an author; human work does. Smart-glasses lights help, but asking is better.</summary>
+  </entry>
+  <entry>
+    <title>Same Price, Different Story</title>
+    <link href="https://productsnap.studio/books/same-price-different-story.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/same-price-different-story.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Money Talk" />
+    <summary>Same price tag. Four times the profit. Why? Market cap is price × shares; EV adds debt and subtracts cash, so two companies with the same market cap can cost about $40B apart (Coca-Cola $445B vs Palantir $405B EV). P/E is share price ÷ profit per share (Coca-Cola ≈ 29, Palantir ≈ 121); with no profit, EV/revenue compares the whole price to sales (Toyota 1.3×, Coca-Cola 8.7×, Anthropic ≈ 36×, Palantir 56×). AI companies get high multiples because of fast growth (Palantir Q3 2026 sales +96% vs Q3 2025) and high margins (gross margin 84.7%); the multiple shrinks as profits catch up (P/E ≈ 261 to ≈ 121 in 11 months at a flat price) and can fall fast when doubts appear (−65% in 2022).</summary>
+  </entry>
+  <entry>
+    <title>Searching with AI</title>
+    <link href="https://productsnap.studio/books/searching-ai.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/searching-ai.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="AI" />
+    <summary>The summary is a starting card, not the book. AI answers are built from many searches and linked pages. With an AI summary, people clicked fewer links. Open the cited page and check the official source.</summary>
+  </entry>
+  <entry>
+    <title>How SpaceX Rockets Work</title>
+    <link href="https://productsnap.studio/books/spacex-rockets.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/spacex-rockets.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Frontier Tech" />
+    <summary>Land it, fly it again, fill it up. A Falcon 9 launch lists at $74 million; propellant (fuel plus oxygen) is under 1% and the raw materials about 2%, so the cost is mostly hardware. Reuse means only the upper stage is lost. One booster has flown 37 times; Starship&apos;s Super Heavy booster is caught by its tower. Starship needs 6 to 22 launches to refill in orbit for the Moon; NASA plans a 2027 docking test and a first landing in early 2028.</summary>
+  </entry>
+  <entry>
+    <title>Stablecoins</title>
+    <link href="https://productsnap.studio/books/stablecoins.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/stablecoins.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Fintech" />
+    <summary>A $1 ticket that never sleeps. A stablecoin is a digital claim ticket worth $1, backed mostly by short US government IOUs and cash. The interest on that backing goes to the issuer and its partners; holders get none, by law in the US and EU. It is fast and works 24/7, but it is not a bank account: no deposit insurance, and it can wobble below $1.</summary>
+  </entry>
+  <entry>
+    <title>Tokenization</title>
+    <link href="https://productsnap.studio/books/tokenization.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/tokenization.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Fintech" />
+    <summary>Same fund, new receipt. Tokenizing a fund changes how ownership is recorded, not what the fund holds. Big firms like BlackRock, Franklin Templeton and DTCC are trying it, mostly for large investors so far. A tokenized security is still a security: ask who keeps the record and who can fix mistakes.</summary>
+  </entry>
+  <entry>
+    <title>Two Schools of Economics</title>
+    <link href="https://productsnap.studio/books/two-schools-economics.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/two-schools-economics.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Macro" />
+    <summary>One closed factory, two readings, and a shared rooftop. Keynesians focus on the slump: when spending falls, boost it, and ease off when things run hot. Austrians look at the boom before: cheap credit can lead firms to build more than people want. Both want steady prices and jobs; they differ on how, and real countries mix both.</summary>
+  </entry>
+  <entry>
+    <title>Where the Money Goes</title>
+    <link href="https://productsnap.studio/books/where-the-money-goes.html" rel="alternate" type="text/html" />
+    <id>https://productsnap.studio/books/where-the-money-goes.html</id>
+    <published>2026-12-09T12:00:00Z</published>
+    <updated>2026-12-09T12:00:00Z</updated>
+    <category term="Money Talk" />
+    <summary>A ride, a receipt, and the four gauges that show whether a company keeps its money. Revenue is only the slice the company gets to count as its own; Uber took $52.0B of the $193.5B customers paid in 2025, and kept $5.6B of operating profit after costs. A margin is profit as a share of revenue, but net profit can jump for non-cash reasons, and profit is not the same as cash in the bank. Four gauges tell you whether a company keeps its money: revenue, margins, cash flow and unit economics. Uber went from years of losses to $9.8B of free cash flow in 2025.</summary>
+  </entry>
+</feed>

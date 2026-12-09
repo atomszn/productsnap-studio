@@ -60,34 +60,83 @@
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "@id": "https://productsnap.studio/projects/ticker-terminal.html#app",
-  "name": "Ticker Terminal",
-  "applicationCategory": "FinanceApplication",
-  "description": "A deterministic 4-pillar macro and technical decision terminal that delivers a 5-second market posture verdict, exact flip triggers, interactive cross-asset liquidity charts, and a glass-box 2007–2026 historical backtest. Informational only, not financial advice.",
-  "url": "https://ticker.productsnap.studio",
-  "sameAs": "https://productsnap.studio/projects/ticker-terminal.html",
-  "author": {
-    "@type": "Person",
-    "@id": "https://productsnap.studio/#jeevan",
-    "name": "Jeevan Koppu",
-    "url": "https://productsnap.studio"
-  },
-  "creator": {
-    "@type": "Person",
-    "@id": "https://productsnap.studio/#jeevan",
-    "name": "Jeevan Koppu",
-    "url": "https://productsnap.studio"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://productsnap.studio/projects/ticker-terminal.html#app",
+      "name": "Ticker Terminal",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "A deterministic 4-pillar macro and technical decision terminal that delivers a 5-second market posture verdict (Deploy, Hold, or Cash), exact flip triggers, interactive cross-asset liquidity charts, and a glass-box 2007–2026 historical backtest. Informational only, not financial advice.",
+      "featureList": [
+        "5-second Deploy, Hold, or Cash posture verdict",
+        "Exact distance-to-flip macro and technical triggers",
+        "Interactive cross-asset liquidity, valuation, and sector charts",
+        "Glass-box 2007–2026 historical backtest showing both wins and misses",
+        "Free, no login wall, zero runtime API dependency"
+      ],
+      "url": "https://ticker.productsnap.studio",
+      "sameAs": "https://productsnap.studio/projects/ticker-terminal.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://productsnap.studio/#jeevan",
+        "name": "Jeevan Koppu",
+        "url": "https://productsnap.studio"
+      },
+      "creator": {
+        "@type": "Person",
+        "@id": "https://productsnap.studio/#jeevan",
+        "name": "Jeevan Koppu",
+        "url": "https://productsnap.studio"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "ProductSnap Studio", "item": "https://productsnap.studio/" },
+        { "@type": "ListItem", "position": 2, "name": "Ticker Terminal", "item": "https://productsnap.studio/projects/ticker-terminal.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Ticker Terminal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ticker Terminal (ticker.productsnap.studio) is a free, deterministic 4-pillar macro and technical decision terminal built by ProductSnap Studio. It collapses 17 upstream macro and market feeds into one clear 5-second posture verdict (Deploy, Hold, or Cash), exact distance-to-flip triggers, and a transparent 2007–2026 historical backtest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Ticker Terminal require a login or paid subscription?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Ticker Terminal is completely free with no login wall and zero runtime API dependency — snapshots are precomputed deterministically from public free-tier feeds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Ticker Terminal financial or investment advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Ticker Terminal is strictly an informational macro research instrument for checking market regimes and historical backtests, not personalized financial or investment advice."
+          }
+        }
+      ]
+    }
+  ]
 }
     </script>
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
     <link rel="canonical" href="https://productsnap.studio/projects/ticker-terminal.html" />
+    <link rel="alternate" type="text/markdown" title="LLMs summary" href="https://productsnap.studio/llms.txt" />
 
     <!-- Fonts: Caveat / Kalam (handwritten), Inter (body), Fraunces (serif accent) -->
     <link rel="preload" href="../assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin />

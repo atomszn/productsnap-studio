@@ -9,7 +9,10 @@ Allow: /
 
 # Machine-readable resources for AI agents:
 #   https://productsnap.studio/llms.txt
+#   https://productsnap.studio/llms-full.txt
 #   https://productsnap.studio/context.json
 #   https://productsnap.studio/data/library.json
+#   https://productsnap.studio/data/pedagogy.json
+#   https://productsnap.studio/feed.xml
 
 Sitemap: https://productsnap.studio/sitemap.xml

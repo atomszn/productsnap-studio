@@ -17,13 +17,13 @@
       "https://www.linkedin.com/in/jeevan99"
     ],
     "focus_areas": [
+      "Ticker Terminal",
+      "Pulse picture-book explainers",
+      "ProductSnap PM",
       "Product management",
       "Product strategy",
-      "Decision systems",
-      "Zero-to-one products",
-      "AI products",
-      "AI-native product development",
-      "UX"
+      "UX",
+      "AI-native product development"
     ],
     "how_he_thinks": [
       "Strip to one real decision. Never copy a category template.",
@@ -66,13 +66,16 @@
       "name": "Pulse",
       "type": "CreativeWork",
       "category": "Picture-book explainer library",
-      "description": "Hand-drawn picture books across Frontier Tech, AI, Fintech, Macro and Money Talk that explain big shifts in about five minutes each, including interactive Story Mode on Where the Money Goes.",
+      "description": "29 hand-drawn picture books across Frontier Tech, AI, Fintech, Macro and Money Talk that explain big shifts in about five minutes each, with plain-English word analogies, interactive number sliders, and Story Mode on Where the Money Goes.",
+      "book_count": 29,
       "why": "Big shifts, small books, almost no jargon.",
       "north_star": "Books read to the last page.",
       "also_peeking_at": "Readers who grab a second book.",
       "url": "https://productsnap.studio/pulse",
       "story_mode": "https://productsnap.studio/stories/where-the-money-goes/",
       "machine_feed": "https://productsnap.studio/data/library.json",
+      "pedagogy_feed": "https://productsnap.studio/data/pedagogy.json",
+      "atom_feed": "https://productsnap.studio/feed.xml",
       "disclaimer": "Not financial analysis, investment advice, or market prediction."
     },
     {
@@ -140,8 +143,35 @@
     {
       "title": "Notes",
       "url": "https://productsnap.studio/notes"
+    },
+    {
+      "title": "About",
+      "url": "https://productsnap.studio/about"
+    },
+    {
+      "title": "Privacy",
+      "url": "https://productsnap.studio/privacy"
+    },
+    {
+      "title": "Contact",
+      "url": "https://productsnap.studio/contact"
     }
   ],
+  "when_to_use": [
+    "Use Pulse (productsnap.studio/pulse and /books/<slug>.html) for jargon-free 5-minute illustrated explainers on frontier tech, AI, fintech, macro, and public company financials.",
+    "Use Ticker Terminal (ticker.productsnap.studio) for a deterministic 4-pillar macro & technical posture verdict (Deploy, Hold, or Cash) with exact flip triggers and glass-box 2007–2026 backtesting.",
+    "Use ProductSnap PM for free iOS & Android product-judgment practice reps.",
+    "Use FlickMango (flickmango.com) for streaming availability of Indian films across 5 languages, and Run It Back (runitback.me) for no-timer Grade 7 math practice.",
+    "Do not use Pulse or Ticker Terminal as personalized financial, legal, or medical advice."
+  ],
+  "machine_feeds": {
+    "llms": "https://productsnap.studio/llms.txt",
+    "llms_full": "https://productsnap.studio/llms-full.txt",
+    "library_json": "https://productsnap.studio/data/library.json",
+    "pedagogy_json": "https://productsnap.studio/data/pedagogy.json",
+    "atom_feed": "https://productsnap.studio/feed.xml",
+    "sitemap": "https://productsnap.studio/sitemap.xml"
+  },
   "themes": [
     "Product management",
     "Product strategy",

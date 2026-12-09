@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('psnap-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+        document.documentElement.className += ' js';
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6efe1" />
+    <title>How Starlink Works — Plain-English Explainer · Pulse | ProductSnap Studio</title>
+    <meta name="description" content="The cell tower moves to the sky. Starlink beams internet from thousands of satellites flying about 480 km up, so homes far from cables can get online with a…" />
+    <link rel="canonical" href="https://productsnap.studio/books/how-starlink-works.html" />
+    <link rel="alternate" type="application/atom+xml" title="Pulse — Picture-Book Explainers" href="https://productsnap.studio/feed.xml" />
+    <link rel="alternate" type="text/markdown" title="Full Pulse Markdown Catalog" href="https://productsnap.studio/llms-full.txt" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ProductSnap Studio" />
+    <meta property="og:title" content="How Starlink Works — Pulse" />
+    <meta property="og:description" content="The cell tower moves to the sky. Starlink beams internet from thousands of satellites flying about 480 km up, so homes far from cables can get online with a…" />
+    <meta property="og:url" content="https://productsnap.studio/books/how-starlink-works.html" />
+    <meta property="og:image" content="https://productsnap.studio/assets/pulse/og/how-starlink-works.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cover artwork for How Starlink Works: The cell tower moves to the sky." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How Starlink Works — Pulse" />
+    <meta name="twitter:description" content="The cell tower moves to the sky. Starlink beams internet from thousands of satellites flying about 480 km up, so homes far from cables can get online with a…" />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/pulse/og/how-starlink-works.png" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../css/style.css?v=20261207f" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
+    <link rel="stylesheet" href="../css/book-page.css?v=20261209c" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://productsnap.studio/books/how-starlink-works.html#book",
+      "name": "How Starlink Works",
+      "headline": "The cell tower moves to the sky.",
+      "description": "The cell tower moves to the sky. Starlink beams internet from thousands of satellites flying about 480 km up, so homes far from cables can get online with a…",
+      "url": "https://productsnap.studio/books/how-starlink-works.html",
+      "image": "https://productsnap.studio/assets/pulse/og/how-starlink-works.png",
+      "inLanguage": "en-US",
+      "learningResourceType": "Illustrated picture-book explainer",
+      "educationalLevel": "Beginner",
+      "isAccessibleForFree": true,
+      "timeRequired": "PT6M",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "about": "Frontier Tech",
+      "author": {
+        "@type": "Person",
+        "@id": "https://productsnap.studio/#jeevan",
+        "name": "Jeevan Koppu",
+        "url": "https://productsnap.studio"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://productsnap.studio/pulse#library",
+        "name": "Pulse — the sketch library",
+        "url": "https://productsnap.studio/pulse"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProductSnap Studio",
+          "item": "https://productsnap.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pulse",
+          "item": "https://productsnap.studio/pulse"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Starlink Works",
+          "item": "https://productsnap.studio/books/how-starlink-works.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Your friend on a rural farm asks: “Does Starlink skip the normal internet completely?”",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not quite — Starlink replaces the missing last-mile cable to your roof. Your data hops from the roof dish to a passing satellite and drops right back down to a ground station wired into normal fiber."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Low Earth Orbit (LEO)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Flying close to the roof (~480 km up) instead of way out in deep space, so signals make the round trip in milliseconds instead of a noticeable lag."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Phased-array dish?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A flat roof antenna that steers its radio beam electronically — no spinning motor needed to track satellites zipping past every few minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Ground station (gateway)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The highway exit ramp on land where a satellite drops your data onto normal underground fiber cables."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Direct-to-cell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Satellites acting like cell towers in the sky so an ordinary phone can text without a roof dish."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+  </head>
+  <body class="page-book t-frontier-tech">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="paper" aria-hidden="true"></div>
+    <div class="paper-dots" aria-hidden="true"></div>
+    <header class="topnav-wrap">
+      <div class="topnav">
+      <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="7" width="22" height="26" rx="2.5" />
+            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+            <circle cx="6" cy="11" r="1.1" /><circle cx="6" cy="17" r="1.1" /><circle cx="6" cy="23" r="1.1" /><circle cx="6" cy="29" r="1.1" />
+            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+            <path d="M27 31 h3" stroke-width="1.75" />
+            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+          </svg>
+        </span>
+        <span class="brand-word"><span class="brand-word-1">ProductSnap</span><span class="brand-word-2">Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html" class="is-active">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+      </nav>
+      <button class="theme-toggle theme-toggle-desktop" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <button class="theme-toggle theme-toggle-compact" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+        <button class="theme-toggle theme-toggle-panel" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      </div>
+    </header>
+    <main class="bk-page" id="main">
+      <nav class="bk-crumb" aria-label="Breadcrumb">
+        <a href="../index.html">ProductSnap Studio</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html">Pulse</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html#shelf/frontier-tech">Frontier Tech</a><span aria-hidden="true">›</span>
+        <span aria-current="page">How Starlink Works</span>
+      </nav>
+      <header class="bk-hero">
+        <div class="bk-cover-wrap"><img src="../assets/pulse/how-starlink-works/cover.webp?v=20261208c" alt="Illustrated cover for How Starlink Works" width="640" height="480" /></div>
+        <div>
+          <p class="bk-kicker">Pulse · Frontier Tech</p>
+          <h1 class="bk-h1">How Starlink Works</h1>
+          <p class="bk-tag">The cell tower moves to the sky.</p>
+          <p class="bk-meta">10 illustrated pages · about 6 min read · free, no account needed</p>
+          <div class="bk-cta-row">
+            <a class="bk-cta" href="../pulse.html#book/how-starlink-works/1">Read the picture book →</a>
+            
+          </div>
+        </div>
+      </header>
+      <section class="bk-sec" aria-labelledby="h-gist">
+        <h2 id="h-gist">The 60-second version</h2>
+        <div class="bk-card">
+          <ol class="bk-gist">
+            <li><strong>Starlink beams internet from thousands of satellites</strong> flying about 480 km up, so homes far from cables can get online with a small dish.</li>
+            <li><strong>Each satellite passes overhead in minutes</strong>; the dish hands off between them, and the data drops to ground stations wired to fiber.</li>
+            <li><strong>Ordinary phones are next</strong>: texting via satellite works today, and fuller phone service is SpaceX's goal for around 2028.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-words">
+        <h2 id="h-words">Words in this book (plain-English analogies)</h2>
+        <ul class="bk-words">
+          <li><b>Low Earth Orbit (LEO)</b><p>Flying close to the roof (~480 km up) instead of way out in deep space, so signals make the round trip in milliseconds instead of a noticeable lag.</p></li>
+          <li><b>Phased-array dish</b><p>A flat roof antenna that steers its radio beam electronically — no spinning motor needed to track satellites zipping past every few minutes.</p></li>
+          <li><b>Ground station (gateway)</b><p>The highway exit ramp on land where a satellite drops your data onto normal underground fiber cables.</p></li>
+          <li><b>Direct-to-cell</b><p>Satellites acting like cell towers in the sky so an ordinary phone can text without a roof dish.</p></li>
+        </ul>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-qa">
+        <h2 id="h-qa">Explain it back</h2>
+        <div class="bk-qa">
+          <p class="bk-qa-q">Your friend on a rural farm asks: “Does Starlink skip the normal internet completely?”</p>
+          <p class="bk-qa-a">Not quite — Starlink replaces the missing last-mile cable to your roof. Your data hops from the roof dish to a passing satellite and drops right back down to a ground station wired into normal fiber.</p>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-pages">
+        <h2 id="h-pages">Inside the 10 sketch pages</h2>
+        <ol class="bk-pages">
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 1</span>Ila's internet from space</span><p class="bk-pg-t">Ila's farm is too far for cable, so her dish talks to a satellite about 480 km up; the data goes down to a ground station and onto the same internet everyone uses.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 2</span>How low? How many?</span><p class="bk-pg-t">Starlink flies about 480 km up, about 75x closer than TV-style satellites, so lag is about 25 ms (thousandths of a second) instead of 600+ ms.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 3</span>Radio lanes</span><p class="bk-pg-t">Spectrum is the radio dial cut into licensed lanes; bandwidth is how much of the dial you get, like a 6-lane highway vs a 1-lane road.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 4</span>Catching a moving satellite</span><p class="bk-pg-t">Each satellite laps Earth about every 94 minutes and crosses Ila's sky in a few minutes, so her dish keeps handing off; trees or roofs can block the beam.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 5</span>Down to the ground</span><p class="bk-pg-t">Satellites relay Ila's data straight down to ground stations wired to fiber; over oceans they pass it to each other by laser.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 6</span>A phone that talks to space</span><p class="bk-pg-t">Ordinary phones can text via satellites with very big antennas, using partner carriers' lanes (T-Mobile in the US); video and browsing are not there yet.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 7</span>How it's different</span><p class="bk-pg-t">Ground networks are fastest where they reach, high satellites lag 600+ ms (HughesNet lost about 1 in 5 home customers), Amazon Leo and AST SpaceMobile start in 2026; Starlink is the only low-orbit home internet most families can order today (our read).</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 8</span>Who pays for Ila's internet?</span><p class="bk-pg-t">Starlink cost a regular customer about $69 a month on average (July to September 2026) and brought in $5.2 billion in those three months, about a third of SpaceX's sales.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 9</span>More lanes in the sky</span><p class="bk-pg-t">SpaceX's goal is about 100x more capacity (10x satellites x 10x bandwidth each), 'probably within three years' per Musk; AI (artificial intelligence) computers in orbit are an idea, not built.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 10</span>What could stop it?</span><p class="bk-pg-t">Countries, rain and a crowded sky limit Starlink; it moves the tower to the sky, homes first and phones next. For Ila's farm: video calls today, faster evenings and phone data still goals.</p></li>
+        </ol>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-src">
+        <h2 id="h-src">Sources (14)</h2>
+        <div class="bk-card">
+          <ul class="bk-src">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm" target="_blank" rel="noopener noreferrer">SpaceX – Third-quarter 2026 earnings release, filed with the US Securities and Exchange Commission</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm" target="_blank" rel="noopener noreferrer">SpaceX – Stock-listing filing, how the average monthly bill is figured</a></li>
+          <li><a href="https://www.fool.com/earnings/call-transcripts/2026/10/20/spacex-spcx-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener noreferrer">SpaceX – Third-quarter 2026 earnings call transcript</a></li>
+          <li><a href="https://www.spacex.com/updates" target="_blank" rel="noopener noreferrer">SpaceX – Update with the Orbital Data Centers section</a></li>
+          <li><a href="https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates" target="_blank" rel="noopener noreferrer">Amazon – Amazon Leo mission updates</a></li>
+          <li><a href="https://www.businesswire.com/news/home/20261020527793/en/AST-SpaceMobile-Advances-Service-Readiness-Ahead-of-Initial-Space-Based-Cellular-Broadband-Coverage-in-Key-Global-Markets" target="_blank" rel="noopener noreferrer">AST SpaceMobile – Service readiness release</a></li>
+          <li><a href="https://document.epiq11.com/document/getdocumentbycode?docId=4597286&amp;projectCode=HSQ" target="_blank" rel="noopener noreferrer">Hughes – Court filing, Del Genio declaration</a></li>
+          <li><a href="https://www.starlink.com/technology" target="_blank" rel="noopener noreferrer">Starlink – Technology page</a></li>
+          <li><a href="https://space-safety.starlink.com/docs/space-safety-articles/constellation_altitudes/" target="_blank" rel="noopener noreferrer">Starlink – Space Safety, constellation altitudes</a></li>
+          <li><a href="https://starlink.com/us/business/direct-to-cell" target="_blank" rel="noopener noreferrer">Starlink – Direct to Cell page</a></li>
+          <li><a href="https://www.t-mobile.com/coverage/satellite-phone-service" target="_blank" rel="noopener noreferrer">T-Mobile – T-Satellite page</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1533758/000141540426000013/sats-20260522x8k.htm" target="_blank" rel="noopener noreferrer">EchoStar – Company filing on its spectrum sale</a></li>
+          <li><a href="https://x.com/michaelnicollsx/status/2006790372681220530" target="_blank" rel="noopener noreferrer">Michael Nicolls on X – Moving the fleet lower</a></li>
+          <li><a href="https://www.lac.org.na/laws/2026/8872.pdf" target="_blank" rel="noopener noreferrer">CRAN – Decision on Starlink, Namibia Gazette No. 8872</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-rel">
+        <h2 id="h-rel">Read next on Pulse</h2>
+        <ul class="bk-rel">
+          <li><a href="spacex-rockets.html"><b>How SpaceX Rockets Work</b><span>Land it, fly it again, fill it up.</span></a></li>
+          <li><a href="boring-company.html"><b>How The Boring Company Digs</b><span>Smaller tunnels, no pits, no stopping. Does it scale?</span></a></li>
+          <li><a href="how-neuralink-works.html"><b>How Neuralink Works</b><span>Hair-thin threads, a robot surgeon and a cursor moved by thought.</span></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="foot-inner">
+        <span class="foot-brand">ProductSnap Studio</span>
+        <span class="foot-meta">Pulse · How Starlink Works</span>
+        <span class="foot-links"><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></span>
+        <span class="foot-hand">built by Jeevan · made by hand, mostly</span>
+      </div>
+    </footer>
+    <script src="../js/nav.js?v=20261208b" defer></script>
+    <script src="../js/theme.js?v=20261208b" defer></script>
+    <script src="../js/analytics.js?v=20261208b" defer></script>
+  </body>
+</html>

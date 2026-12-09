@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('psnap-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+        document.documentElement.className += ' js';
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6efe1" />
+    <title>Tokenization — Plain-English Explainer · Pulse | ProductSnap Studio</title>
+    <meta name="description" content="Same fund, new receipt. Tokenizing a fund changes how ownership is recorded, not what the fund holds." />
+    <link rel="canonical" href="https://productsnap.studio/books/tokenization.html" />
+    <link rel="alternate" type="application/atom+xml" title="Pulse — Picture-Book Explainers" href="https://productsnap.studio/feed.xml" />
+    <link rel="alternate" type="text/markdown" title="Full Pulse Markdown Catalog" href="https://productsnap.studio/llms-full.txt" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ProductSnap Studio" />
+    <meta property="og:title" content="Tokenization — Pulse" />
+    <meta property="og:description" content="Same fund, new receipt. Tokenizing a fund changes how ownership is recorded, not what the fund holds." />
+    <meta property="og:url" content="https://productsnap.studio/books/tokenization.html" />
+    <meta property="og:image" content="https://productsnap.studio/assets/pulse/og/tokenization.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cover artwork for Tokenization: Same fund, new receipt." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tokenization — Pulse" />
+    <meta name="twitter:description" content="Same fund, new receipt. Tokenizing a fund changes how ownership is recorded, not what the fund holds." />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/pulse/og/tokenization.png" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../css/style.css?v=20261207f" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
+    <link rel="stylesheet" href="../css/book-page.css?v=20261209c" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://productsnap.studio/books/tokenization.html#book",
+      "name": "Tokenization",
+      "headline": "Same fund, new receipt.",
+      "description": "Same fund, new receipt. Tokenizing a fund changes how ownership is recorded, not what the fund holds.",
+      "url": "https://productsnap.studio/books/tokenization.html",
+      "image": "https://productsnap.studio/assets/pulse/og/tokenization.png",
+      "inLanguage": "en-US",
+      "learningResourceType": "Illustrated picture-book explainer",
+      "educationalLevel": "Beginner",
+      "isAccessibleForFree": true,
+      "timeRequired": "PT6M",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "about": "Fintech",
+      "author": {
+        "@type": "Person",
+        "@id": "https://productsnap.studio/#jeevan",
+        "name": "Jeevan Koppu",
+        "url": "https://productsnap.studio"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://productsnap.studio/pulse#library",
+        "name": "Pulse — the sketch library",
+        "url": "https://productsnap.studio/pulse"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ProductSnap Studio",
+          "item": "https://productsnap.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pulse",
+          "item": "https://productsnap.studio/pulse"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tokenization",
+          "item": "https://productsnap.studio/books/tokenization.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A friend sees a “tokenized Treasury fund” in an app and asks: “Is this a brand-new kind of crypto?”",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — it’s the same fund with a new digital receipt. It changes how ownership is recorded and moved, not what the fund holds, so still ask who keeps the record and who can fix mistakes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Tokenized fund?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The same underlying investment fund (like US Treasury bills), just tracked on a digital blockchain ledger instead of an older paper/database receipt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Underlying asset?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "What’s actually inside the box — changing the receipt doesn’t magically change the risk or return of what the fund holds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Transfer agent / record-keeper?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The official referee who keeps the master list of who owns what — and who can fix a mistake if you lose access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is 24/7 settlement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Being able to move ownership around the clock instead of waiting for stock-market banking hours."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+  </head>
+  <body class="page-book t-fintech">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="paper" aria-hidden="true"></div>
+    <div class="paper-dots" aria-hidden="true"></div>
+    <header class="topnav-wrap">
+      <div class="topnav">
+      <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="7" width="22" height="26" rx="2.5" />
+            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+            <circle cx="6" cy="11" r="1.1" /><circle cx="6" cy="17" r="1.1" /><circle cx="6" cy="23" r="1.1" /><circle cx="6" cy="29" r="1.1" />
+            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+            <path d="M27 31 h3" stroke-width="1.75" />
+            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+          </svg>
+        </span>
+        <span class="brand-word"><span class="brand-word-1">ProductSnap</span><span class="brand-word-2">Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html" class="is-active">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+      </nav>
+      <button class="theme-toggle theme-toggle-desktop" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <button class="theme-toggle theme-toggle-compact" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <span class="tt-label">Late Night Mode</span>
+      </button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+        <button class="theme-toggle theme-toggle-panel" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+        <a href="../index.html#work">Work</a>
+        <a href="../pulse.html">Pulse</a>
+        <a href="../app.html">App</a>
+        <a href="../sketches.html">Sketches</a>
+        <a href="../notes.html">Notes</a>
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      </div>
+    </header>
+    <main class="bk-page" id="main">
+      <nav class="bk-crumb" aria-label="Breadcrumb">
+        <a href="../index.html">ProductSnap Studio</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html">Pulse</a><span aria-hidden="true">›</span>
+        <a href="../pulse.html#shelf/fintech">Fintech</a><span aria-hidden="true">›</span>
+        <span aria-current="page">Tokenization</span>
+      </nav>
+      <header class="bk-hero">
+        <div class="bk-cover-wrap"><img src="../assets/pulse/tokenization/cover.webp?v=20261208c" alt="Illustrated cover for Tokenization" width="640" height="480" /></div>
+        <div>
+          <p class="bk-kicker">Pulse · Fintech</p>
+          <h1 class="bk-h1">Tokenization</h1>
+          <p class="bk-tag">Same fund, new receipt.</p>
+          <p class="bk-meta">10 illustrated pages · about 6 min read · free, no account needed</p>
+          <div class="bk-cta-row">
+            <a class="bk-cta" href="../pulse.html#book/tokenization/1">Read the picture book →</a>
+            
+          </div>
+        </div>
+      </header>
+      <section class="bk-sec" aria-labelledby="h-gist">
+        <h2 id="h-gist">The 60-second version</h2>
+        <div class="bk-card">
+          <ol class="bk-gist">
+            <li><strong>Tokenizing a fund changes how ownership is recorded</strong>, not what the fund holds.</li>
+            <li><strong>Big firms like BlackRock, Franklin Templeton and DTCC are trying it</strong>, mostly for large investors so far.</li>
+            <li><strong>A tokenized security is still a security</strong>: ask who keeps the record and who can fix mistakes.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-words">
+        <h2 id="h-words">Words in this book (plain-English analogies)</h2>
+        <ul class="bk-words">
+          <li><b>Tokenized fund</b><p>The same underlying investment fund (like US Treasury bills), just tracked on a digital blockchain ledger instead of an older paper/database receipt.</p></li>
+          <li><b>Underlying asset</b><p>What’s actually inside the box — changing the receipt doesn’t magically change the risk or return of what the fund holds.</p></li>
+          <li><b>Transfer agent / record-keeper</b><p>The official referee who keeps the master list of who owns what — and who can fix a mistake if you lose access.</p></li>
+          <li><b>24/7 settlement</b><p>Being able to move ownership around the clock instead of waiting for stock-market banking hours.</p></li>
+        </ul>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-qa">
+        <h2 id="h-qa">Explain it back</h2>
+        <div class="bk-qa">
+          <p class="bk-qa-q">A friend sees a “tokenized Treasury fund” in an app and asks: “Is this a brand-new kind of crypto?”</p>
+          <p class="bk-qa-a">No — it’s the same fund with a new digital receipt. It changes how ownership is recorded and moved, not what the fund holds, so still ask who keeps the record and who can fix mistakes.</p>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-pages">
+        <h2 id="h-pages">Inside the 10 sketch pages</h2>
+        <ol class="bk-pages">
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 1</span>Same fund, new receipt</span><p class="bk-pg-t">A tokenized fund holds the same shared pot of investments — only the ownership receipt moves onto a blockchain ledger.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 2</span>Six words to know</span><p class="bk-pg-t">Six words to know: token (ownership entry), blockchain (shared ledger), tokenized fund, bank custody, DTCC (US securities vault), and money-market funds.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 3</span>Amara's idle $1,000</span><p class="bk-pg-t">Spotting a tokenized money-market fund in an app doesn't mean a brand-new kind of money — ask whether only the receipt changed.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 4</span>Paper ledger, glass ledger</span><p class="bk-pg-t">A token changes where the owner list lives, not what the fund holds.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 5</span>Big names, familiar pots</span><p class="bk-pg-t">Big firms are testing tokenized Treasury funds: BlackRock's BUIDL targets large qualified investors, while Franklin Templeton offers an app open to ordinary US investors.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 6</span>A digital twin in the vault</span><p class="bk-pg-t">DTCC — the main US vault for stocks and bonds — is piloting token twins of held shares for registered institutional wallets, mostly behind the scenes.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 7</span>Still a security</span><p class="bk-pg-t">Tokenized securities are still securities, with the same rules.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 8</span>Can a token be undone?</span><p class="bk-pg-t">Unlike raw crypto, a regulated tokenized fund's record-keeper can still fix mistakes and restrict transfers — a referee stays in charge.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 9</span>Test labs abroad</span><p class="bk-pg-t">Regulators abroad test tokenization carefully in sandboxes like Singapore's Project Guardian and the EU's DLT Pilot Regime rather than flipping a switch.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 10</span>Amara reads the receipt</span><p class="bk-pg-t">Ask who keeps the official record and whether they can fix mistakes.</p></li>
+        </ol>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-src">
+        <h2 id="h-src">Sources (9)</h2>
+        <div class="bk-card">
+          <ul class="bk-src">
+          <li><a href="https://www.sec.gov/newsroom/speeches-statements/corp-fin-statement-tokenized-securities-012826-statement-tokenized-securities" target="_blank" rel="noopener noreferrer">SEC staff: Statement on Tokenized Securities (Jan 28, 2026)</a></li>
+          <li><a href="https://www.sec.gov/newsroom/speeches-statements/peirce-statement-tokenized-securities-070925" target="_blank" rel="noopener noreferrer">SEC Commissioner Hester M. Peirce: Enchanting, but Not Magical (Jul 9, 2025)</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1786958/000165558926000970/c485bpos.htm" target="_blank" rel="noopener noreferrer">Franklin Templeton Trust prospectus (485BPOS, Jul 27, 2026), SEC EDGAR</a></li>
+          <li><a href="https://digitalassets.franklintempleton.com/benji/" target="_blank" rel="noopener noreferrer">Franklin Templeton: Benji</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=2013810" target="_blank" rel="noopener noreferrer">BlackRock USD Institutional Digital Liquidity Fund: Form D/A (Jul 27, 2026), SEC EDGAR</a></li>
+          <li><a href="https://www.dtcc.com/press-releases/2026/dtcc-advances-development-of-new-tokenization-service" target="_blank" rel="noopener noreferrer">DTCC: Advances development of new tokenization service (May 4, 2026)</a></li>
+          <li><a href="https://www.dtcc.com/press-releases/2026/dtcc-turns-tokenization-into-reality" target="_blank" rel="noopener noreferrer">DTCC: Turns tokenization into reality (Jul 15, 2026)</a></li>
+          <li><a href="https://www.mas.gov.sg/schemes-and-initiatives/project-guardian" target="_blank" rel="noopener noreferrer">Monetary Authority of Singapore: Guardian</a></li>
+          <li><a href="https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/dlt-pilot-regime" target="_blank" rel="noopener noreferrer">ESMA: DLT Pilot Regime</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="bk-sec" aria-labelledby="h-rel">
+        <h2 id="h-rel">Read next on Pulse</h2>
+        <ul class="bk-rel">
+          <li><a href="fintech-rails.html"><b>Fintech Rails</b><span>Five roads for one $600 bike.</span></a></li>
+          <li><a href="stablecoins.html"><b>Stablecoins</b><span>A $1 ticket that never sleeps.</span></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="foot-inner">
+        <span class="foot-brand">ProductSnap Studio</span>
+        <span class="foot-meta">Pulse · Tokenization</span>
+        <span class="foot-links"><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></span>
+        <span class="foot-hand">built by Jeevan · made by hand, mostly</span>
+      </div>
+    </footer>
+    <script src="../js/nav.js?v=20261208b" defer></script>
+    <script src="../js/theme.js?v=20261208b" defer></script>
+    <script src="../js/analytics.js?v=20261208b" defer></script>
+  </body>
+</html>
