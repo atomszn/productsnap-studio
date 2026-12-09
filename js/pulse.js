@@ -1433,7 +1433,16 @@
       btn.setAttribute("aria-expanded", String(open));
       btn.textContent = open ? "Hide answer" : "Reveal plain answer";
       if (open && !seen) { seen = true; emitPulse("pulse feynman", { book: b.id }); }
-      requestAnimationFrame(refreshMore);
+      requestAnimationFrame(function () {
+        refreshMore();
+        if (open) {
+          var sc = box.closest(".pg-end");
+          if (sc) {
+            var sr = sc.getBoundingClientRect(), br = box.getBoundingClientRect();
+            if (br.bottom > sr.bottom - 14) sc.scrollBy({ top: Math.min(br.bottom - sr.bottom + 24, br.top - sr.top - 10), behavior: reduce() ? "instant" : "smooth" });
+          }
+        }
+      });
     };
     return box;
   }

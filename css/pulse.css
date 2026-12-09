@@ -742,14 +742,15 @@ body.reading .totop{display:none}
 
 /* phones: safe-area-respecting 3-column grid footer so prev/next never collide with counter, takeaway, or iOS home bar */
 @media (max-width:640px){
-  .rd-foot{position:relative;padding:4px 8px max(8px,env(safe-area-inset-bottom))}
-  .rd-foot.has-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;column-gap:8px;row-gap:0;align-items:center}
+  .rd-foot{position:relative;padding:6px 10px max(14px,calc(env(safe-area-inset-bottom) + 10px))}
+  .rd-foot.has-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;column-gap:8px;row-gap:2px;align-items:center}
   .rd-foot.has-nav .rd-pagerow{grid-column:1 / -1;grid-row:1;width:100%;margin-bottom:4px}
   .rd-foot.has-nav .rd-take{grid-column:1 / -1;grid-row:2;width:100%;margin-bottom:4px}
-  .rd-foot.has-nav .rd-countrow{grid-column:2;grid-row:3;padding:0;margin:0 0 2px;align-self:end}
+  .rd-foot.has-nav .rd-countrow{grid-column:2;grid-row:3;padding:0;margin:0;align-self:end}
   .rd-foot.has-nav .rd-dots{grid-column:2;grid-row:4;padding:0;align-self:start}
+  .rd-foot.has-nav .rd-dots .dot,.rd-foot.has-nav .rd-dots.seg .dot{height:24px;margin:0}
   .rd-foot.has-nav .rd-keys{display:none}
-  .rd-foot.has-nav>.rd-nav{position:relative;z-index:2;grid-row:3 / span 2;margin:0;width:44px;height:44px;box-shadow:none;background:var(--card);align-self:center}
+  .rd-foot.has-nav>.rd-nav{position:relative;top:auto;left:auto;right:auto;bottom:auto;z-index:2;grid-row:3 / span 2;margin:0;width:44px;height:44px;box-shadow:none;background:var(--card);align-self:center}
   .rd-foot.has-nav>.rd-prev{grid-column:1}
   .rd-foot.has-nav>.rd-next{grid-column:3}
   .rd-foot.has-nav>.rd-nav:disabled{opacity:.25;pointer-events:none}
@@ -963,7 +964,10 @@ body.searching .lib-title{position:absolute;width:1px;height:1px;overflow:hidden
 .tp-note{font:.88rem var(--body);color:var(--ink-soft);margin:14px 0 0}
 @media (max-width:640px){.tp-grid{grid-template-columns:1fr 1fr;gap:14px 12px}}
 /* ---- end card: Finished! stamp, shelf progress, the next unread book ---- */
-.pg-end{position:relative}
+/* Keep .pg-end pinned to .page height so overflow-y:auto actually scrolls on all viewports */
+.pg-end{position:absolute;inset:0;height:100%;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pg-end>*{flex-shrink:0}
+.page:has(.pg-end.g-more)::after{content:"";position:absolute;left:7px;right:0;bottom:0;height:36px;background:linear-gradient(transparent,var(--card));pointer-events:none;z-index:3}
 .end-stamp{position:absolute;right:6%;top:3.5%;rotate:8deg;font:700 1.45rem/1 var(--hand);color:var(--pen);border:2.5px solid var(--pen);border-radius:9px 6px 10px 5px;padding:3px 10px 2px;background:color-mix(in srgb,var(--pen) 7%,transparent);z-index:2}
 .pg-end .g-kicker{padding-right:5.5rem;text-align:left;align-self:stretch;max-width:26rem;margin:0 auto}
 @media (prefers-reduced-motion:no-preference){.end-stamp{animation:stamp-in .45s cubic-bezier(.3,1.5,.5,1) .15s both}}
