@@ -39,6 +39,7 @@
      ---------------------------------------------------------------- */
   var UMAMI_WEBSITE_ID = "bee92859-e064-4f4c-85d9-30266343eef7";
   var UMAMI_SRC = "https://cloud.umami.is/script.js";
+  var UMAMI_DOMAINS = "productsnap.studio,www.productsnap.studio";
   // If you self-host Umami later, point UMAMI_SRC at your own script URL
   // and set a data-host-url below (left default for Umami Cloud).
 
@@ -142,17 +143,25 @@
     "sketches.html": "Sketches",
     "app.html":   "App",
     "pulse.html": "Pulse",
-    "notes.html": "Notes"
+    "notes.html": "Notes",
+    "ticker-terminal.html": "Ticker Terminal",
+    "productsnap.html": "ProductSnap",
+    "flickmango.html": "FlickMango",
+    "runitback.html": "Run It Back",
+    "404.html": "404"
   };
   function currentFile() {
     var p = location.pathname;
+    if (p.indexOf("/stories/") !== -1) return "story";
     var seg = p.substring(p.lastIndexOf("/") + 1);
     // tolerate clean URLs like /pulse  ->  treat as pulse.html
     if (seg && seg.indexOf(".") === -1) seg = seg + ".html";
     return seg;
   }
   function currentPageName() {
-    return PAGE_BY_FILE[currentFile()] || "Home";
+    var f = currentFile();
+    if (f === "story") return "Pulse Story";
+    return PAGE_BY_FILE[f] || "Home";
   }
   var THIS_PAGE = currentPageName();
 
@@ -182,47 +191,43 @@
   }
 
   /* ----------------------------------------------------------------
-     LOAD UMAMI — deferred so it never competes with first paint or the
-     scroll-reveal motion. We wait until the window has fully loaded and
-     the browser is idle, then inject the script.
+     ATTACH / LOAD UMAMI — pages include the official deferred Umami
+     script directly in <head> for immediate, reliable native pageviews.
+     Reuse that tag if present (never double-load); inject as fallback
+     only if a page doesn't already have it.
      ---------------------------------------------------------------- */
+  function markReady() {
+    if (window.umami && window.umami.track) {
+      ready = true;
+      flush();
+      return true;
+    }
+    return false;
+  }
+
   function loadUmami() {
     if (!CONFIGURED) return;
+    if (markReady()) return;
+    var existing = document.querySelector('script[src*="cloud.umami.is/script.js"]');
+    if (existing) {
+      existing.addEventListener("load", markReady, { once: true });
+      window.addEventListener("load", markReady, { once: true });
+      return;
+    }
     var s = document.createElement("script");
     s.async = true;
     s.defer = true;
     s.src = UMAMI_SRC;
     s.setAttribute("data-website-id", UMAMI_WEBSITE_ID);
-    // We fire pageviews ourselves with friendly names, so disable auto.
-    s.setAttribute("data-auto-track", "false");
-    // Don't track local dev / preview hosts.
-    s.setAttribute("data-domains", "productsnap.studio");
-    s.onload = function () {
-      ready = true;
-      // Manual, named pageview so the dashboard shows chapters.
-      try {
-        if (window.umami && window.umami.track) {
-          window.umami.track(function (props) {
-            return Object.assign({}, props, { name: THIS_PAGE });
-          });
-        }
-      } catch (e) {}
-      flush();
-    };
+    s.setAttribute("data-domains", UMAMI_DOMAINS);
+    s.onload = markReady;
     document.head.appendChild(s);
   }
 
-  function whenIdle(fn) {
-    if ("requestIdleCallback" in window) {
-      requestIdleCallback(fn, { timeout: 2500 });
-    } else {
-      setTimeout(fn, 1200);
-    }
-  }
-  if (document.readyState === "complete") {
-    whenIdle(loadUmami);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadUmami, { once: true });
   } else {
-    window.addEventListener("load", function () { whenIdle(loadUmami); }, { once: true });
+    loadUmami();
   }
 
   /* ================================================================
