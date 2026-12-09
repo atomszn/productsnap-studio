@@ -71,7 +71,16 @@
         "machine learning",
         "how ai works",
         "beginner"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          300,
+          330,
+          1300,
+          1080
+        ]
+      }
     },
     "ai-agents": {
       "sub": "Basics",
@@ -84,7 +93,16 @@
         "does tasks for you",
         "automation",
         "agentic"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          340,
+          350,
+          1300,
+          1070
+        ]
+      }
     },
     "open-closed": {
       "sub": "Basics",
@@ -100,7 +118,16 @@
         "mistral",
         "run ai at home",
         "free models"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          303,
+          345,
+          1296,
+          1090
+        ]
+      }
     },
     "using-ai": {
       "sub": "Everyday use",
@@ -112,7 +139,16 @@
         "tips",
         "homework help",
         "chatgpt tips"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          306,
+          345,
+          1313,
+          1100
+        ]
+      }
     },
     "searching-ai": {
       "sub": "Everyday use",
@@ -125,7 +161,16 @@
         "sources",
         "citations",
         "fact check"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          280,
+          350,
+          1147,
+          1000
+        ]
+      }
     },
     "ai-shopping": {
       "sub": "Everyday use",
@@ -143,7 +188,16 @@
       ],
       "pairs": [
         "stablecoins"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          243,
+          335,
+          1356,
+          1170
+        ]
+      }
     },
     "health": {
       "sub": "Everyday use",
@@ -156,7 +210,16 @@
         "hospital",
         "health advice",
         "diagnosis"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          310,
+          345,
+          1210,
+          1020
+        ]
+      }
     },
     "jobs-school": {
       "sub": "Everyday use",
@@ -171,7 +234,16 @@
         "cheating",
         "career",
         "ai at school"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          246,
+          350,
+          1353,
+          1180
+        ]
+      }
     },
     "ai-wrong": {
       "sub": "Trust & risk",
@@ -184,7 +256,16 @@
         "trust ai",
         "errors",
         "can i trust ai"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          353,
+          340,
+          1247,
+          1010
+        ]
+      }
     },
     "deepfakes": {
       "sub": "Trust & risk",
@@ -197,7 +278,16 @@
         "fraud",
         "phishing",
         "fake call"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          240,
+          320,
+          1360,
+          1160
+        ]
+      }
     },
     "privacy": {
       "sub": "Trust & risk",
@@ -210,7 +300,16 @@
         "personal data",
         "artists",
         "who owns"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          380,
+          340,
+          1260,
+          1000
+        ]
+      }
     },
     "agent-built": {
       "sub": "How it's built",
@@ -223,7 +322,16 @@
         "permissions",
         "api",
         "agent loop"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          240,
+          355,
+          1360,
+          1195
+        ]
+      }
     },
     "what-powers-ai": {
       "sub": "How it's built",
@@ -241,7 +349,16 @@
       ],
       "pairs": [
         "ai-compute"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          230,
+          340,
+          1343,
+          1175
+        ]
+      }
     },
     "robots": {
       "sub": "How it's built",
@@ -256,7 +373,16 @@
         "gripper",
         "amazon robots",
         "automation"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          205,
+          345,
+          1292,
+          1160
+        ]
+      }
     },
     "tokenization": {
       "sub": "Digital assets",
@@ -269,7 +395,16 @@
         "buidl",
         "shares on chain",
         "tokenised"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          300,
+          360,
+          1427,
+          1205
+        ]
+      }
     },
     "fintech-rails": {
       "sub": "Payments",
@@ -283,7 +418,16 @@
         "bank transfer",
         "how money moves",
         "pay"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          160,
+          360,
+          1313,
+          1225
+        ]
+      }
     },
     "stablecoins": {
       "sub": "Payments",
@@ -319,7 +463,16 @@
       ],
       "pairs": [
         "ai-shopping"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          150,
+          345,
+          1303,
+          1210
+        ]
+      }
     },
     "mortgage-rates": {
       "sub": "Rates & debt",
@@ -336,7 +489,16 @@
         "bond market",
         "10-year",
         "housing"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          343,
+          340,
+          1256,
+          1025
+        ]
+      }
     },
     "debt-loop": {
       "sub": "Rates & debt",
@@ -349,7 +511,16 @@
         "interest",
         "borrowing",
         "treasury"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          440,
+          245,
+          1200,
+          815
+        ]
+      }
     },
     "dollar-gold-yen": {
       "sub": "Prices",
@@ -362,7 +533,16 @@
         "currency",
         "exchange rate",
         "safe haven"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          246,
+          365,
+          1353,
+          1195
+        ]
+      }
     },
     "inflation": {
       "sub": "Prices",
@@ -378,7 +558,16 @@
         "eggs",
         "cpi",
         "why is everything so expensive"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          495,
+          650,
+          1135,
+          1130
+        ]
+      }
     },
     "two-schools-economics": {
       "sub": "Big ideas",
@@ -393,7 +582,16 @@
         "economics",
         "stimulus",
         "free market"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          346,
+          350,
+          1253,
+          1030
+        ]
+      }
     },
     "how-starlink-works": {
       "sub": "Space",
@@ -435,10 +633,10 @@
       "cover": {
         "page": 1,
         "box": [
-          0,
-          830,
-          1600,
-          2030
+          110,
+          975,
+          1330,
+          1890
         ]
       }
     },
@@ -902,7 +1100,16 @@
       "pairs": [
         "priced-before-profit",
         "same-price-different-story"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          296,
+          505,
+          1303,
+          1260
+        ]
+      }
     },
     "priced-before-profit": {
       "sub": "Valuation",
@@ -931,7 +1138,16 @@
       "pairs": [
         "where-the-money-goes",
         "same-price-different-story"
-      ]
+      ],
+      "cover": {
+        "page": 1,
+        "box": [
+          115,
+          395,
+          722,
+          850
+        ]
+      }
     },
     "same-price-different-story": {
       "sub": "Market prices",
@@ -959,7 +1175,16 @@
       "pairs": [
         "where-the-money-goes",
         "priced-before-profit"
-      ]
+      ],
+      "cover": {
+        "page": 2,
+        "box": [
+          320,
+          580,
+          1280,
+          1300
+        ]
+      }
     }
   }
 }

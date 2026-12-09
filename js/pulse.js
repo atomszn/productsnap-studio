@@ -299,7 +299,7 @@
     var c = el("span", "cv cloth " + tcls(b.topic) + (opt.small ? " cv-sm" : ""));
     c.setAttribute("aria-hidden", "true");
     var top = el("span", "cv-top"), tk = el("span", "cv-topic", TOP[b.topic].short); if (opt.step) tk.insertBefore(el("span", "cv-step", String(opt.step)), tk.firstChild); top.appendChild(tk); top.appendChild(el("span", "cv-title", b.title)); if (b.vol) top.appendChild(el("span", "cv-vol", "Vol. " + b.vol)); c.appendChild(top);
-    var art = el("span", "cv-art"); var im = el("img"); im.src = b.thumb; im.alt = ""; im.width = b.tw; im.height = b.th; im.loading = opt.eager ? "eager" : "lazy"; if (opt.eager) im.setAttribute("fetchpriority", "high"); im.decoding = "async"; art.appendChild(im);
+    var art = el("span", "cv-art"); var im = el("img"); im.src = b.thumb + "?v=20261208c"; im.alt = ""; im.width = b.tw; im.height = b.th; im.loading = opt.eager ? "eager" : "lazy"; if (opt.eager) im.setAttribute("fetchpriority", "high"); im.decoding = "async"; art.appendChild(im);
     art.appendChild(el("span", "cv-min", mins(b)));
     if (b.story && b.story.href && !opt.small) art.appendChild(el("span", "cv-story", "\u25b6 Story"));
     c.appendChild(art);
@@ -714,7 +714,7 @@
     if (!r.related && top.p >= 0) { // the best single page, one tap away
       var tp = titlesOf(top.b)[top.p], best = el("a", "best " + tcls(top.b.topic)), href = "#book/" + top.b.id + "/" + (top.p + 2);
       best.href = href; best.onclick = openBook(href);
-      var bi = el("img", "best-thumb"); bi.src = top.b.thumb; bi.alt = ""; bi.width = 52; bi.height = Math.round(52 * top.b.th / top.b.tw); best.appendChild(bi);
+      var bi = el("img", "best-thumb"); bi.src = top.b.thumb + "?v=20261208c"; bi.alt = ""; bi.width = 52; bi.height = Math.round(52 * top.b.th / top.b.tw); best.appendChild(bi);
       var bt = el("span", "best-text"); bt.appendChild(el("span", "best-k", "Best page"));
       bt.appendChild(el("span", "best-t", top.b.title + " \u00b7 page " + (top.p + 1) + ": " + tp));
       bt.appendChild(el("span", "best-why", "Why: " + why(top.b, top.p, q))); best.appendChild(bt); best.appendChild(el("span", "best-go", "Open \u2192"));
@@ -723,7 +723,7 @@
     var ul = el("ul", "res-list"); ul.setAttribute("aria-label", "Books matching " + q);
     shown.forEach(function (x) {
       var li = el("li"), a = el("a", "res " + tcls(x.b.topic)), href = "#book/" + x.b.id + "/" + (x.p >= 0 ? x.p + 2 : 1); a.href = href; a.onclick = openBook(href);
-      var im = el("img", "res-thumb"); im.src = x.b.thumb; im.alt = ""; im.loading = "lazy"; im.width = 48; im.height = Math.round(48 * x.b.th / x.b.tw); a.appendChild(im);
+      var im = el("img", "res-thumb"); im.src = x.b.thumb + "?v=20261208c"; im.alt = ""; im.loading = "lazy"; im.width = 48; im.height = Math.round(48 * x.b.th / x.b.tw); a.appendChild(im);
       var tx = el("span", "res-tx"); tx.appendChild(el("span", "res-t", x.b.title));
       tx.appendChild(el("span", "res-m", TOP[x.b.topic].name + " \u00b7 " + mins(x.b) + (isDone(x.b) ? " \u00b7 \u2713 read" : "")));
       tx.appendChild(el("span", "res-why", x.p >= 0 ? "Opens at page " + (x.p + 1) + ": " + titlesOf(x.b)[x.p] : "Why: " + why(x.b, x.p, q)));

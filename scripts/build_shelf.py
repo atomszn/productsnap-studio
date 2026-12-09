@@ -32,8 +32,8 @@ def cover_img(b, crop=None):
     if stale:
         im = Image.open(src).convert("RGB")
         if crop and crop.get("box"): im = im.crop(tuple(crop["box"]))
-        w = 320; h = round(im.height * w / im.width)
-        im.resize((w, h), Image.LANCZOS).save(dst, "WEBP", quality=72, method=6)
+        w = 640; h = round(im.height * w / im.width)
+        im.resize((w, h), Image.LANCZOS).save(dst, "WEBP", quality=82, method=6)
         with open(keyf, "w") as f: f.write(key)
     with Image.open(dst) as im: w, h = im.size
     return "assets/pulse/%s/cover.webp" % b["id"], w, h
