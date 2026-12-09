@@ -808,11 +808,11 @@
     var link = $("pulse-reel"), txt = $("pulse-reel-t");
     if (!link || !txt) return;
     var items = [
-      { t: "where your Uber fare goes.", id: "where-the-money-goes" },
-      { t: "how Starlink reaches space.", id: "how-starlink-works" },
-      { t: "why mortgages jump when the Fed cuts.", id: "mortgage-rates" },
-      { t: "how AI compute eats power.", id: "ai-compute" },
-      { t: "why Coke & Palantir share a price tag.", id: "same-price-different-story" }
+      { t: "where your Uber fare goes.", id: "where-the-money-goes", shelf: "money-talk" },
+      { t: "how Starlink reaches space.", id: "how-starlink-works", shelf: "frontier" },
+      { t: "why mortgages jump when the Fed cuts.", id: "mortgage-rates", shelf: "macro" },
+      { t: "how AI compute eats power.", id: "ai-compute", shelf: "ai" },
+      { t: "why Coke & Palantir share a price tag.", id: "same-price-different-story", shelf: "money-talk" }
     ];
     link.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
@@ -822,6 +822,7 @@
     var i = 0, n = items[0].t.length, phase = "hold", paused = false;
     var sync = function (k) {
       link.setAttribute("href", "#book/" + items[k].id + "/1");
+      link.setAttribute("data-shelf", items[k].shelf);
       link.setAttribute("aria-label", "Open book: " + items[k].t);
     };
     function tick() {

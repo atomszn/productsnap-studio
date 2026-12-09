@@ -310,15 +310,16 @@
     if (!link || !txt) return;
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const items = [
-      { t: "a market check took 5 seconds?", href: "#idea-ticker-terminal", name: "Ticker Terminal" },
-      { t: "big tech fit in a picture book?", href: "#idea-pulse", name: "Pulse" },
-      { t: "PM skill trained like a rep?", href: "#idea-productsnap", name: "ProductSnap" },
-      { t: "movie night took one answer?", href: "#idea-flickmango", name: "FlickMango" },
-      { t: "7th-grade math had no timers?", href: "#idea-runitback", name: "Run It Back" },
+      { t: "a market check took 5 seconds?", href: "#idea-ticker-terminal", name: "Ticker Terminal", pj: "tt" },
+      { t: "big tech fit in a picture book?", href: "#idea-pulse", name: "Pulse", pj: "pulse" },
+      { t: "PM skill trained like a rep?", href: "#idea-productsnap", name: "ProductSnap", pj: "ps" },
+      { t: "movie night took one answer?", href: "#idea-flickmango", name: "FlickMango", pj: "fm" },
+      { t: "7th-grade math had no timers?", href: "#idea-runitback", name: "Run It Back", pj: "rib" },
     ];
     let idx = 0, chars = items[0].t.length, phase = "hold", paused = false, timer = 0;
     const setItem = (i) => {
       link.setAttribute("href", items[i].href);
+      link.setAttribute("data-pj", items[i].pj);
       link.setAttribute("aria-label", "Jump to " + items[i].name + ": What if " + items[i].t);
     };
     const tick = () => {
