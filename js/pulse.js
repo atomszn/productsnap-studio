@@ -43,8 +43,11 @@
   var cur = null, idx = 0, turning = false;
   var fromShelf = function () { return !!(history.state && history.state.pulseShelf); };
   var reduce = function () { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; };
-  var touch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
+  var touch = !!(window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)").matches);
   if (touch) document.documentElement.classList.add("touch");
+  function emitPulse(name, data) {
+    try { document.dispatchEvent(new CustomEvent("pulse:track", { detail: { name: name, data: data || {} } })); } catch (e) {}
+  }
   /* class-safe topic names: "Frontier Tech" -> t-frontier-tech (the slug comes from shelf.json) */
   function tcls(name) { return "t-" + (TOP[name] ? TOP[name].slug : "none"); }
   function np(b) { return b.pages ? b.pages.length : b.n; } // drawn pages (the light list carries n before the full book loads)
@@ -254,7 +257,6 @@
     a.href = "#book/" + b.id + "/1"; a.dataset.topic = b.topic; a.dataset.id = b.id;
     a.removeAttribute("aria-label"); var sr = a.querySelector(".sr-desc") || el("span", "sr-only sr-desc");
     sr.textContent = " \u2014 " + tagline(b) + ". " + b.topic + ". " + np(b) + " pages, about " + mins(b) + ". " + readText(b) + (isFresh(b) ? ". New." : "") + (b.story ? " Includes interactive story mode." : ""); a.appendChild(sr);
-    if ((opens[b.id] || 0) >= 3) a.classList.add("is-lean");
     a.addEventListener("click", pullOut);
     a.addEventListener("keydown", function (e) { if (e.key === " " && !e.repeat) { e.preventDefault(); a.click(); } });
   }
@@ -354,14 +356,21 @@
     card.appendChild(el("span", "tp-tag", tagline(b)));
     card.appendChild(el("span", "tp-read", readText(b)));
     if (b.story && b.story.href) card.appendChild(el("span", "tp-story", "\u25b6 Includes interactive story mode" + (b.story.sub ? " (" + b.story.sub + ")" : "")));
-    var bm = savedFor(b); if (bm.length) card.appendChild(el("span", "bk-bm", "Saved · p." + bm.join(", ")));
+    var bm = savedFor(b); if (bm.length) card.appendChild(el("span", "bk-bm", "Saved · " + bm.map(function (p) { return p <= 1 ? "summary" : "p." + (p - 1); }).join(", ")));
     tipEl.appendChild(card); tipEl.appendChild(el("i", "tp-notch"));
     tipEl.className = "sp-tip " + tcls(b.topic);
     tipFor = a; var body = a.querySelector(".sp-body") || a, r = a.getBoundingClientRect(), br = body.getBoundingClientRect();
     tipEl.style.visibility = "hidden"; tipEl.classList.add("on");
     var w = tipEl.offsetWidth, h = tipEl.offsetHeight, x = r.left + r.width / 2 - w / 2, top = Math.min(r.top, br.top) - h - 12, flip = false;
     x = Math.max(8, Math.min(x, innerWidth - w - 8));
-    if (top < 8) { top = Math.max(r.bottom, br.bottom) + 10; flip = true; }
+    var bar = $("lib-bar"), minTop = Math.max(8, bar ? bar.getBoundingClientRect().bottom + 10 : 8);
+    var sec = a.closest && a.closest("section"), hd = sec && sec.querySelector(".rw-head");
+    if (hd) minTop = Math.max(minTop, hd.getBoundingClientRect().bottom + 6);
+    if (top < minTop) {
+      var below = Math.max(r.bottom, br.bottom) + 10;
+      if (below + h <= innerHeight - 8 || below + h - innerHeight < minTop - top) { top = Math.min(below, Math.max(8, innerHeight - h - 8)); flip = true; }
+      else top = Math.max(8, top);
+    }
     tipEl.style.left = Math.round(x) + "px"; tipEl.style.top = Math.round(top) + "px";
     tipEl.style.setProperty("--ax", Math.round(r.left + r.width / 2 - x) + "px");
     tipEl.classList.toggle("flip", flip); tipEl.style.visibility = "";
@@ -511,11 +520,12 @@
     pin: '<svg viewBox="0 0 80 40"><path d="M40 4L6 39M40 4l34 35" stroke-width="1" stroke-opacity=".7"/><circle cx="40" cy="4" r="3.2" fill="#c4544a"/></svg>'
   };
   var TOPIC_PROP = { "frontier-tech": "rocket", fintech: "piggy", macro: "coins", ai: "robot", "money-talk": "receipt" };
-  var QUOTES = { /* Kumar's lines only, verbatim */
+  var QUOTES = { /* short hand-lettered shelf lines */
     "frontier-tech": ["Space travel. Still no legroom."],
     ai: ["Artificial intelligence. Natural confusion."],
     fintech: ["Moving money faster. Mostly away.", "Buy now. Panic later."],
-    macro: ["Strong economy. Weak wallet."]
+    macro: ["Strong economy. Weak wallet."],
+    "money-talk": ["Revenue is loud. Profit is quiet."]
   };
 
   function prop(k) { var d = el("span", "pr-" + k); d.innerHTML = PROP[k].replace("<svg ", '<svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false" '); return d; }
@@ -681,6 +691,7 @@
   }
   function openBook(href) { return function (e) { e.preventDefault(); loadFull().then(function () { history.pushState({ pulseShelf: true }, "", href); route(); }, function () { toast("The book didn\u2019t load. Check your connection."); }); }; }
   function renderResults() {
+    if (!document.body.classList.contains("searching")) return;
     var R = $("lib-results"), H = $("ask-hint"); R.innerHTML = ""; H.innerHTML = ""; R.hidden = false;
     if (!query.trim()) { suggestions(R, "Popular searches"); fitResults(); return; }
     var r = search(query), res = r.res, q = r.fixed || query.trim();
@@ -730,13 +741,14 @@
     var top = R.getBoundingClientRect().top; R.style.maxHeight = Math.max(160, vv.height + vv.offsetTop - top - 8) + "px"; R.classList.add("in-kbd");
   }
   function syncClear() { $("ask-clear").hidden = !$("ask-input").value; }
+  var searchClosedAt = 0;
   function openSearch() {
     if (document.body.classList.contains("searching")) return;
     document.body.classList.add("searching"); renderResults();
     // phones: bring the bar to the top of the screen so the results have the room above the keyboard
     if (touch) requestAnimationFrame(function () { var nv = document.querySelector("header.topnav-wrap"), y = $("bar-anchor").getBoundingClientRect().top + (window.pageYOffset || 0) - (nv ? nv.offsetHeight : 0); if (Math.abs((window.pageYOffset || 0) - y) > 2) window.scrollTo({ top: y, behavior: "instant" }); fitResults(); });
   }
-  function closeSearch() { document.body.classList.remove("searching"); $("lib-results").hidden = true; $("lib-results").innerHTML = ""; $("ask-hint").textContent = ""; }
+  function closeSearch() { searchClosedAt = Date.now(); document.body.classList.remove("searching"); $("lib-results").hidden = true; $("lib-results").innerHTML = ""; $("ask-hint").textContent = ""; }
   /* the search field only takes focus when the reader taps it (or presses "/" on a keyboard device); never as a side effect, so no phone keyboard pops up */
   /* touch: drop the on-screen keyboard. readonly-then-blur is the reliable way on Android, where blur() alone can leave the keyboard up */
   function dismissKbd(inp) {
@@ -749,9 +761,10 @@
     document.addEventListener("pointerdown", function (e) { var a = document.activeElement; if (touch && isText(a) && e.target !== a && !(e.target.closest && e.target.closest("label"))) dismissKbd(a); }, true);
     document.addEventListener("touchmove", function () { var a = document.activeElement; if (touch && isText(a)) dismissKbd(a); }, { passive: true });
   }
-  function blurSearch() { var i = $("ask-input"); if (document.activeElement === i) i.blur(); }
-  function clearQuery() { query = ""; showAll = false; $("ask-input").value = ""; $("ask-hint").textContent = ""; syncClear(); }
-  function ask(q) { query = q.trim(); showAll = false; openSearch(); renderResults(); }
+  var searchDeb = 0;
+  function blurSearch() { var a = document.activeElement; if (a && (a === $("ask-input") || (a.closest && a.closest("#lib-bar")))) a.blur(); }
+  function clearQuery() { clearTimeout(searchDeb); searchDeb = 0; query = ""; showAll = false; $("ask-input").value = ""; $("ask-hint").textContent = ""; syncClear(); }
+  function ask(q) { query = q.trim(); showAll = false; openSearch(); renderResults(); if (query) emitPulse("pulse search", { q: query.slice(0, 60) }); }
   function rotateHints() {
     var i = 0, inp = $("ask-input");
     setInterval(function () { if (document.activeElement === inp || inp.value || document.hidden) return; i = (i + 1) % HINTS.length; inp.placeholder = "Search " + lib.books.length + " books\u2026 " + HINTS[i]; }, 3200);
@@ -818,11 +831,20 @@
     return pick.concat(same, cross.slice(0, Math.max(0, 3 - pick.length - same.length)));
   }
   function pairsNode(b, skip) {
+    /* preserve {pulseShelf:true} when jumping to another book from inside the reader so < Shelf returns in 1 step */
+    function wireInReaderLink(a) {
+      a.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        history.replaceState(history.state, "", a.getAttribute("href"));
+        route();
+      });
+    }
     var rel = related(b, skip); if (rel.length < 2) return null;
     var w = el("div", "pairs"); w.appendChild(el("p", "pairs-k", "Pairs with"));
     var ul = el("ul", "pairs-list");
     rel.forEach(function (r) {
-      var li = el("li"), a = el("a", "nbr cloth " + tcls(r.b.topic)); a.href = "#book/" + r.b.id + "/1";
+      var li = el("li"), a = el("a", "nbr cloth " + tcls(r.b.topic)); a.href = "#book/" + r.b.id + "/1"; wireInReaderLink(a);
       a.setAttribute("aria-label", "Open " + r.b.title + " — " + tagline(r.b));
       a.appendChild(el("span", "nbr-sp"));
       var t = el("span", "nbr-tx"); t.appendChild(el("span", "nbr-t", r.b.title));
@@ -846,6 +868,7 @@
     var nx = el("div", "end-next"), col = el("div", "end-col");
     if (n) {
       var a = el("a", "end-cover"); a.href = "#book/" + n.id + "/1"; a.setAttribute("aria-label", "Open next book: " + n.title + " \u2014 " + tagline(n));
+      a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); history.replaceState(history.state, "", a.getAttribute("href")); route(); });
       a.appendChild(coverArt(n, { small: true, eager: true })); nx.appendChild(a);
       col.appendChild(el("p", "end-label", n.topic === b.topic ? "Up next on this shelf" : "Next shelf: " + n.topic));
       col.appendChild(el("p", "end-nt", n.title));
@@ -856,8 +879,8 @@
       col.appendChild(el("p", "end-why", "New books land every week."));
     }
     var row = el("div", "end-actions");
-    if (n) { var open1 = el("a", "g-go", "Open book \u2192"); open1.href = "#book/" + n.id + "/1"; open1.setAttribute("aria-label", "Open " + n.title); row.appendChild(open1); }
-    if (b.story && b.story.href) { var st = el("a", "linkbtn end-story", "\u25b6 " + (b.story.label || "See it as a story")); st.href = b.story.href; row.appendChild(st); }
+    if (n) { var open1 = el("a", "g-go", "Open book \u2192"); open1.href = "#book/" + n.id + "/1"; open1.setAttribute("aria-label", "Open " + n.title); open1.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); history.replaceState(history.state, "", open1.getAttribute("href")); route(); }); row.appendChild(open1); }
+    if (b.story && b.story.href) { var st = el("a", "linkbtn end-story", "\u25b6 " + (b.story.label || "See it as a story")); st.href = b.story.href; st.addEventListener("click", function () { emitPulse("pulse story", { book: b.id, from: "end" }); }); row.appendChild(st); }
     var back = el("button", "linkbtn end-shelf", backTo().long); back.type = "button"; back.onclick = close; row.appendChild(back);
     col.appendChild(row); nx.appendChild(col); d.appendChild(nx);
     var pr = pairsNode(b, n); if (pr) d.appendChild(pr);
@@ -866,14 +889,15 @@
       var ul = el("ul"); b.sources.forEach(function (x) { var li = el("li"), l = el("a", null, x.title || srcHost(x.url)); l.href = x.url; l.target = "_blank"; l.rel = "noopener"; l.appendChild(el("span", "sr-only", " (opens in a new tab)")); li.appendChild(l); ul.appendChild(li); });
       sd.appendChild(ul); d.appendChild(sd);
     }
-    /* short phones: the card scrolls inside itself; a small sticky pill says "more below" until the bottom is reached */
-    var more = el("span", "end-more"); more.setAttribute("aria-hidden", "true"); more.appendChild(el("span", "end-more-pill", "Scroll for more \u2193")); d.appendChild(more);
     var upd = function () { d.classList.toggle("g-more", d.scrollHeight - d.scrollTop - d.clientHeight > 8); syncMore(d); };
     d.addEventListener("scroll", upd, { passive: true }); requestAnimationFrame(upd); setTimeout(upd, 500); setTimeout(upd, 1200);
     return d;
   }
   /* "Scroll for more" lives in the footer next to the counter, so it never covers a page's source line or takeaway */
-  function syncMore(d) { var m = $("rd-more"); if (m && d && d.isConnected) m.hidden = !d.classList.contains("g-more"); }
+  function syncMore(d) {
+    var m = $("rd-more"), host = $("page");
+    if (m && d && d.isConnected && (!host || host.contains(d))) m.hidden = !d.classList.contains("g-more");
+  }
   /* Re-check after the takeaway box is resized, otherwise a stale pill can linger once the card already fits. */
   function refreshMore() {
     var d = document.querySelector("#page .pg"); if (!d) return;
@@ -901,7 +925,7 @@
       /* the page-turn button lives outside the scrolling text, so it is always on screen, however short the phone */
       var ft = el("div", "g-foot"), go = el("button", "g-go", "Turn the page →"); go.type = "button"; go.onclick = function () { turn(1); };
       /* a book can offer a scroll-driven story ("See it as a story"): a plain link, so the browser's Back button returns here */
-      if (b.story && b.story.href) { var sb = el("a", "g-go g-story"); sb.href = b.story.href; sb.appendChild(el("span", "g-story-t", b.story.label || "See it as a story")); if (b.story.sub) sb.appendChild(el("span", "g-story-sub", b.story.sub)); ft.classList.add("g-foot-2"); ft.appendChild(sb); }
+      if (b.story && b.story.href) { var sb = el("a", "g-go g-story"); sb.href = b.story.href; sb.addEventListener("click", function () { emitPulse("pulse story", { book: b.id, from: "summary" }); }); sb.appendChild(el("span", "g-story-t", b.story.label || "See it as a story")); if (b.story.sub) sb.appendChild(el("span", "g-story-sub", b.story.sub)); ft.classList.add("g-foot-2"); ft.appendChild(sb); }
       ft.appendChild(go); d.appendChild(ft);
       var more = function () { d.classList.toggle("g-more", sc.scrollHeight - sc.scrollTop - sc.clientHeight > 3); syncMore(d); };
       sc.addEventListener("scroll", more, { passive: true }); requestAnimationFrame(more); setTimeout(more, 400);
@@ -932,7 +956,8 @@
     var stagePad = (parseFloat(getComputedStyle(stage).paddingTop) || 0) + (parseFloat(getComputedStyle(stage).paddingBottom) || 0);
     var footChrome = foot.offsetHeight - take.offsetHeight;
     var raw = reader.clientHeight - head.offsetHeight - footChrome - stagePad - nat;
-    return raw >= 72 ? raw : mh;
+    var maxCap = Math.max(56, Math.floor(reader.clientHeight * 0.14));
+    return raw >= 56 ? Math.min(raw, maxCap) : maxCap;
   }
   /* reserve the tallest caption once per book + screen size, so the card never moves between pages (re-measured once web fonts land).
      Long takeaways are capped to that budget so a standard 2:3 card still fits; leftover lines scroll inside the box. */
@@ -959,39 +984,52 @@
   }
   function paint() {
     var P = pages(cur), end = idx >= P.length, host = $("page");
-    if (end) markDone(cur); // the end card counts as finished (and drives "Up next", the shelf progress and the ✓ on the cover)
+    if (end) {
+      var wasDone = isDone(cur);
+      markDone(cur); // the end card counts as finished (and drives "Up next", the shelf progress and the ✓ on the cover)
+      if (!wasDone) emitPulse("pulse book finish", { book: cur.id, topic: cur.topic });
+    }
     host.innerHTML = ""; host.appendChild(pageNode(cur, idx));
-    $("rd-progfill").style.width = Math.round((idx + 1) / P.length * 100) + "%"; $("rd-pagetitle").textContent = end ? "Finished — " + P.length + " pages" : P[idx].gist ? "The 60-second version" : P[idx].title;
-    $("rd-prev").disabled = idx === 0; $("rd-next").disabled = end;
-    $("rd-next").setAttribute("aria-label", idx === P.length - 1 ? "Finish the book" : "Next page");
+    paintChrome(idx);
+  }
+  function paintChrome(i) {
+    var P = pages(cur), end = i >= P.length;
+    $("rd-progfill").style.width = Math.round((i + 1) / P.length * 100) + "%"; $("rd-pagetitle").textContent = end ? "Finished — " + P.length + " pages" : P[i].gist ? "The 60-second version" : P[i].title;
+    $("rd-prev").disabled = i === 0; $("rd-next").disabled = end;
+    $("rd-next").setAttribute("aria-label", i === P.length - 1 ? "Finish the book" : "Next page");
     $("rd-more").hidden = true;
-    $("rd-count").textContent = end ? "Finished" : P[idx].gist ? "Summary" : "Page " + idx + " of " + (P.length - 1);
+    $("rd-count").textContent = end ? "Finished" : P[i].gist ? "Summary" : "Page " + i + " of " + (P.length - 1);
     var dots = $("rd-dots"); dots.innerHTML = ""; dots.classList.toggle("seg", P.length - 1 > 9); // long books: a slim segmented bar, always one row
-    P.forEach(function (q, i) { if (q.gist) return; var d = el("button", "dot" + (i === idx ? " on" : "")); d.type = "button"; d.setAttribute("aria-label", "Page " + i + " of " + (P.length - 1)); if (i === idx) d.setAttribute("aria-current", "page"); d.dataset.i = i; d.onclick = function (e) { go(nearestDot(e, i)); }; dots.appendChild(d); }); // one dot per drawn page
-    var bk = $("book"), base = parseFloat(bk.dataset.ar || "0.58"); bk.style.setProperty("--ar", (end || P[idx].gist) && base > 0.75 ? "0.75" : base.toFixed(4)); // wide cards: text pages (summary, end card) get a taller frame so the recap fits
-    var on = !end && isSaved(cur.id, idx + 1);
+    P.forEach(function (q, k) { if (q.gist) return; var d = el("button", "dot" + (k === i ? " on" : "")); d.type = "button"; d.setAttribute("aria-label", "Page " + k + " of " + (P.length - 1)); if (k === i) d.setAttribute("aria-current", "page"); d.dataset.i = k; d.onclick = function (e) { go(nearestDot(e, k)); }; dots.appendChild(d); }); // one dot per drawn page
+    var bk = $("book"), base = parseFloat(bk.dataset.ar || "0.58");
+    var baseClamped = Math.max(0.54, Math.min(0.78, base));
+    var pgObj = !end && i > 0 ? cur.pages[i - 1] : null;
+    var pgAr = pgObj && pgObj.w && pgObj.h ? Math.max(0.54, Math.min(0.78, pgObj.w / pgObj.h)) : baseClamped;
+    bk.style.setProperty("--ar", (end || (P[i] && P[i].gist)) && baseClamped > 0.75 ? "0.75" : pgAr.toFixed(4)); // per-page AR stops letterboxing on mixed-ratio books
+    var on = !end && isSaved(cur.id, i + 1);
     $("rd-bm").setAttribute("aria-pressed", String(on)); $("rd-bm-lbl").textContent = on ? "Saved" : "Save page"; $("rd-bm").disabled = end;
     $("rd-bm").setAttribute("aria-label", on ? "Page saved. Remove from Saved" : "Save this page");
     $("ribbon").hidden = !on;
     ["rd-stamps", "rd-stamps2"].forEach(function (id, k) {
       var st = $(id); st.innerHTML = "";
       if (k === 0 && freshSet()[cur.id]) st.appendChild(stamp("New", "rd-stamp"));
-      if (!end && idx > 0 && cur.pages[idx - 1].outlook) { var os = stamp("Outlook", "rd-stamp"); os.classList.add("is-ol"); st.appendChild(os); }
+      if (!end && i > 0 && cur.pages[i - 1].outlook) { var os = stamp("Outlook", "rd-stamp"); os.classList.add("is-ol"); st.appendChild(os); }
     });
     var anyOl = cur.pages.some(function (q) { return q.outlook; }), hasSt = !!$("rd-stamps2").childNodes.length; // books with an Outlook page keep the stamp row's space on every page
     $("rd-pagerow").hidden = !hasSt && !anyOl; $("rd-pagerow").classList.toggle("rd-pagerow-ghost", !hasSt && anyOl);
-    if (!end) ls(LS.last, { id: cur.id, p: idx + 1 });
-    var pg = !end && idx > 0 ? cur.pages[idx - 1] : null, tk = pg && pg.takeaway;
-    var tb = $("rd-take"), anyTk = cur.pages.some(function (q) { return q.takeaway; });
+    if (!end) ls(LS.last, { id: cur.id, p: i + 1 });
+    var pg = !end && i > 0 ? cur.pages[i - 1] : null, tk = pg && pg.takeaway;
+    var tb = $("rd-take"), tkCount = cur.pages.filter(function (q) { return q.takeaway; }).length, anyTk = tkCount > 0;
     if (anyTk && tb.dataset.book !== cur.id + "@" + innerWidth + "x" + innerHeight) { reserveTake._done = false; reserveTake(cur, tk); }
     if (!anyTk) { tb.style.minHeight = ""; tb.style.maxHeight = ""; tb.style.height = ""; tb.removeAttribute("data-clip"); tb.dataset.book = ""; }
-    var isTextCard = end || (P[idx] && P[idx].gist);
-    var showGhost = !isTextCard && !tk && anyTk;
+    var isTextCard = end || (P[i] && P[i].gist);
+    var fullTk = tkCount >= Math.ceil(cur.pages.length * 0.75);
+    var showGhost = !isTextCard && !tk && fullTk;
     tb.hidden = !tk && !showGhost; tb.classList.toggle("rd-take-ghost", showGhost); tb.setAttribute("aria-hidden", String(!tk));
     $("rd-take-t").textContent = tk || "";
     askReset();
-    var reached = Math.min(idx + 1, P.length); if (reached > (ls(LS.prog + cur.id) || 0)) ls(LS.prog + cur.id, reached);
-    var h = "#book/" + cur.id + "/" + Math.min(idx + 1, P.length);
+    var reached = Math.min(i + 1, P.length); if (reached > (ls(LS.prog + cur.id) || 0)) ls(LS.prog + cur.id, reached);
+    var h = "#book/" + cur.id + "/" + Math.min(i + 1, P.length);
     if (location.hash !== h) history.replaceState(history.state, "", h);
   }
   /* where "back" goes: the library view the book was opened from (home, or one shelf) */
@@ -1002,10 +1040,21 @@
     c.querySelector(".cl-long").textContent = t.long; c.querySelector(".cl-short").textContent = t.short;
     var es = document.querySelector(".end-shelf"); if (es) es.textContent = t.long;
   }
-  var libY = 0;
-  /* history.back() lets the browser restore its own (clamped) scroll a moment later, so put ours back a few times */
+  var libY = 0, restoreTimers = [], restoreGen = 0;
+  function cancelRestore() { restoreGen++; restoreTimers.forEach(clearTimeout); restoreTimers = []; }
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (ev) { window.addEventListener(ev, cancelRestore, { passive: true, capture: true }); });
   function jump(y) { window.scrollTo({ top: y, left: 0, behavior: "instant" }); }
-  function restoreY(y) { jump(y); [0, 60, 200, 450].forEach(function (ms) { setTimeout(function () { if (!cur && !document.body.classList.contains("reading") && Math.abs((window.pageYOffset || 0) - y) > 2) jump(y); }, ms); }); }
+  function restoreY(y) {
+    cancelRestore();
+    var g = restoreGen;
+    jump(y);
+    [40, 140].forEach(function (ms) {
+      restoreTimers.push(setTimeout(function () {
+        if (g !== restoreGen || cur || document.body.classList.contains("reading")) return;
+        if (Math.abs((window.pageYOffset || 0) - y) > 2) jump(y);
+      }, ms));
+    });
+  }
   var sigSeen = {};
   function open(id, n) {
     var b = find(id); if (!b) return false;
@@ -1014,6 +1063,7 @@
       loadFull().then(function () { clearTimeout(t); if (location.hash.indexOf("#book/" + id) === 0) route(); }, function () { clearTimeout(t); toast("The book didn\u2019t load. Check your connection and try again."); });
       return true;
     }
+    cancelTurn();
     var first = !cur || cur.id !== id;
     cur = b; idx = Math.max(0, Math.min((n || 1) - 1, b.pages.length));
     $("rd-title").textContent = b.title; $("rd-topic").textContent = b.topic;
@@ -1023,7 +1073,8 @@
     $("book").dataset.ar = (b.pages[0].w / b.pages[0].h).toFixed(4); $("book").style.setProperty("--ar", $("book").dataset.ar); // the book takes its pages' shape
     $("reader").hidden = false; document.body.classList.add("reading");
     if (first) {
-      askReset(); if (!$("rd-askp").hidden) { $("rd-askp").hidden = true; $("rd-ask").setAttribute("aria-expanded", "false"); $("rd-ask").setAttribute("aria-pressed", "false"); }
+      emitPulse("pulse book open", { book: b.id, topic: b.topic });
+      askReset(); if (!$("rd-askp").hidden) { $("rd-askp").hidden = true; $("rd-ask").setAttribute("aria-expanded", "false"); }
       opens[id] = (opens[id] || 0) + 1; ls(LS.opens, opens);
       var bk = $("book"); bk.classList.remove("opening"); void bk.offsetWidth;
       /* the shelf's signature: a closed cloth cover lands first (the shelf morph lands on it), then the moment plays across it and it swings open.
@@ -1058,10 +1109,11 @@
     ["--sur-paper", "--sur-paper-dark", "--sur-ink", "--sur-ink-lite", "--sur-wash", "--sur-wash-lite"].forEach(function (k) { rd.style.removeProperty(k); });
   }
   function hideReader(was) {
+    cancelTurn();
     if (window.PulseSig) PulseSig.stop();
     clearSurround();
     $("reader").hidden = true; document.body.classList.remove("reading"); cur = null;
-    $("rd-askp").hidden = true; $("rd-ask").setAttribute("aria-expanded", "false"); $("rd-ask").setAttribute("aria-pressed", "false");
+    $("rd-askp").hidden = true; $("rd-ask").setAttribute("aria-expanded", "false");
     renderLib();
     restoreY(libY); /* same view, same scroll position as when the book was opened */
     var sp = document.querySelector('#shelves a[data-id="' + was.id + '"]'); if (sp) { sp.focus({ preventScroll: true }); var sc = sp.closest(".row-scroll"); if (sc) sp.scrollIntoView({ inline: "nearest", block: "nearest" }); }
@@ -1076,22 +1128,36 @@
       else history.replaceState(null, "", libSlug ? "#shelf/" + libSlug : location.pathname + location.search);
     });
   }
-  function go(i) { if (i === idx || turning) return; if (Math.abs(i - idx) === 1) return turn(i - idx); idx = i; paint(); }
+  var activeLeaf = null, turnTimer = 0, pendingBack = null;
+  function cancelTurn() {
+    clearTimeout(turnTimer); turnTimer = 0;
+    if (activeLeaf) { activeLeaf.remove(); activeLeaf = null; }
+    pendingBack = null; turning = false;
+  }
+  function finishTurn() {
+    clearTimeout(turnTimer); turnTimer = 0;
+    if (activeLeaf) { activeLeaf.remove(); activeLeaf = null; }
+    var pb = pendingBack; pendingBack = null; turning = false;
+    if (pb != null && cur) { idx = pb; paint(); }
+  }
+  function go(i) { if (turning) finishTurn(); if (i === idx) return; if (Math.abs(i - idx) === 1) return turn(i - idx); idx = i; paint(); }
   function turn(dir) {
+    if (turning) finishTurn();
     var P = pages(cur), to = idx + dir;
-    if (to < 0 || to > P.length || turning) return;
+    if (to < 0 || to > P.length) return;
     rustle(); haptic();
     if (reduce()) { idx = to; paint(); return; }
     turning = true;
     var book = $("book"), leaf = el("div", "leaf " + (dir > 0 ? "fwd" : "back"));
     var front = el("div", "leaf-face front"), back = el("div", "leaf-face back");
     if (dir > 0) { front.appendChild(pageNode(cur, idx)); idx = to; paint(); }
-    else { front.appendChild(pageNode(cur, to)); }
+    else { front.appendChild(pageNode(cur, to)); pendingBack = to; paintChrome(to); }
     leaf.appendChild(front); leaf.appendChild(back); leaf.appendChild(el("div", "leaf-shade"));
     leaf.setAttribute("aria-hidden", "true"); leaf.inert = true;
+    activeLeaf = leaf;
     book.appendChild(leaf);
     requestAnimationFrame(function () { requestAnimationFrame(function () { leaf.classList.add("go"); }); });
-    setTimeout(function () { if (dir < 0) { idx = to; paint(); } leaf.remove(); turning = false; }, 620);
+    turnTimer = setTimeout(finishTurn, 380);
   }
   /* ---------- Ask about this page: retrieval only, over this page's cleaned text + the gist ---------- */
   var TEXT = null, textLoading = null;
@@ -1165,7 +1231,9 @@
     hits.forEach(function (h) {
       var li = el("li"); li.appendChild(el("span", "askp-q", h.t));
       var a = el("a", "askp-from", "from " + h.b.title + " · " + (h.i === 0 ? "Summary" : "page " + h.i) + " →");
-      a.href = "#book/" + h.b.id + "/" + (h.i + 1); li.appendChild(a); ul.appendChild(li);
+      a.href = "#book/" + h.b.id + "/" + (h.i + 1);
+      a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); history.replaceState(history.state, "", a.getAttribute("href")); route(); });
+      li.appendChild(a); ul.appendChild(li);
     });
     o.appendChild(ul);
   }
@@ -1210,7 +1278,7 @@
   }
   function toggleAsk(on) {
     var p = $("rd-askp"); on = on == null ? p.hidden : on;
-    p.hidden = !on; $("rd-ask").setAttribute("aria-expanded", String(on)); $("rd-ask").setAttribute("aria-pressed", String(on));
+    p.hidden = !on; $("rd-ask").setAttribute("aria-expanded", String(on));
     if (on) { loadText().catch(function () {}); askReset(); if (!touch && window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches) setTimeout(function () { $("askp-in").focus({ preventScroll: true }); }, 30); } // touch: never raise the keyboard until the reader taps the box
     else $("rd-ask").focus({ preventScroll: true });
   }
@@ -1218,14 +1286,15 @@
   function zoom(p, b) {
     var z = $("zoom"), img = $("zoom-img"); img.src = p.file; img.alt = "Sketch page from " + b.title + ": " + p.title + ". " + tagline(b) + ".";
     zoomFrom = document.activeElement;
-    z.hidden = false; z.classList.remove("big"); z.scrollTop = 0; $("zoom-x").focus();
+    z.hidden = false; z.classList.remove("big"); z.scrollTop = 0; z.scrollLeft = 0; $("zoom-x").focus();
   }
   function unzoom() { $("zoom").hidden = true; if (zoomFrom && zoomFrom.focus) zoomFrom.focus(); }
   function share() {
     var n = Math.min(idx + 1, pages(cur).length);
     var base = location.href.replace(/[#?].*$/, "").replace(/pulse(\.html)?$/, "");
     var url = base + "share/" + cur.id + ".html" + (n > 1 ? "?p=" + n : "");
-    var done = function () { toast("Link copied — opens on page " + n); };
+    var lbl = n <= 1 ? "the summary" : "page " + (n - 1);
+    var done = function () { toast("Link copied — opens on " + lbl); };
     if (navigator.share && touch) { navigator.share({ title: cur.title + " — Pulse", text: tagline(cur), url: url }).catch(function () {}); return; }
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url) ? done() : toast(url); });
     else fallbackCopy(url) ? done() : toast(url);
@@ -1239,17 +1308,17 @@
     if (m && moved(m[1])) {
       var mv = moved(m[1]), to = mv.to && find(mv.to);
       if (to) { history.replaceState(history.state, "", "#book/" + to.id + "/1"); open(to.id, 1); toast("\u201c" + mv.was + "\u201d is now part of \u201c" + to.title + "\u201d", 3200); }
-      else { history.replaceState(null, "", location.pathname); if (cur) close(); toast("\u201c" + mv.was + "\u201d has been retired for now. It will return in a new version.", 3600); }
+      else { history.replaceState(null, "", location.pathname + location.search); if (cur) close(); toast("\u201c" + mv.was + "\u201d has been retired for now. It will return in a new version.", 3600); }
       return;
     }
     if (m) {
       if (!find(m[1]) && !lib._full) { loadFull().then(route, function () {}); return; } // maybe a retired id: library.json knows
-      if (!open(m[1], +m[2] || 1)) { history.replaceState(null, "", location.pathname); if (cur) close(); toast("That book isn\u2019t on the shelf"); }
+      if (!open(m[1], +m[2] || 1)) { history.replaceState(null, "", location.pathname + location.search); if (cur) close(); toast("That book isn\u2019t on the shelf"); }
       return;
     }
     var s = h.match(/^#shelf\/([a-z0-9-]+)/), want = s ? s[1] : "";
     if (want && !TOPICS.some(function (t) { return t.slug === want; })) { history.replaceState(null, "", location.pathname + location.search); want = ""; toast("That shelf isn\u2019t here"); }
-    var changed = want !== libSlug; if (changed) { libSlug = want; tSub = "All"; }
+    var changed = want !== libSlug; if (changed) { cancelRestore(); libSlug = want; tSub = "All"; if (want) emitPulse("pulse shelf", { shelf: want }); }
     if (cur) { var was = cur; withVT($("book"), dstOf(was), function () { if (changed) libY = 0; hideReader(was); }); }
     else if (changed) { renderLib(); jump(0); }
   }
@@ -1280,12 +1349,14 @@
     syncSound();
     $("rd-sound").onclick = function () { ls(LS.sound, !soundOn()); syncSound(); toast(soundOn() ? "Page-turn sound on" : "Sound off"); if (soundOn()) rustle(); };
     $("rd-bm").onclick = function () {
+      if (turning) finishTurn();
+      if (!cur) return;
       var on = isSaved(cur.id, idx + 1);
       setSaved(cur.id, idx + 1, !on);
-      if (on) toast("Removed from Saved"); else { toast("Saved", 1400); haptic(); var bm = $("rd-bm"); bm.classList.remove("pop"); void bm.offsetWidth; bm.classList.add("pop"); }
+      if (on) toast("Removed from Saved"); else { emitPulse("pulse save", { book: cur.id, page: idx }); toast("Saved", 1400); haptic(); var bm = $("rd-bm"); bm.classList.remove("pop"); void bm.offsetWidth; bm.classList.add("pop"); }
       paint();
     };
-    $("rd-share").onclick = share;
+    $("rd-share").onclick = function () { if (turning) finishTurn(); share(); };
     $("rd-ask").onclick = function () { toggleAsk(); };
     $("askp-x").onclick = function () { toggleAsk(false); };
     $("askp-form").onsubmit = function (e) { e.preventDefault(); askPage($("askp-in").value); dismissKbd($("askp-in")); };
@@ -1297,6 +1368,8 @@
     $("askp-simple").onclick = explainSimply;
     $("askp-in").addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); toggleAsk(false); } });
     $("rd-take-copy").onclick = function () {
+      if (turning) finishTurn();
+      if (!cur) return;
       var n = Math.min(idx + 1, pages(cur).length), base = location.href.replace(/[#?].*$/, "").replace(/pulse(\.html)?$/, "");
       var t = $("rd-take-t").textContent + " — " + cur.title + ", Pulse: " + base + "share/" + cur.id + ".html?p=" + n;
       var done = function () { toast("Takeaway + link copied", 1600); };
@@ -1304,16 +1377,42 @@
       else fallbackCopy(t) ? done() : toast(t);
     };
     $("zoom-x").onclick = unzoom;
-    $("zoom").onclick = function (e) { if (e.target.id === "zoom-img") $("zoom").classList.toggle("big"); else if (e.target.id === "zoom") unzoom(); };
+    $("zoom").onclick = function (e) {
+      if (e.target.id === "zoom-img") {
+        var z = $("zoom"), im = $("zoom-img"), r = im.getBoundingClientRect();
+        var rx = r.width ? Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) : 0.5;
+        var ry = r.height ? Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) : 0.5;
+        var big = z.classList.toggle("big");
+        if (big) requestAnimationFrame(function () {
+          z.scrollLeft = Math.max(0, Math.round(im.offsetWidth * rx - z.clientWidth / 2));
+          z.scrollTop = Math.max(0, Math.round(im.offsetHeight * ry - z.clientHeight / 2));
+        });
+      } else if (e.target.id === "zoom") unzoom();
+    };
     $("saved-btn").onclick = openSaved;
     $("saved-x").onclick = function () { closeSaved(); };
     $("saved").onclick = function (e) { if (e.target.id === "saved") closeSaved(); };
+    window.addEventListener("keydown", function (e) {
+      if ((e.key === "Escape" || e.key === "Esc") && !cur && $("saved").hidden && $("zoom").hidden && document.body.classList.contains("searching")) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        blurSearch(); clearQuery(); closeSearch();
+      }
+    }, true);
     document.addEventListener("keydown", function (e) {
       if (!$("saved").hidden) {
         if (e.key === "Escape") { e.preventDefault(); closeSaved(); }
         else if (e.key === "Tab") { var f = [].slice.call($("saved").querySelectorAll("button,a[href]")), a = f[0], z = f[f.length - 1];
           if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
         return;
+      }
+      if (cur && e.key === "Tab" && $("zoom").hidden) { // keep focus inside the reader (including summary & Ask input)
+        var f = [].slice.call($("reader").querySelectorAll("button:not([disabled]),a[href],summary,input:not([disabled])")).filter(function (x) { return x.offsetParent; });
+        if (!f.length) return; var a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+        return;
+      }
+      if (!cur && e.key === "Escape" && document.body.classList.contains("searching")) {
+        e.preventDefault(); clearQuery(); closeSearch(); blurSearch(); return;
       }
       if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
       if (!$("zoom").hidden) {
@@ -1327,39 +1426,59 @@
       else if (e.key === "Home") { e.preventDefault(); go(0); }
       else if (e.key === "End") { e.preventDefault(); go(pages(cur).length - 1); }
       else if (e.key === "Escape") { if (!$("rd-askp").hidden) toggleAsk(false); else close(); }
-      else if ((e.key === "z" || e.key === "Z") && idx > 0 && idx < pages(cur).length) zoom(cur.pages[idx - 1], cur);
+      else if ((e.key === "z" || e.key === "Z")) { if (turning) finishTurn(); if (cur && idx > 0 && idx < pages(cur).length) zoom(cur.pages[idx - 1], cur); }
       else if (e.key === "b" || e.key === "B") $("rd-bm").click();
       else if (e.key === "a" || e.key === "A") { e.preventDefault(); toggleAsk(); }
-      else if (e.key === "Tab") { // keep focus inside the reader (including summary & Ask input)
-        var f = [].slice.call($("reader").querySelectorAll("button:not([disabled]),a[href],summary,input:not([disabled])")).filter(function (x) { return x.offsetParent; });
-        if (!f.length) return; var a = f[0], z = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
-      }
     });
-    var sx = null, sy = null;
-    $("rd-stage").addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    var sx = null, sy = null, sEl = null, sTop = 0, sAbort = false;
+    $("rd-stage").addEventListener("touchstart", function (e) {
+      if (e.touches.length > 1) { sx = null; sAbort = true; return; }
+      var x = e.touches[0].clientX;
+      if (x < 24 || x > innerWidth - 24) { sx = null; sAbort = true; return; }
+      sx = x; sy = e.touches[0].clientY; sAbort = false;
+      sEl = e.target && e.target.closest ? e.target.closest(".pg-zoom, .g-scroll, .pg-end") : null;
+      sTop = sEl ? sEl.scrollTop : 0;
+    }, { passive: true });
+    $("rd-stage").addEventListener("touchcancel", function () { sx = null; sAbort = true; }, { passive: true });
     $("rd-stage").addEventListener("touchend", function (e) {
-      if (sx == null) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) turn(dx < 0 ? 1 : -1); sx = null;
+      if (sx == null || sAbort) { sx = null; return; }
+      if (sEl && Math.abs(sEl.scrollTop - sTop) > 6) { sx = null; return; }
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.8) turn(dx < 0 ? 1 : -1);
+      sx = null;
     }, { passive: true });
     $("lib-ask").onsubmit = function (e) { e.preventDefault(); ask($("ask-input").value); dismissKbd($("ask-input")); };
-    $("ask-input").addEventListener("search", function () { if (!this.value && touch) this.blur(); });
-    $("ask-input").addEventListener("focus", function () { openSearch(); });
-    $("ask-input").addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); clearQuery(); closeSearch(); this.blur(); } });
+    $("ask-input").addEventListener("pointerdown", function () { searchClosedAt = 0; }, { passive: true });
+    $("ask-input").addEventListener("click", function () { searchClosedAt = 0; openSearch(); });
+    $("ask-input").addEventListener("focus", function () { if (Date.now() - searchClosedAt < 80) { this.blur(); return; } openSearch(); });
     $("ask-clear").onclick = function () { clearQuery(); renderResults(); $("ask-input").focus(); };
-    var deb;
+    if ($("ask-cancel")) $("ask-cancel").onclick = function () { clearQuery(); closeSearch(); blurSearch(); };
     $("ask-input").addEventListener("input", function () {
-      var v = this.value; clearTimeout(deb); syncClear();
+      var v = this.value; clearTimeout(searchDeb); syncClear();
+      if (!document.body.classList.contains("searching")) return;
       if (!v.trim()) { query = ""; renderResults(); return; }
-      deb = setTimeout(function () { if (v.trim().length >= 2) ask(v); }, 180);
+      searchDeb = setTimeout(function () { if (document.body.classList.contains("searching") && v.trim().length >= 2) ask(v); }, 180);
     });
-    // close the empty search sheet when you tap anywhere else (a typed search stays until cleared)
-    document.addEventListener("pointerdown", function (e) { if (!document.body.classList.contains("searching") || query || !$("reader").hidden) return; if (e.target.closest && e.target.closest("#lib-bar,#lib-results")) return; closeSearch(); }, true);
+    // close the search sheet when tapping empty background or empty whitespace inside #lib-results (never during touch-scroll, #ask-hint / detached clicks, or a tap that began in #lib-bar before hero collapse)
+    var sDown = null;
+    document.addEventListener("pointerdown", function (e) {
+      sDown = { x: e.clientX, y: e.clientY, inBar: !!(e.target && e.target.closest && e.target.closest("#lib-bar, #ask-hint")) };
+    }, { passive: true, capture: true });
+    document.addEventListener("click", function (e) {
+      if (!document.body.classList.contains("searching") || !$("reader").hidden || !$("saved").hidden) return;
+      if (!e.target || !e.target.isConnected) return;
+      if (sDown && (sDown.inBar || Math.hypot(e.clientX - sDown.x, e.clientY - sDown.y) > 8)) return;
+      if (e.target.closest && e.target.closest("#lib-bar, #ask-hint, #lib-results a, #lib-results button, #lib-results input, .res, .best, .nores")) return;
+      blurSearch(); clearQuery(); closeSearch();
+    });
     if (window.visualViewport) visualViewport.addEventListener("resize", fitResults);
     document.addEventListener("keydown", function (e) {
-      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || !$("reader").hidden) return;
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || !$("reader").hidden || !$("saved").hidden) return;
       var a = document.activeElement; if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.isContentEditable)) return;
-      e.preventDefault(); $("ask-input").focus();
+      e.preventDefault();
+      var inp = $("ask-input");
+      inp.focus();
+      setTimeout(function () { if (inp.value === "/") { inp.value = ""; syncClear(); } }, 0);
     });
     window.addEventListener("hashchange", route);
     window.addEventListener("popstate", function (e) { if (e.state && e.state.pulseShelf) route(); });

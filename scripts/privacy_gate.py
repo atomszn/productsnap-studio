@@ -54,6 +54,8 @@ for p in sorted(root.rglob("*")):
         n += 1; txt = " ".join(strings(json.loads(p.read_text(errors="ignore"))))
         if rel == "context.json": scan(rel + " [search-only]", txt, EVERYWHERE)
         else: scan(rel, txt, {**EVERYWHERE, **VISIBLE_ONLY})
+    elif p.suffix == ".js":
+        n += 1; scan(rel, p.read_text(errors="ignore"), EVERYWHERE)
     elif p.name in ("llms.txt", "robots.txt", "sitemap.xml"):
         n += 1; scan(rel + " [search-only]", p.read_text(errors="ignore"), EVERYWHERE)
 for h in hits: print("FLAG", h)

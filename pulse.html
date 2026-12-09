@@ -65,8 +65,8 @@
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
 
     <link rel="stylesheet" href="css/style.css?v=20261207f" />
-    <link rel="stylesheet" href="css/pulse.css?v=20261207e" />
-    <link rel="stylesheet" href="css/pulse-sig.css" />
+    <link rel="stylesheet" href="css/pulse.css?v=20261208b" />
+    <link rel="stylesheet" href="css/pulse-sig.css?v=20261208b" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -429,9 +429,9 @@
 }
     </script>
       <link rel="stylesheet" href="css/portfolio.css?v=20261207e" />
-    <link rel="stylesheet" href="css/season.css?v=20261207c" />
-    <script src="js/season.js?v=20261207b"></script>
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio"></script>
+    <link rel="stylesheet" href="css/season.css?v=20261208b" />
+    <script src="js/season.js?v=20261208b"></script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
   </head>
   <body class="page-pulse">
     <!-- Paper texture background (matches index) -->
@@ -529,10 +529,11 @@
           <form class="lib-ask" id="lib-ask" role="search" autocomplete="off">
             <svg class="ask-mag" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
             <label class="sr-only" for="ask-input">Search the library: a topic, a word or a question</label>
-            <input id="ask-input" type="search" enterkeyhint="search" autocapitalize="off" spellcheck="false" placeholder="Search the books… try “rockets”" aria-describedby="ask-hint" aria-controls="lib-results" aria-keyshortcuts="/" />
+            <input id="ask-input" type="text" role="searchbox" inputmode="search" enterkeyhint="search" autocapitalize="off" spellcheck="false" placeholder="Search the books… try “rockets”" aria-describedby="ask-hint" aria-controls="lib-results" aria-keyshortcuts="/" />
             <button type="button" class="ask-clear" id="ask-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
             <kbd class="ask-kbd" aria-hidden="true">/</kbd>
           </form>
+          <button type="button" class="ask-cancel" id="ask-cancel">Cancel</button>
           <button type="button" class="saved-btn" id="saved-btn" aria-haspopup="dialog" aria-label="Saved pages"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span class="saved-lbl">Saved</span><span class="saved-count" id="saved-count" hidden>0</span></button>
         </div>
         <div class="lib-tabs" id="lib-tabs"></div>
@@ -632,7 +633,7 @@
         <p class="rd-keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> turn · <kbd>Z</kbd> zoom · <kbd>B</kbd> bookmark · <kbd>A</kbd> ask · <kbd>Esc</kbd> shelf</p>
       </div>
     </div>
-    <div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Zoomed page"><img id="zoom-img" alt="" /><span class="zoom-hint" aria-hidden="true">Tap to zoom in · Esc to close</span><button class="rd-btn zoom-x" id="zoom-x" aria-label="Close zoom">Close</button></div>
+    <div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Zoomed page"><img id="zoom-img" alt="" /><span class="zoom-hint" aria-hidden="true">Tap to zoom in<span class="zoom-esc"> · Esc to close</span></span><button class="rd-btn zoom-x" id="zoom-x" aria-label="Close zoom">Close</button></div>
     <div class="saved" id="saved" hidden>
       <div class="saved-panel" role="dialog" aria-modal="true" aria-labelledby="saved-h">
         <div class="saved-top"><h2 id="saved-h">Saved pages</h2><button type="button" class="rd-btn" id="saved-x" aria-label="Close Saved">Close</button></div>
@@ -660,33 +661,13 @@
       </div>
     </footer>
 
-    <!-- Hand-drawn arrow filter (shared across page) -->
-    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-      <defs>
-        <filter id="rough-arrow" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" />
-          <feDisplacementMap in="SourceGraphic" scale="1.2" />
-        </filter>
-        <filter id="rough-line" x="-2%" y="-15%" width="104%" height="130%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" />
-          <feDisplacementMap in="SourceGraphic" scale="1.6" />
-        </filter>
-        <!-- Pass H: slightly imperfect underline stroke for the active lens tab -->
-        <filter id="rough-underline" x="-4%" y="-40%" width="108%" height="180%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" />
-          <feDisplacementMap in="SourceGraphic" scale="1.5" />
-        </filter>
-      </defs>
-    </svg>
-
-    <script src="js/nav.js" defer></script>
+    <script src="js/nav.js?v=20261208b" defer></script>
     <script src="js/touches.js?v=20261207f" defer></script>
-    <script src="js/theme.js" defer></script>
-    <script src="js/reveal.js?v=20261207b" defer></script>
-    <script src="js/pulse-sig.js" defer></script>
+    <script src="js/theme.js?v=20261208b" defer></script>
+    <script src="js/pulse-sig.js?v=20261208b" defer></script>
     <script src="js/pulse-surround.js?v=20261207b" defer></script>
-    <script src="js/pulse.js?v=20261207d" defer></script>
+    <script src="js/pulse.js?v=20261208b" defer></script>
     <!-- Privacy-friendly analytics (Umami) — cookieless, deferred, no-op until configured. See README. -->
-    <script src="js/analytics.js?v=20261208a" defer></script>
+    <script src="js/analytics.js?v=20261208b" defer></script>
   </body>
 </html>

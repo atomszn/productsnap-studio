@@ -42,9 +42,16 @@ TPL = """<!doctype html>
 </script>
 </head><body><p><a href="../pulse.html#book/{id}/1">Open “{title}” on Pulse</a></p></body></html>
 """
+def trim_desc(text, limit=300):
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1].rsplit(" ", 1)[0].rstrip(".,;: ")
+    return cut + "\u2026"
+
 for b in lib["books"]:
     tag = b.get("tagline") or b["blurb"]
-    desc = (tag.rstrip(".") + ("" if tag.rstrip(".")[-1:] in "?!" else ".") + " " + " ".join(b.get("gist", [])))[:300]
+    raw_desc = tag.rstrip(".") + ("" if tag.rstrip(".")[-1:] in "?!" else ".") + " " + " ".join(b.get("gist", []))
+    desc = trim_desc(raw_desc, 300)
     with open(os.path.join(ROOT, "share", b["id"] + ".html"), "w") as f:
         f.write(TPL.format(title=html.escape(b["title"]), tag=html.escape(tag), desc=html.escape(desc), id=b["id"], base=base))
 print("wrote %d share pages" % len(lib["books"]))

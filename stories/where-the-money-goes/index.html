@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFDF7">
 <title>Where the Money Goes: Uber's fare, in 8 steps</title>
 <script>
   (function () {
@@ -30,15 +31,15 @@
   --coin:#E8B93C; --coinedge:#9C7410; --hd:62px;
 }
 :root[data-theme="dark"]{
-  --bg:#14181B; --card:#1D2327; --ink:#EDEAE1; --soft:#B7BEBA; --rule:#34403B; --frame:#8FA398;
-  --green:#5CC596; --greent:#1E4234; --red:#FF8F80; --redt:#43262A; --redt2:#391F23;
+  --bg:#14181B; --card:#1D2327; --ink:#EDEAE1; --soft:#C9D1CD; --rule:#34403B; --frame:#8FA398;
+  --green:#6BE0AD; --greent:#1E4234; --red:#FF8F80; --redt:#43262A; --redt2:#391F23;
   --sticky:#3F3A22; --soil:#2A2620; --glass:#1A2326;
   --bill:#2F5B46; --billedge:#8CC9A8; --restbill:#33403A; --restedge:#8A988F;
   --coin:#E8B93C; --coinedge:#F5D27A;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#14181B; --card:#1D2327; --ink:#EDEAE1; --soft:#B7BEBA; --rule:#34403B; --frame:#8FA398;
-  --green:#5CC596; --greent:#1E4234; --red:#FF8F80; --redt:#43262A; --redt2:#391F23;
+  --bg:#14181B; --card:#1D2327; --ink:#EDEAE1; --soft:#C9D1CD; --rule:#34403B; --frame:#8FA398;
+  --green:#6BE0AD; --greent:#1E4234; --red:#FF8F80; --redt:#43262A; --redt2:#391F23;
   --sticky:#3F3A22; --soil:#2A2620; --glass:#1A2326;
   --bill:#2F5B46; --billedge:#8CC9A8; --restbill:#33403A; --restedge:#8A988F;
   --coin:#E8B93C; --coinedge:#F5D27A;
@@ -84,7 +85,16 @@ a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .tag{font:700 16px/1.2 "Plex Mono",monospace;margin-right:2px}
 .srcrow{display:flex;gap:10px;align-items:flex-end;margin-top:4px}
 .src{flex:1;margin:0;font-size:16px;line-height:1.28;color:var(--soft)}
-.stamp{flex:none;width:36px;height:48px;border-radius:6px;border:1px solid var(--rule);object-fit:contain;background:#FFFDF7}
+.stamp{flex:none;width:36px;height:48px;border-radius:6px;border:1px solid var(--rule);object-fit:contain;background:var(--card)}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:2px solid var(--frame);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;flex:none}
+.theme-btn .ico-sun{display:none}
+[data-theme="dark"] .theme-btn .ico-moon{display:none}
+[data-theme="dark"] .theme-btn .ico-sun{display:block}
+.theme-btn:hover{background:var(--bg)}
+.theme-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.top-r{display:inline-flex;align-items:center;gap:8px}
+.end-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.end .backbtn{margin:0}
 
 /* scene pieces */
 .soil{left:-80px;right:-80px;background:var(--soil)}
@@ -149,7 +159,6 @@ a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .has-back .top{padding-top:env(safe-area-inset-top)}
 .has-back .top .row1{align-items:center;min-height:44px}
 .has-back .top .book{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.end .backbtn{margin:0 0 18px}
 
 /* desktop: scene left, caption right */
 @media (min-width:900px){
@@ -218,11 +227,11 @@ html.minimal .tail .say{margin:6px 0}
   :root .scene{padding:32px 0}
 }
 </style></noscript>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
 </head>
 <body>
 <header class="top">
-  <div class="row1"><a class="backbtn bk-top" href="../../pulse.html#book/where-the-money-goes/1" data-back><span aria-hidden="true">&larr;</span> Back to the book</a><span class="book">Where the Money Goes</span><span class="stepno" id="stepno" aria-live="polite"></span></div>
+  <div class="row1"><a class="backbtn bk-top" href="../../pulse.html#book/where-the-money-goes/1" data-back><span aria-hidden="true">&larr;</span> Back to the book</a><span class="book">Where the Money Goes</span><span class="top-r"><span class="stepno" id="stepno" aria-live="polite"></span><button type="button" class="theme-btn theme-toggle" id="story-theme" aria-label="Switch color theme"><svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button></span></div>
   <nav class="segs" aria-label="Progress"><a class="seg" href="#b1" aria-label="Go to step 1"><i></i></a><a class="seg" href="#b2" aria-label="Go to step 2"><i></i></a><a class="seg" href="#b3" aria-label="Go to step 3"><i></i></a><a class="seg" href="#b4" aria-label="Go to step 4"><i></i></a><a class="seg" href="#b5" aria-label="Go to step 5"><i></i></a><a class="seg" href="#b6" aria-label="Go to step 6"><i></i></a><a class="seg" href="#b7" aria-label="Go to step 7"><i></i></a><a class="seg" href="#b8" aria-label="Go to step 8"><i></i></a></nav>
 </header>
 <main id="story">
@@ -286,7 +295,7 @@ html.minimal .tail .say{margin:6px 0}
   <div class="scene"><div class="box">
 <div class="floor" style="top:340px"></div>
 <div class="stack" style="left:100px;width:160px;bottom:120px;height:calc(240px*var(--s1,1))"><span class="dollar">$</span></div>
-<div class="fly" style="left:104px;top:170px;--r:-14deg;opacity:calc(1 - var(--s1,1));transform:translate(calc((1 - var(--s1,1))*90px),calc((1 - var(--s1,1))*-10px)) rotate(calc(var(--r)*(1 - var(--s1,1))))"></div><div class="fly" style="left:140px;top:200px;--r:10deg;opacity:calc(1 - var(--s1,1));transform:translate(calc((1 - var(--s1,1))*100px),calc((1 - var(--s1,1))*--20px)) rotate(calc(var(--r)*(1 - var(--s1,1))))"></div><div class="fly" style="left:118px;top:230px;--r:-6deg;opacity:calc(1 - var(--s1,1));transform:translate(calc((1 - var(--s1,1))*70px),calc((1 - var(--s1,1))*--40px)) rotate(calc(var(--r)*(1 - var(--s1,1))))"></div>
+<div class="fly" style="left:104px;top:170px;--r:-14deg;opacity:calc(1 - var(--s1,1));transform:translate(calc((1 - var(--s1,1))*90px),calc((1 - var(--s1,1))*-10px)) rotate(calc(var(--r)*(1 - var(--s1,1))))"></div><div class="fly" style="left:140px;top:200px;--r:10deg;opacity:calc(1 - var(--s1,1));transform:translate(calc((1 - var(--s1,1))*100px),calc((1 - var(--s1,1))*-20px)) rotate(calc(var(--r)*(1 - var(--s1,1))))"></div><div class="fly" style="left:118px;top:230px;--r:-6deg;opacity:calc(1 - var(--s1,1));transform:translate(calc((1 - var(--s1,1))*70px),calc((1 - var(--s1,1))*-40px)) rotate(calc(var(--r)*(1 - var(--s1,1))))"></div>
 <div class="bigwrap" style="top:0;left:0;right:0;text-align:center"><div class="big num" data-count="193.5" data-step="1" data-pre="$" data-suf="B">$193.5B</div><div class="sub">gross bookings, 2025</div></div>
 <p class="note" style="left:0;right:0;top:354px;text-align:center"><b>Everything customers paid.</b><br>Your ride is in here somewhere.</p></div></div>
   <div class="cap">
@@ -506,14 +515,14 @@ html.minimal .tail .say{margin:6px 0}
    <h2>So where did the money go?</h2>
    <p class="lead">Of everything customers paid, Uber counted $52.0B as revenue and kept $5.6B as operating profit. <b>Our read:</b> when you see a profit, ask where it came from.</p>
    
-   <div class="srcrow"><p class="src">Sources: the Uber results and filings linked above; full list in sources.md. 26.9% is our math.</p><img class="stamp" src="assets/atom-stamp.webp" width="36" height="48" alt="Atom stamp"></div>
+   <div class="srcrow"><p class="src">Sources: the Uber results and filings linked above; full list on the book&rsquo;s end card. 26.9% is our math.</p><img class="stamp" src="assets/atom-stamp.webp" width="36" height="48" alt="Atom stamp"></div>
   </div>
  </div>
  </div>
- <div class="tail" aria-label="Caption continued for step 8"><h2 class="tt">So where did the money go?</h2><p class="lead tl">Of everything customers paid, Uber counted $52.0B as revenue and kept $5.6B as operating profit. <b>Our read:</b> when you see a profit, ask where it came from.</p><div class="srcrow"><p class="src">Sources: the Uber results and filings linked above; full list in sources.md. 26.9% is our math.</p><img class="stamp" src="assets/atom-stamp.webp" width="36" height="48" alt="Atom stamp"></div></div>
+ <div class="tail" aria-label="Caption continued for step 8"><h2 class="tt">So where did the money go?</h2><p class="lead tl">Of everything customers paid, Uber counted $52.0B as revenue and kept $5.6B as operating profit. <b>Our read:</b> when you see a profit, ask where it came from.</p><div class="srcrow"><p class="src">Sources: the Uber results and filings linked above; full list on the book&rsquo;s end card. 26.9% is our math.</p><img class="stamp" src="assets/atom-stamp.webp" width="36" height="48" alt="Atom stamp"></div></div>
 </section>
 </main>
-<footer class="end"><a class="backbtn bk-end" href="../../pulse.html#book/where-the-money-goes/1" data-back><span aria-hidden="true">&larr;</span> Back to the book</a><p>Money Talk 1 &middot; Where the Money Goes. Arlo and everything he says are made up.</p></footer>
+<footer class="end"><div class="end-links"><a class="backbtn bk-end" href="../../pulse.html#book/where-the-money-goes/1" data-back><span aria-hidden="true">&larr;</span> Back to the book</a><a class="backbtn" href="../../pulse.html#book/priced-before-profit/1">Next: Priced Before Profit <span aria-hidden="true">&rarr;</span></a></div><p>Money Talk 1 &middot; Where the Money Goes. Arlo and everything he says are made up.</p></footer>
 <script>(function () {
   'use strict';
   var root = document.documentElement;
@@ -559,19 +568,30 @@ html.minimal .tail .say{margin:6px 0}
     var s = secs[i];
     s.style.removeProperty('--p');
     for (var k = 1; k <= cfg[i].length; k++) s.style.removeProperty('--s' + k);
+    var counts = s.querySelectorAll('[data-count]');
+    for (var a = 0; a < counts.length; a++) {
+      var el = counts[a];
+      el.textContent = el.getAttribute('data-pre') + parseFloat(el.getAttribute('data-count')).toFixed(1) + el.getAttribute('data-suf');
+    }
+    var picks = s.querySelectorAll('[data-opts]');
+    for (var b = 0; b < picks.length; b++) {
+      var pe = picks[b], opts = JSON.parse(pe.getAttribute('data-opts'));
+      pe.textContent = opts[opts.length - 1];
+      if (pe.classList.contains('cnum')) pe.classList.remove('dim');
+    }
   }
   function progressOf(i) {
     var r = pins[i].getBoundingClientRect(), range = r.height - window.innerHeight;
     return clamp(range > 0 ? -r.top / range : 1);
   }
-  function chooseMode() {        // full caption -> compact caption -> scene only; text never shrinks, the scene never drops below 1x
+  function chooseMode() {        // full caption -> compact caption -> scene only; keep room for the 460px box
     root.classList.remove('compact'); root.classList.remove('minimal');
     if (isStatic() || window.innerWidth >= 900) return;
-    var caps = document.querySelectorAll('.cap'), hd = parseFloat(getComputedStyle(document.querySelector('.stick')).paddingTop) || 62, avail = window.innerHeight - hd;
+    var caps = document.querySelectorAll('.cap'), hd = parseFloat(getComputedStyle(document.querySelector('.stick')).paddingTop) || 74, avail = window.innerHeight - hd;
     function tallest() { var t = 0; for (var i = 0; i < caps.length; i++) t = Math.max(t, caps[i].offsetHeight); return t; }
-    if (avail - tallest() >= 420) return;
+    if (avail - tallest() >= 468) return;
     root.classList.add('compact');
-    if (avail - tallest() >= 420) return;
+    if (avail - tallest() >= 468) return;
     root.classList.remove('compact'); root.classList.add('minimal');
   }
   function fit() {
@@ -580,8 +600,8 @@ html.minimal .tail .say{margin:6px 0}
     for (var i = 0; i < scenes.length; i++) {
       var sc = scenes[i], box = sc.firstElementChild;
       if (isStatic()) { box.style.removeProperty('--k'); continue; }
-      var k = Math.min(sc.clientWidth / 360, sc.clientHeight / 460);
-      box.style.setProperty('--k', Math.max(1, Math.min(1.6, k)).toFixed(3));   // never below 1x: text must stay 16px+
+      var k = Math.min((sc.clientWidth - 8) / 360, (sc.clientHeight - 12) / 460);
+      box.style.setProperty('--k', Math.max(0.76, Math.min(1.6, k)).toFixed(3));
     }
   }
   function header() {
@@ -630,27 +650,62 @@ html.minimal .tail .say{margin:6px 0}
   window.addEventListener('resize', function () { fit(); req(); });
   if (mq) { if (mq.addEventListener) mq.addEventListener('change', modeChanged); else if (mq.addListener) mq.addListener(modeChanged); }
   modeChanged();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); req(); });
-  window.addEventListener('load', function () { fit(); settleAll(); header(); });
+  function jumpToBeat(hash) {
+    if (!hash || hash.charAt(0) !== '#') return false;
+    var t = document.getElementById(hash.slice(1));
+    if (!t || !t.classList.contains('beat')) return false;
+    if (isStatic()) {
+      var hd = parseFloat(getComputedStyle(document.querySelector('.top')).height) || 74;
+      window.scrollTo({ top: Math.max(0, t.offsetTop - hd - 8), behavior: 'auto' });
+    } else {
+      var pin = t.querySelector('.pin'), range = pin ? Math.max(0, pin.offsetHeight - window.innerHeight) : 0;
+      window.scrollTo({ top: t.offsetTop + Math.round(range * 0.96), behavior: 'auto' });
+    }
+    settleAll();
+    header();
+    return true;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); if (location.hash) jumpToBeat(location.hash); else req(); });
+  window.addEventListener('load', function () { fit(); if (!jumpToBeat(location.hash)) { settleAll(); header(); } });
+  window.addEventListener('hashchange', function () { jumpToBeat(location.hash); });
+  if (location.hash) requestAnimationFrame(function () { jumpToBeat(location.hash); });
+  for (var si = 0; si < segs.length; si++) segs[si].addEventListener('click', function (e) {
+    var href = this.getAttribute('href');
+    if (!jumpToBeat(href)) return;
+    e.preventDefault();
+    if (history.replaceState) history.replaceState(null, '', href);
+  });
 })();
 
-/* Progress segments and the back button: keep ONE history entry for the story, so browser Back leaves it in one step */
+/* Theme toggle and back button */
 (function () {
-  var segs = document.querySelectorAll('.segs a[href^="#"]');
-  for (var i = 0; i < segs.length; i++) segs[i].addEventListener('click', function (e) {
-    var t = document.getElementById(this.getAttribute('href').slice(1));
-    if (!t || !history.replaceState) return;
-    e.preventDefault(); t.scrollIntoView(); history.replaceState(null, '', this.getAttribute('href'));
-  });
   var backs = document.querySelectorAll('a[data-back]');
   for (var j = 0; j < backs.length; j++) backs[j].addEventListener('click', function (e) {
     try {
       var r = document.referrer && new URL(document.referrer), u = new URL(this.href);
-      if (r && r.origin === u.origin && r.pathname === u.pathname && history.length > 1) { e.preventDefault(); history.back(); }
+      var norm = function (p) { return p.replace(/\.html$/, '').replace(/\/$/, ''); };
+      if (r && r.origin === u.origin && norm(r.pathname) === norm(u.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
     } catch (x) {}
   });
+  var tb = document.getElementById('story-theme');
+  if (tb) {
+    var syncTheme = function () {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      tb.setAttribute('aria-pressed', String(dark));
+      tb.setAttribute('aria-label', dark ? 'Late Night Mode is on. Switch to day mode.' : 'Switch to Late Night Mode.');
+      var mc = document.querySelector('meta[name="theme-color"]');
+      if (mc) mc.setAttribute('content', dark ? '#14181B' : '#FFFDF7');
+    };
+    syncTheme();
+    tb.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('psnap-theme', next); } catch (e) {}
+      syncTheme();
+    });
+  }
 })();
 </script>
-<script src="../../js/analytics.js?v=20261208a" defer></script>
+<script src="../../js/analytics.js?v=20261208b" defer></script>
 </body>
 </html>

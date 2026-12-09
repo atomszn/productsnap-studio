@@ -134,6 +134,7 @@
     var on = false, raf = 0, last = 0, flakes = [], W = 0, H = 0, dpr = 1, visible = true, phone = false;
     var cv = document.createElement("canvas"); cv.className = "snow-canvas"; cv.setAttribute("aria-hidden", "true");
     var ctx = cv.getContext("2d");
+    var cachedClip = null, clipDirty = true;
 
     function pref() { try { return localStorage.getItem(KEY) !== "off"; } catch (e) { return true; } }
     function label() {
@@ -150,8 +151,11 @@
       var n = phone ? 30 : Math.min(48, Math.max(24, Math.round(W * H / 30000)));
       while (flakes.length < n) flakes.push(makeFlake(W, H, phone, true));
       flakes.length = n;
+      clipDirty = true;
     }
     function clipRect() {
+      if (!clipDirty && cachedClip) return cachedClip;
+      clipDirty = false;
       var lib = document.getElementById("lib") || host, r = lib.getBoundingClientRect(), top = r.top;
       var bar = document.getElementById("lib-bar");
       if (bar) {
@@ -159,23 +163,24 @@
         var b = bar.getBoundingClientRect();
         if (b.top <= navH + 2) top = Math.max(top, b.bottom);
       }
-      return { x: r.left, y: Math.max(0, top), w: r.width, h: Math.min(H, r.bottom) - Math.max(0, top) };
+      cachedClip = { x: r.left, y: Math.max(0, top), w: r.width, h: Math.min(H, r.bottom) - Math.max(0, top) };
+      return cachedClip;
     }
     function frame(ts) {
       raf = 0;
-      if (!on || document.hidden || document.body.classList.contains("reading") || document.body.classList.contains("searching")) { ctx.clearRect(0, 0, cv.width, cv.height); return; }
+      if (!on || !visible || document.hidden || document.body.classList.contains("reading") || document.body.classList.contains("searching")) { ctx.clearRect(0, 0, cv.width, cv.height); return; }
       var dt = Math.min(0.05, last ? (ts - last) / 1000 : 0.016); last = ts;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       var c = clipRect();
-      if (visible && c.h > 0) {
+      if (c.h > 0) {
         ctx.save(); ctx.beginPath(); ctx.rect(c.x, c.y, c.w, c.h); ctx.clip();
         drawFlakes(ctx, flakes, isDark(), dt, W, H, phone, false);
         ctx.restore();
       }
       raf = requestAnimationFrame(frame);
     }
-    function start() { if (!raf && on) { last = 0; raf = requestAnimationFrame(frame); } }
+    function start() { if (!raf && on && visible) { last = 0; raf = requestAnimationFrame(frame); } }
     function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, cv.width, cv.height); }
     function apply() {
       on = pref() && !(reduce && reduce.matches);
@@ -187,12 +192,14 @@
       try { localStorage.setItem(KEY, on ? "off" : "on"); } catch (e) {}
       apply();
     });
+    addEventListener("scroll", function () { clipDirty = true; }, { passive: true });
     addEventListener("resize", function () { if (on) size(); });
     document.addEventListener("visibilitychange", function () { if (!document.hidden) start(); });
     if (reduce && reduce.addEventListener) reduce.addEventListener("change", apply);
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }).observe(host);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; clipDirty = true; if (visible) start(); else stop(); }).observe(host);
+    if ("ResizeObserver" in window) { var ro = new ResizeObserver(function () { clipDirty = true; }); ro.observe(host); var libEl = document.getElementById("lib"); if (libEl && libEl !== host) ro.observe(libEl); }
     /* reader closes / search clears: body class changes, so wake the loop */
-    new MutationObserver(function () { start(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(function () { clipDirty = true; start(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     apply();
   }
 })();

@@ -301,43 +301,6 @@
       return;
     }
 
-    /* ---- PULSE engagement ------------------------------------- */
-    if (THIS_PAGE === "Pulse") {
-      // Expand/collapse a reasoning step in the Pulse Explorer. The real
-      // expandable elements are the explorer chain steps and the evidence
-      // chips / explore affordance — NOT the mobile nav toggle (also uses
-      // aria-expanded), which we explicitly skip.
-      var step = t.closest('.chain-step, .evidence-chip, .explore-signals');
-      if (step) {
-        // aria-expanded reflects state BEFORE this click toggles it.
-        var opening = step.getAttribute("aria-expanded") === "false";
-        track("pulse step", { action: opening ? "expand" : "collapse" });
-        return;
-      }
-      // Lens switch (the "thinking layer" tabs).
-      var lens = t.closest('[data-lens], .lens-tab');
-      if (lens) {
-        track("pulse lens", { lens: lens.getAttribute("data-lens") || "switch" });
-        return;
-      }
-      // Sources modal — visitor is checking the receipts.
-      if (t.closest('#px-sources-btn, [data-sources], .sources-btn')) {
-        track("pulse sources", { action: "open" });
-        return;
-      }
-      // Pick a category or a specific signal.
-      var cat = t.closest('[data-category]');
-      if (cat) {
-        track("pulse category", { category: cat.getAttribute("data-category") });
-        return;
-      }
-      var sig = t.closest('[data-signal]');
-      if (sig) {
-        track("pulse signal", { signal: sig.getAttribute("data-signal") });
-        return;
-      }
-    }
-
     /* ---- THEME toggle (Late Night Mode) ----------------------- */
     var themeBtn = t.closest('.theme-toggle');
     if (themeBtn) {
@@ -347,6 +310,12 @@
       return;
     }
   }, true); // capture phase: read aria state before page handlers flip it
+
+  /* ---- PULSE custom events (emitted cleanly by js/pulse.js) --- */
+  document.addEventListener("pulse:track", function (e) {
+    if (!e || !e.detail || !e.detail.name) return;
+    track(e.detail.name, e.detail.data || {});
+  });
 
   /* ----------------------------------------------------------------
      NOTES engagement — a quiet read-depth signal. Notes is mostly a

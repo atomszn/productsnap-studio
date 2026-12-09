@@ -4670,6 +4670,14 @@
     "ai-moats": {
       "to": null,
       "was": "AI Moats"
+    },
+    "stablecoin-economics": {
+      "was": "Stablecoin Economics",
+      "to": "stablecoins"
+    },
+    "stablecoin-rails": {
+      "was": "Stablecoin Rails",
+      "to": "stablecoins"
     }
   }
 }
