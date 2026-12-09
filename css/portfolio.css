@@ -582,4 +582,24 @@ body.reading .ps-totop{display:none}
   .demo-tt-btn,.demo-ps-card,.demo-spine,.demo-fm-chip,.demo-rib-btn,.demo-rib-swap,.pf-books a.is-peeking{transition:none}
   .demo-ps-card.is-flipping{transform:none}
   .demo-tt-btn:active,.demo-ps-card:active,.demo-fm-chip:active,.demo-rib-btn:active,.demo-rib-swap:active,.pj:active,.ask-sugs button:active,.ask-go:active{transform:none!important}
+  .pf-wi-caret{animation:none;opacity:0}
+}
+
+/* ---------- Homepage hero clickable "What if…" typewriter-wipe reel ---------- */
+.pf-whatif{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-height:42px;font:500 clamp(15.5px,1.5vw,18px)/1.35 var(--body);color:var(--ink-soft)}
+.pf-wi-k{flex:none;font:700 .74rem/1 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--teal);padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--teal) 11%,var(--card));border:1px solid color-mix(in srgb,var(--teal) 28%,transparent)}
+:root[data-theme="dark"] .pf-wi-k{color:#66d6c6;background:color-mix(in srgb,#66d6c6 12%,var(--card));border-color:color-mix(in srgb,#66d6c6 30%,transparent)}
+.pf-wi-link{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);font:600 clamp(16px,1.55vw,18.5px)/1.3 var(--serif);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--teal) 60%,transparent);text-decoration-thickness:2px;text-underline-offset:4px;max-width:100%}
+.pf-wi-link:hover,.pf-wi-link:focus-visible{color:var(--teal);text-decoration-color:currentColor}
+:root[data-theme="dark"] .pf-wi-link:hover,:root[data-theme="dark"] .pf-wi-link:focus-visible{color:#66d6c6}
+.pf-wi-link:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+.pf-wi-t{display:inline}
+.pf-wi-caret{display:inline-block;width:2px;height:1.08em;margin-left:2px;background:var(--teal);vertical-align:-.12em;border-radius:1px;animation:wi-blink 1s steps(1) infinite}
+:root[data-theme="dark"] .pf-wi-caret{background:#66d6c6}
+.pf-wi-link.is-moving .pf-wi-caret{animation:none;opacity:1}
+@keyframes wi-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (max-width:520px){
+  .pf-whatif{flex-wrap:nowrap;min-height:44px;gap:6px}
+  .pf-wi-k{padding:4px 7px;font-size:.7rem}
+  .pf-wi-link{font-size:clamp(13.8px,3.85vw,15.5px);white-space:nowrap;min-width:0}
 }

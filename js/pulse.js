@@ -804,6 +804,48 @@
     var i = 0, inp = $("ask-input");
     setInterval(function () { if (document.activeElement === inp || inp.value || document.hidden) return; i = (i + 1) % HINTS.length; inp.placeholder = "Search " + lib.books.length + " books\u2026 " + HINTS[i]; }, 3200);
   }
+  function initPulseReel() {
+    var link = $("pulse-reel"), txt = $("pulse-reel-t");
+    if (!link || !txt) return;
+    var items = [
+      { t: "where your Uber fare goes.", id: "where-the-money-goes" },
+      { t: "how Starlink reaches space.", id: "how-starlink-works" },
+      { t: "why mortgages jump when the Fed cuts.", id: "mortgage-rates" },
+      { t: "how AI compute eats power.", id: "ai-compute" },
+      { t: "why Coke & Palantir share a price tag.", id: "same-price-different-story" }
+    ];
+    link.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      openBook(link.getAttribute("href"))(e);
+    });
+    if (reduce()) return;
+    var i = 0, n = items[0].t.length, phase = "hold", paused = false;
+    var sync = function (k) {
+      link.setAttribute("href", "#book/" + items[k].id + "/1");
+      link.setAttribute("aria-label", "Open book: " + items[k].t);
+    };
+    function tick() {
+      if (paused || document.hidden || cur || document.body.classList.contains("reading") || document.body.classList.contains("searching") || $("lib-hero").hidden) {
+        setTimeout(tick, 400); return;
+      }
+      var curTxt = items[i].t;
+      if (phase === "hold") { phase = "wipe"; link.classList.add("is-moving"); setTimeout(tick, 18); }
+      else if (phase === "wipe") {
+        n--; txt.textContent = curTxt.slice(0, Math.max(0, n));
+        if (n > 0) setTimeout(tick, 18);
+        else { i = (i + 1) % items.length; sync(i); phase = "type"; setTimeout(tick, 240); }
+      } else {
+        n++; txt.textContent = curTxt.slice(0, n);
+        if (n < curTxt.length) setTimeout(tick, 34);
+        else { phase = "hold"; link.classList.remove("is-moving"); setTimeout(tick, 2550); }
+      }
+    }
+    link.addEventListener("mouseenter", function () { paused = true; });
+    link.addEventListener("mouseleave", function () { paused = false; });
+    link.addEventListener("focus", function () { paused = true; });
+    link.addEventListener("blur", function () { paused = false; });
+    setTimeout(tick, 2200);
+  }
 
   /* ---------- delight: page-turn sound (off by default) + haptics ---------- */
   var actx = null;
@@ -1856,7 +1898,7 @@
       TOPICS = d.topics || []; TOPICS.forEach(function (t) { TOP[t.name] = t; });
       lib = { books: d.books.filter(function (b) { if (TOP[b.topic]) return true; console.error("Pulse: \u201c" + b.id + "\u201d is on an unknown shelf (" + b.topic + "), so it is not shown"); return false; }),
         path: d.path || [], popular: d.popular || [], questions: d.questions || [], updated: d.updated };
-      wire(); wireTips(); wireKbdDismiss(); savedBadge(); heroMeta(); rotateHints();
+      wire(); wireTips(); wireKbdDismiss(); savedBadge(); heroMeta(); rotateHints(); initPulseReel();
       // on Pulse, the site nav scrolls naturally so .lib-bar pins cleanly at top:0 (reclaiming 60px on phones)
       document.documentElement.style.setProperty("--nav-h", "0px");
       var s = location.hash.match(/^#shelf\/([a-z0-9-]+)/); libSlug = s && TOPICS.some(function (t) { return t.slug === s[1]; }) ? s[1] : "";

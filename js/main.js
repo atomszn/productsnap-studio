@@ -303,10 +303,64 @@
       });
   }
 
+  /* ---------- Homepage Hero: clickable "What if…" typewriter-wipe reel ---------- */
+  function initWhatIfReel() {
+    const link = document.getElementById("pf-whatif-link");
+    const txt = document.getElementById("pf-whatif-t");
+    if (!link || !txt) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const items = [
+      { t: "a market check took 5 seconds?", href: "#idea-ticker-terminal", name: "Ticker Terminal" },
+      { t: "big tech fit in a picture book?", href: "#idea-pulse", name: "Pulse" },
+      { t: "PM skill trained like a rep?", href: "#idea-productsnap", name: "ProductSnap" },
+      { t: "movie night took one answer?", href: "#idea-flickmango", name: "FlickMango" },
+      { t: "7th-grade math had no timers?", href: "#idea-runitback", name: "Run It Back" },
+    ];
+    let idx = 0, chars = items[0].t.length, phase = "hold", paused = false, timer = 0;
+    const setItem = (i) => {
+      link.setAttribute("href", items[i].href);
+      link.setAttribute("aria-label", "Jump to " + items[i].name + ": What if " + items[i].t);
+    };
+    const tick = () => {
+      if (paused || document.hidden) { timer = setTimeout(tick, 350); return; }
+      const cur = items[idx].t;
+      if (phase === "hold") {
+        phase = "wipe";
+        link.classList.add("is-moving");
+        timer = setTimeout(tick, 18);
+      } else if (phase === "wipe") {
+        chars--;
+        txt.textContent = cur.slice(0, Math.max(0, chars));
+        if (chars > 0) { timer = setTimeout(tick, 18); }
+        else {
+          idx = (idx + 1) % items.length;
+          setItem(idx);
+          phase = "type";
+          timer = setTimeout(tick, 240);
+        }
+      } else {
+        chars++;
+        txt.textContent = cur.slice(0, chars);
+        if (chars < cur.length) { timer = setTimeout(tick, 34); }
+        else {
+          phase = "hold";
+          link.classList.remove("is-moving");
+          timer = setTimeout(tick, 2450);
+        }
+      }
+    };
+    link.addEventListener("mouseenter", () => { paused = true; });
+    link.addEventListener("mouseleave", () => { paused = false; });
+    link.addEventListener("focus", () => { paused = true; });
+    link.addEventListener("blur", () => { paused = false; });
+    timer = setTimeout(tick, 2100);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initExplorer();
     initSticky();
     initSmoothScroll();
     initHomePulse();
+    initWhatIfReel();
   });
 })();
