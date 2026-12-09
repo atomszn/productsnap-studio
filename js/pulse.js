@@ -896,6 +896,8 @@
       var rc = el("div", "recap"); rc.appendChild(el("p", "rc-k", "In short"));
       var rl = el("ul", "rc-list"); b.recap.forEach(function (x) { rl.appendChild(el("li", null, x)); }); rc.appendChild(rl); d.appendChild(rc);
     }
+    var fy = feynmanNode(b); if (fy) d.appendChild(fy);
+    var pw = playWidgetNode(b, "end"); if (pw) d.appendChild(pw);
     var sh = booksOf(b.topic), rd = sh.filter(isDone).length, sp = el("div", "end-prog");
     sp.appendChild(el("span", "ep-t", TOP[b.topic].name + " shelf: " + rd + " of " + sh.length + " read"));
     var eb = el("span", "ep-bar"); eb.setAttribute("aria-hidden", "true"); var ef = el("i"); ef.style.width = Math.round(rd / sh.length * 100) + "%"; eb.appendChild(ef); sp.appendChild(eb);
@@ -1117,6 +1119,7 @@
     if (first) {
       emitPulse("pulse book open", { book: b.id, topic: b.topic });
       askReset(); if (!$("rd-askp").hidden) { $("rd-askp").hidden = true; $("rd-ask").setAttribute("aria-expanded", "false"); }
+      loadPed().then(function () { if (cur === b) hydratePed(b); }, function () {});
       opens[id] = (opens[id] || 0) + 1; ls(LS.opens, opens);
       var bk = $("book"); bk.classList.remove("opening"); void bk.offsetWidth;
       /* the shelf's signature: plays once per shelf topic per session so book #1 feels magical (~1s) and subsequent books open fast (~0.34s). */
@@ -1260,10 +1263,241 @@
     });
     return out;
   }
-  function grokHref(q) { return "https://grok.com/?q=" + encodeURIComponent(q + " Answer in 1-2 short bullets."); }
-  function grokLink(q) { // small outside link under every answer, so a half-answer is never a dead end
-    var a = el("a", "askp-from askp-grok2", "Ask Grok about this ↗"); a.target = "_blank"; a.rel = "noopener noreferrer"; a.href = grokHref(q);
-    $("askp-out").appendChild(a);
+  /* ---------- Step 3 pedagogy: everyday Words, Explain-it-back Feynman card, & 1-thumb number sliders ---------- */
+  var PED = null, pedLoading = null, pedFailed = false, askTab = "words";
+  function loadPed() {
+    if (PED) return Promise.resolve(PED);
+    pedFailed = false;
+    if (!pedLoading) pedLoading = fetch("data/pedagogy.json?v=20261208e", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { PED = d.books || d; pedFailed = false; return PED; })
+      .catch(function (e) { pedLoading = null; pedFailed = true; throw e; });
+    return pedLoading;
+  }
+  function pedOf(b) { return b && PED && PED[b.id] ? PED[b.id] : null; }
+  function moneyFmt(n, dec) {
+    if (dec) return "$" + n.toFixed(2);
+    return "$" + Math.round(n).toLocaleString("en-US");
+  }
+  function playWidgetNode(b, suffix) {
+    var pd = pedOf(b), w = pd && pd.widget; if (!w) return null;
+    var box = el("div", "play-box"); box.dataset.widget = w.type;
+    box.appendChild(el("p", "play-k", "Play with the numbers"));
+    box.appendChild(el("p", "play-h", w.title));
+    if (w.sub) box.appendChild(el("p", "play-sub", w.sub));
+    var rid = "play-rng-" + b.id + "-" + suffix;
+    var row = el("div", "play-row");
+    var lbl = el("label", "play-lbl"); lbl.setAttribute("for", rid);
+    var val = el("output", "play-val"); val.setAttribute("for", rid);
+    var rng = el("input", "play-rng"); rng.type = "range"; rng.id = rid;
+    row.appendChild(lbl); row.appendChild(val); box.appendChild(row);
+    box.appendChild(rng);
+    var out = el("div", "play-out"); out.setAttribute("aria-live", "polite"); box.appendChild(out);
+    var note = el("p", "play-note"); box.appendChild(note);
+
+    var render = null;
+    if (w.type === "ride-split") {
+      lbl.textContent = "Your ride fare";
+      rng.min = "10"; rng.max = "100"; rng.step = "5"; rng.value = "25";
+      note.textContent = "Built from Uber\u2019s 2025 ratios ($52.0B revenue, $5.6B operating profit on $193.5B bookings).";
+      render = function () {
+        var fare = +rng.value;
+        var revR = 52.0 / 193.5, opR = 5.6 / 193.5, drvR = 1 - revR;
+        var drv = Math.round(fare * drvR * 100) / 100;
+        var prof = Math.round(fare * opR * 100) / 100;
+        var cost = Math.round((fare - drv - prof) * 100) / 100;
+        val.textContent = "$" + fare;
+        out.innerHTML = "";
+        var bar = el("div", "play-bar"); bar.setAttribute("aria-hidden", "true");
+        var profPct = Math.max(4, +(opR * 100).toFixed(1));
+        var drvPct = +(drvR * 100).toFixed(1);
+        var costPct = +(100 - drvPct - profPct).toFixed(1);
+        var s1 = el("i", "pb-drv"); s1.style.width = drvPct + "%";
+        var s2 = el("i", "pb-cost"); s2.style.width = costPct + "%";
+        var s3 = el("i", "pb-prof"); s3.style.width = profPct + "%";
+        bar.appendChild(s1); bar.appendChild(s2); bar.appendChild(s3); out.appendChild(bar);
+        var st = el("div", "play-stats");
+        [
+          ["Drivers & partners", moneyFmt(drv, true), "73.1%", "pb-drv"],
+          ["Uber\u2019s costs", moneyFmt(cost, true), "24.0%", "pb-cost"],
+          ["Uber keeps", moneyFmt(prof, true), "2.9%", "pb-prof"]
+        ].forEach(function (x) {
+          var c = el("div", "play-stat");
+          var h = el("span", "ps-k"); var dot = el("i", "ps-dot " + x[3]); dot.setAttribute("aria-hidden", "true"); h.appendChild(dot); h.appendChild(document.createTextNode(x[0]));
+          c.appendChild(h); c.appendChild(el("b", "ps-v", x[1])); c.appendChild(el("span", "ps-s", x[2])); st.appendChild(c);
+        });
+        out.appendChild(st);
+      };
+    } else if (w.type === "pe-compare") {
+      lbl.textContent = "Palantir yearly profit growth";
+      rng.min = "0"; rng.max = "50"; rng.step = "5"; rng.value = "20";
+      note.textContent = "Illustrative math assuming a flat share price; Nov 27, 2026 P/E (Coca-Cola \u224829\u00d7, Palantir \u2248121\u00d7).";
+      render = function () {
+        var g = +rng.value, pe3 = 121 / Math.pow(1 + g / 100, 3);
+        var catchYrs = g > 0 ? Math.ceil(Math.log(121 / 29) / Math.log(1 + g / 100)) + " yrs" : "Never at 0%";
+        val.textContent = g + "% / yr";
+        out.innerHTML = "";
+        var bars = el("div", "play-bars");
+        [
+          ["Coca-Cola today", 29, Math.round(29 / 121 * 100), "pb-drv"],
+          ["Palantir in 3 yrs", Math.round(pe3), Math.min(100, Math.round(pe3 / 121 * 100)), "pb-prof"]
+        ].forEach(function (x) {
+          var br = el("div", "pbar-row");
+          var bh = el("div", "pbar-top"); bh.appendChild(el("span", null, x[0])); bh.appendChild(el("b", null, "\u2248" + x[1] + "\u00d7 P/E"));
+          var tr = el("div", "pbar-tr"); tr.setAttribute("aria-hidden", "true"); var fl = el("i", x[3]); fl.style.width = Math.max(8, x[2]) + "%"; tr.appendChild(fl);
+          br.appendChild(bh); br.appendChild(tr); bars.appendChild(br);
+        });
+        out.appendChild(bars);
+        var st = el("div", "play-stats play-stats-2");
+        [["Palantir P/E in 3 yrs", "\u2248" + Math.round(pe3) + "\u00d7", g === 0 ? "unchanged from \u2248121\u00d7" : "down from \u2248121\u00d7"], ["Time to match Coke (29\u00d7)", catchYrs, "if share price stays flat"]].forEach(function (x) {
+          var c = el("div", "play-stat"); c.appendChild(el("span", "ps-k", x[0])); c.appendChild(el("b", "ps-v", x[1])); c.appendChild(el("span", "ps-s", x[2])); st.appendChild(c);
+        });
+        out.appendChild(st);
+      };
+    } else if (w.type === "grocery-cart") {
+      lbl.textContent = "Year of Sam\u2019s shop";
+      rng.min = "2000"; rng.max = "2026"; rng.step = "1"; rng.value = "2026";
+      note.textContent = "Anchored to Sam\u2019s $100 cart in early 2021 (\u2248$128 in Oct 2026; roughly 2\u00d7 since 2000).";
+      var pts = [[2000,64],[2005,73],[2010,81],[2015,89],[2020,98],[2021,100],[2022,111],[2023,116],[2024,120],[2025,124],[2026,128]];
+      var cartAt = function (yr) {
+        for (var k = 0; k < pts.length - 1; k++) {
+          if (yr >= pts[k][0] && yr <= pts[k + 1][0]) {
+            var t = (yr - pts[k][0]) / (pts[k + 1][0] - pts[k][0]);
+            return Math.round(pts[k][1] + t * (pts[k + 1][1] - pts[k][1]));
+          }
+        }
+        return 128;
+      };
+      render = function () {
+        var yr = +rng.value, cost = cartAt(yr), buys = Math.round(100 / cost * 100), delta = cost - 100;
+        val.textContent = String(yr);
+        out.innerHTML = "";
+        var tr = el("div", "pbar-tr"); tr.setAttribute("aria-hidden", "true");
+        var fl = el("i", "pb-prof"); fl.style.width = Math.min(100, Math.round(cost / 128 * 100)) + "%"; tr.appendChild(fl);
+        out.appendChild(tr);
+        var st = el("div", "play-stats play-stats-2");
+        [["Same cart receipt", "$" + cost, yr === 2021 ? "early 2021 baseline" : (delta >= 0 ? "+" + delta + "% vs 2021" : "\u2212" + Math.abs(delta) + "% vs 2021")], ["What $100 buys", buys + "%", "of the 2021 cart"]].forEach(function (x) {
+          var c = el("div", "play-stat"); c.appendChild(el("span", "ps-k", x[0])); c.appendChild(el("b", "ps-v", x[1])); c.appendChild(el("span", "ps-s", x[2])); st.appendChild(c);
+        });
+        out.appendChild(st);
+      };
+    } else if (w.type === "mortgage-slider") {
+      lbl.textContent = "30-year fixed rate";
+      rng.min = "3.0"; rng.max = "8.5"; rng.step = "0.1"; rng.value = "7.3";
+      note.textContent = "Diego\u2019s $300,000 30-year fixed loan (principal & interest only).";
+      var pmtOf = function (rate) { var r = (rate / 100) / 12, n = 360; return 300000 * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1); };
+      var basePmt = pmtOf(6.2);
+      render = function () {
+        var rate = +rng.value, pmt = pmtOf(rate), totInt = pmt * 360 - 300000, diff = Math.round(pmt - basePmt);
+        val.textContent = rate.toFixed(1) + "%";
+        out.innerHTML = "";
+        var st = el("div", "play-stats");
+        [
+          ["Monthly bill", moneyFmt(pmt, false), "per month (P&I)"],
+          ["30-yr interest", "$" + Math.round(totInt / 1000) + "k", "on top of $300k"],
+          ["vs 6.2% rate", diff === 0 ? "$0" : (diff > 0 ? "+" : "\u2212") + "$" + Math.abs(diff), diff === 0 ? "same as a year ago" : (diff > 0 ? "/mo more" : "/mo less")]
+        ].forEach(function (x) {
+          var c = el("div", "play-stat"); c.appendChild(el("span", "ps-k", x[0])); c.appendChild(el("b", "ps-v", x[1])); c.appendChild(el("span", "ps-s", x[2])); st.appendChild(c);
+        });
+        out.appendChild(st);
+      };
+    }
+    if (!render) return null;
+    var tracked = false;
+    rng.addEventListener("input", function () { render(); if (!tracked) { tracked = true; emitPulse("pulse widget", { book: b.id, widget: w.type }); } });
+    render();
+    return box;
+  }
+  function feynmanNode(b) {
+    var pd = pedOf(b), fy = pd && pd.feynman; if (!fy) return null;
+    var box = el("div", "feyn");
+    box.appendChild(el("p", "feyn-k", "Explain it back"));
+    box.appendChild(el("p", "feyn-q", fy.q));
+    var bar = el("div", "feyn-bar");
+    var btn = el("button", "rd-btn feyn-btn", "Reveal plain answer"); btn.type = "button"; btn.setAttribute("aria-expanded", "false");
+    bar.appendChild(btn); box.appendChild(bar);
+    var ans = el("div", "feyn-ans"); ans.hidden = true;
+    ans.appendChild(el("p", "feyn-a", fy.a));
+    var cp = el("button", "linkbtn feyn-copy", "Copy Q&A to share"); cp.type = "button";
+    cp.onclick = function () {
+      var base = location.href.replace(/[#?].*$/, "").replace(/pulse(\.html)?$/, "");
+      var txt = fy.q + "\n\n" + fy.a + "\n\u2014 " + b.title + " (Pulse): " + base + "share/" + b.id + ".html";
+      var done = function () { toast("Copied \u2014 ready to text a friend", 1800); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt) ? done() : toast(txt); });
+      else fallbackCopy(txt) ? done() : toast(txt);
+    };
+    ans.appendChild(cp); box.appendChild(ans);
+    var seen = false;
+    btn.onclick = function () {
+      var open = ans.hidden; ans.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Hide answer" : "Reveal plain answer";
+      if (open && !seen) { seen = true; emitPulse("pulse feynman", { book: b.id }); }
+      requestAnimationFrame(refreshMore);
+    };
+    return box;
+  }
+  function renderWordsPane(b) {
+    var host = $("askp-pane-words"), tab = $("askp-tab-words"); if (!host || !tab) return;
+    host.innerHTML = "";
+    var pd = pedOf(b), list = pd && pd.words;
+    tab.textContent = list && list.length ? "Words (" + list.length + ")" : "Words";
+    if (!list || !list.length) {
+      var msg = PED ? "No glossary cards for this book yet \u2014 switch to Ask this book to search every page."
+        : pedFailed ? "Plain-English words didn\u2019t load. Check your connection or switch to Ask this book."
+        : "Loading plain-English words\u2026";
+      host.appendChild(el("p", "askp-miss", msg));
+      return;
+    }
+    var ul = el("ul", "wd-list");
+    list.forEach(function (w) {
+      var li = el("li", "wd-card");
+      li.appendChild(el("span", "wd-t", w.t));
+      li.appendChild(el("p", "wd-a", w.a));
+      ul.appendChild(li);
+    });
+    host.appendChild(ul);
+  }
+  function renderPlayPane(b) {
+    var host = $("askp-pane-play"), tab = $("askp-tab-play"); if (!host || !tab) return;
+    host.innerHTML = "";
+    var pw = playWidgetNode(b, "askp");
+    tab.hidden = !pw;
+    if (pw) host.appendChild(pw);
+    else if (askTab === "play") setAskTab("words");
+  }
+  function setAskTab(next, opts) {
+    if (next === "play" && $("askp-tab-play") && $("askp-tab-play").hidden) next = "words";
+    askTab = next;
+    [["words", "askp-tab-words", "askp-pane-words"], ["ask", "askp-tab-ask", "askp-pane-ask"], ["play", "askp-tab-play", "askp-pane-play"]].forEach(function (x) {
+      var tb = $(x[1]), pn = $(x[2]); if (!tb || !pn) return;
+      var on = x[0] === next;
+      tb.setAttribute("aria-selected", String(on));
+      tb.tabIndex = on ? 0 : -1;
+      pn.hidden = !on;
+    });
+    if (opts && opts.focusInput && next === "ask" && !$("rd-askp").hidden && !touch && window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+      setTimeout(function () { $("askp-in").focus({ preventScroll: true }); }, 30);
+    }
+  }
+  function hydratePed(b) {
+    renderWordsPane(b);
+    renderPlayPane(b);
+    var endPg = document.querySelector("#page .pg-end");
+    if (endPg && cur === b) {
+      var anchor = endPg.querySelector(".recap") || endPg.querySelector(".g-kicker");
+      if (anchor && !endPg.querySelector(".feyn")) {
+        var fy = feynmanNode(b);
+        if (fy) { anchor.insertAdjacentElement("afterend", fy); anchor = fy; }
+      } else if (endPg.querySelector(".feyn")) {
+        anchor = endPg.querySelector(".feyn");
+      }
+      if (anchor && !endPg.querySelector(".play-box")) {
+        var pw = playWidgetNode(b, "end");
+        if (pw) anchor.insertAdjacentElement("afterend", pw);
+      }
+      requestAnimationFrame(refreshMore);
+    }
   }
   function askLib(hits) {
     var o = $("askp-out"); o.innerHTML = "";
@@ -1278,14 +1512,13 @@
     });
     o.appendChild(ul);
   }
-  /* nothing in the library: say so plainly and offer an outside link (never an invented answer) */
-  function askOutside(q) {
+  /* nothing in the library: say so plainly and point back to plain-English words (never an invented answer or external detour) */
+  function askOutside() {
     var o = $("askp-out"); o.innerHTML = "";
-    o.appendChild(el("p", "askp-miss", "Nothing in the library answers that yet, and I won’t guess."));
-    var a = el("a", "rd-btn askp-grok", "Ask Grok about this ↗"); a.target = "_blank"; a.rel = "noopener noreferrer";
-    a.href = grokHref(q);
-    o.appendChild(a);
-    o.appendChild(el("p", "askp-src", "Opens grok.com in a new tab. That is an outside site, not part of this library."));
+    o.appendChild(el("p", "askp-miss", "Nothing in the library answers that yet, and I won\u2019t guess."));
+    var b = el("button", "rd-btn askp-trywd", "See plain-English words for this book");
+    b.type = "button"; b.onclick = function () { setAskTab("words"); };
+    o.appendChild(b);
   }
   function askPage(q) {
     q = (q || "").trim(); if (!q || !cur) return;
@@ -1300,10 +1533,10 @@
       var need = qs.filter(function (q) { return q.w === 2; }).length > 1 ? 4 : 2;
       var hit = best.filter(function (c) { return c.s >= Math.min(need, best.length ? best[0].s : need); }).slice(0, 3);
       var onPage = hit.length && (i === 0 || hit.some(function (c) { return !c.g; }));
-      if (onPage) { askRender("From this page:", hit, ""); grokLink(q); return; }
+      if (onPage) { askRender("From this page:", hit, ""); return; }
       var lh = libHits(qs);
-      if (lh.length) { askLib(lh); grokLink(q); return; }
-      askOutside(q);
+      if (lh.length) { askLib(lh); return; }
+      askOutside();
     }).catch(function () { askRender("", [], "", "The page text didn’t load. Check your connection and try again."); });
   }
   function explainSimply() {
@@ -1320,8 +1553,18 @@
   function toggleAsk(on) {
     var p = $("rd-askp"); on = on == null ? p.hidden : on;
     p.hidden = !on; $("rd-ask").setAttribute("aria-expanded", String(on));
-    if (on) { loadText().catch(function () {}); askReset(); if (!touch && window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches) setTimeout(function () { $("askp-in").focus({ preventScroll: true }); }, 30); } // touch: never raise the keyboard until the reader taps the box
-    else $("rd-ask").focus({ preventScroll: true });
+    if (on) {
+      var b = cur;
+      loadText().catch(function () {});
+      askReset();
+      if (b) {
+        renderWordsPane(b);
+        renderPlayPane(b);
+        setAskTab("words");
+        if (kbdNav && $("askp-tab-words")) setTimeout(function () { if (!$("rd-askp").hidden) $("askp-tab-words").focus({ preventScroll: true }); }, 20);
+        loadPed().then(function () { if (cur === b && !$("rd-askp").hidden) { renderWordsPane(b); renderPlayPane(b); } }, function () { if (cur === b && !$("rd-askp").hidden) renderWordsPane(b); });
+      }
+    } else $("rd-ask").focus({ preventScroll: true });
   }
   var zoomFrom = null, askBlurAt = 0;
   function zoom(p, b) {
@@ -1409,6 +1652,19 @@
     $("rd-share").onclick = function () { if (turning) finishTurn(); share(); };
     $("rd-ask").onclick = function () { toggleAsk(); };
     $("askp-x").onclick = function () { toggleAsk(false); };
+    [["askp-tab-words", "words"], ["askp-tab-ask", "ask"], ["askp-tab-play", "play"]].forEach(function (x) {
+      var b = $(x[0]); if (b) b.onclick = function () { setAskTab(x[1], { focusInput: x[1] === "ask" }); };
+    });
+    if ($("askp-tabs")) $("askp-tabs").addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+      var vis = [].slice.call($("askp-tabs").querySelectorAll(".askp-tab")).filter(function (t) { return !t.hidden; });
+      var i = vis.indexOf(document.activeElement); if (i < 0) return;
+      e.preventDefault(); e.stopPropagation();
+      var ni = e.key === "Home" ? 0 : e.key === "End" ? vis.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + vis.length) % vis.length;
+      var idMap = { "askp-tab-words": "words", "askp-tab-ask": "ask", "askp-tab-play": "play" };
+      setAskTab(idMap[vis[ni].id] || "words", { focusInput: false });
+      vis[ni].focus();
+    });
     $("askp-form").onsubmit = function (e) { e.preventDefault(); askPage($("askp-in").value); dismissKbd($("askp-in")); };
     /* phones: tapping Ask (or Explain simply) blurs the box first, the keyboard drops, the sheet slides down and the click
        used to land on the page image underneath (full-page zoom, question never asked). Keep focus on pointerdown so the
@@ -1455,12 +1711,13 @@
           if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
         return;
       }
-      if (cur && e.key === "Tab" && $("zoom").hidden) { // keep focus inside the reader (including summary & Ask input)
-        var f = [].slice.call($("reader").querySelectorAll("button:not([disabled]),a[href],summary,input:not([disabled])")).filter(function (x) { return x.offsetParent; });
+      if (cur && e.key === "Tab" && $("zoom").hidden) { // keep focus inside the reader (including summary, Ask input & sliders)
+        var f = [].slice.call($("reader").querySelectorAll('button:not([disabled]):not([tabindex="-1"]),a[href]:not([tabindex="-1"]),summary,input:not([disabled]):not([tabindex="-1"])')).filter(function (x) { return x.offsetParent; });
         if (!f.length) return; var a = f[0], z = f[f.length - 1];
         if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
         return;
       }
+      if (cur && e.key === "Escape" && $("zoom").hidden) { e.preventDefault(); if (!$("rd-askp").hidden) toggleAsk(false); else close(); return; }
       if (!cur && e.key === "Escape" && document.body.classList.contains("searching")) {
         e.preventDefault(); clearQuery(); closeSearch(); blurSearch(); return;
       }
@@ -1483,6 +1740,7 @@
     var sx = null, sy = null, sEl = null, sTop = 0, sAbort = false;
     $("rd-stage").addEventListener("touchstart", function (e) {
       if (e.touches.length > 1) { sx = null; sAbort = true; return; }
+      if (e.target && e.target.closest && e.target.closest("input, .play-box, .feyn")) { sx = null; sAbort = true; return; }
       var x = e.touches[0].clientX;
       if (x < 24 || x > innerWidth - 24) { sx = null; sAbort = true; return; }
       sx = x; sy = e.touches[0].clientY; sAbort = false;
@@ -1574,7 +1832,7 @@
       renderLib();
       if (location.hash && !/^#shelf\//.test(location.hash) || (s && !libSlug)) route();
       var idle = window.requestIdleCallback || function (f) { setTimeout(f, 400); };
-      idle(function () { loadFull().catch(function (e) { console.error("Pulse: books failed to load", e); }); }, { timeout: 1500 });
+      idle(function () { loadFull().catch(function (e) { console.error("Pulse: books failed to load", e); }); loadPed().catch(function () {}); }, { timeout: 1500 });
     })
     .catch(function (e) { console.error("Pulse: library failed to load", e); $("shelves").innerHTML = '<p class="lib-loading">The library didn\u2019t load. Refresh to try again.</p>'; });
 })();
