@@ -129,27 +129,6 @@
         ]
       }
     },
-    "using-ai": {
-      "sub": "Everyday use",
-      "tags": [],
-      "aka": [
-        "prompt",
-        "prompting",
-        "how to use ai",
-        "tips",
-        "homework help",
-        "chatgpt tips"
-      ],
-      "cover": {
-        "page": 1,
-        "box": [
-          306,
-          345,
-          1313,
-          1100
-        ]
-      }
-    },
     "searching-ai": {
       "sub": "Everyday use",
       "tags": [],
@@ -169,33 +148,6 @@
           350,
           1147,
           1000
-        ]
-      }
-    },
-    "ai-shopping": {
-      "sub": "Everyday use",
-      "tags": [
-        "your-money"
-      ],
-      "aka": [
-        "shopping",
-        "buy online",
-        "checkout",
-        "online store",
-        "agent pays",
-        "card",
-        "returns"
-      ],
-      "pairs": [
-        "stablecoins"
-      ],
-      "cover": {
-        "page": 1,
-        "box": [
-          243,
-          335,
-          1356,
-          1170
         ]
       }
     },
@@ -333,57 +285,6 @@
         ]
       }
     },
-    "what-powers-ai": {
-      "sub": "How it's built",
-      "tags": [],
-      "aka": [
-        "chips",
-        "gpu",
-        "data center",
-        "data centres",
-        "electricity",
-        "power",
-        "energy",
-        "compute",
-        "cooling"
-      ],
-      "pairs": [
-        "ai-compute"
-      ],
-      "cover": {
-        "page": 1,
-        "box": [
-          230,
-          340,
-          1343,
-          1175
-        ]
-      }
-    },
-    "robots": {
-      "sub": "How it's built",
-      "tags": [],
-      "aka": [
-        "robot",
-        "robot arm",
-        "warehouse robots",
-        "physical ai",
-        "world model",
-        "simulation",
-        "gripper",
-        "amazon robots",
-        "automation"
-      ],
-      "cover": {
-        "page": 1,
-        "box": [
-          205,
-          345,
-          1292,
-          1160
-        ]
-      }
-    },
     "tokenization": {
       "sub": "Digital assets",
       "tags": [],
@@ -462,7 +363,7 @@
         "treasury bills"
       ],
       "pairs": [
-        "ai-shopping"
+        "ai-agents"
       ],
       "cover": {
         "page": 1,
@@ -1049,7 +950,6 @@
         "kai"
       ],
       "pairs": [
-        "what-powers-ai",
         "nuclear-for-ai"
       ],
       "cover": {

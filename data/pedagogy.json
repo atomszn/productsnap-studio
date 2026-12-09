@@ -3,10 +3,22 @@
   "books": {
     "how-starlink-works": {
       "words": [
-        { "t": "Low Earth Orbit (LEO)", "a": "Flying close to the roof (~480 km up) instead of way out in deep space, so signals make the round trip in milliseconds instead of a noticeable lag." },
-        { "t": "Phased-array dish", "a": "A flat roof antenna that steers its radio beam electronically — no spinning motor needed to track satellites zipping past every few minutes." },
-        { "t": "Ground station (gateway)", "a": "The highway exit ramp on land where a satellite drops your data onto normal underground fiber cables." },
-        { "t": "Direct-to-cell", "a": "Satellites acting like cell towers in the sky so an ordinary phone can text without a roof dish." }
+        {
+          "t": "Low Earth Orbit (LEO)",
+          "a": "Flying close to the roof (~480 km up) instead of way out in deep space, so signals make the round trip in milliseconds instead of a noticeable lag."
+        },
+        {
+          "t": "Phased-array dish",
+          "a": "A flat roof antenna that steers its radio beam electronically — no spinning motor needed to track satellites zipping past every few minutes."
+        },
+        {
+          "t": "Ground station (gateway)",
+          "a": "The highway exit ramp on land where a satellite drops your data onto normal underground fiber cables."
+        },
+        {
+          "t": "Direct-to-cell",
+          "a": "Satellites acting like cell towers in the sky so an ordinary phone can text without a roof dish."
+        }
       ],
       "feynman": {
         "q": "Your friend on a rural farm asks: “Does Starlink skip the normal internet completely?”",
@@ -15,10 +27,22 @@
     },
     "spacex-rockets": {
       "words": [
-        { "t": "Propellant", "a": "Fuel plus liquid oxygen — under 1% of a Falcon 9 launch price, like buying jet fuel versus throwing away the whole airplane after one flight." },
-        { "t": "First-stage booster", "a": "The giant bottom engine section that does the heavy lifting off the pad, then flips around and lands to fly again (up to 37 times so far)." },
-        { "t": "Orbital refilling", "a": "Top-up fuel tanker flights in space — Starship needs an estimated 6 to 22 tanker launches just to fill its tank before heading to the Moon." },
-        { "t": "Tower catch (“chopsticks”)", "a": "Instead of carrying heavy landing legs on the rocket, the launch tower catches the returning booster mid-air." }
+        {
+          "t": "Propellant",
+          "a": "Fuel plus liquid oxygen — under 1% of a Falcon 9 launch price, like buying jet fuel versus throwing away the whole airplane after one flight."
+        },
+        {
+          "t": "First-stage booster",
+          "a": "The giant bottom engine section that does the heavy lifting off the pad, then flips around and lands to fly again (up to 37 times so far)."
+        },
+        {
+          "t": "Orbital refilling",
+          "a": "Top-up fuel tanker flights in space — Starship needs an estimated 6 to 22 tanker launches just to fill its tank before heading to the Moon."
+        },
+        {
+          "t": "Tower catch (“chopsticks”)",
+          "a": "Instead of carrying heavy landing legs on the rocket, the launch tower catches the returning booster mid-air."
+        }
       ],
       "feynman": {
         "q": "Someone asks: “Why does landing a rocket actually cut the price so much?”",
@@ -27,10 +51,22 @@
     },
     "boring-company": {
       "words": [
-        { "t": "Tunnel boring machine (TBM)", "a": "A giant mechanical earthworm that chews through rock at the front and lines the tunnel wall behind it." },
-        { "t": "Prufrock", "a": "Boring’s smaller, faster-launching TBM designed to dive straight from the surface without digging a massive starter pit." },
-        { "t": "Route mile vs. station cost", "a": "Digging the tube is only part of the bill — big-city subways cost $100M–$1B+ a mile mostly because of huge underground stations and utilities." },
-        { "t": "Throughput (riders/hour)", "a": "How many people a tunnel actually moves: single cars in Vegas move thousands an hour, while a subway train moves tens of thousands." }
+        {
+          "t": "Tunnel boring machine (TBM)",
+          "a": "A giant mechanical earthworm that chews through rock at the front and lines the tunnel wall behind it."
+        },
+        {
+          "t": "Prufrock",
+          "a": "Boring’s smaller, faster-launching TBM designed to dive straight from the surface without digging a massive starter pit."
+        },
+        {
+          "t": "Route mile vs. station cost",
+          "a": "Digging the tube is only part of the bill — big-city subways cost $100M–$1B+ a mile mostly because of huge underground stations and utilities."
+        },
+        {
+          "t": "Throughput (riders/hour)",
+          "a": "How many people a tunnel actually moves: single cars in Vegas move thousands an hour, while a subway train moves tens of thousands."
+        }
       ],
       "feynman": {
         "q": "A friend says: “If Boring digs tunnels so cheaply, why don’t we replace every subway with car tunnels?”",
@@ -39,10 +75,22 @@
     },
     "how-neuralink-works": {
       "words": [
-        { "t": "Motor cortex", "a": "The brain’s movement control room — even after paralysis cuts the wire to a hand, this room still fires “move” signals." },
-        { "t": "Brain-computer interface (BCI)", "a": "A translator that listens to tiny electrical spikes in the brain and turns them into cursor clicks or typed words." },
-        { "t": "Electrode threads", "a": "Hair-thin flexible wires placed by a surgical robot so over 1,000 tiny listening posts sit next to firing neurons." },
-        { "t": "Bits per second (BPS)", "a": "The speedometer for cursor control — Neuralink’s trial record of 11.32 BPS is getting close to an everyday computer mouse." }
+        {
+          "t": "Motor cortex",
+          "a": "The brain’s movement control room — even after paralysis cuts the wire to a hand, this room still fires “move” signals."
+        },
+        {
+          "t": "Brain-computer interface (BCI)",
+          "a": "A translator that listens to tiny electrical spikes in the brain and turns them into cursor clicks or typed words."
+        },
+        {
+          "t": "Electrode threads",
+          "a": "Hair-thin flexible wires placed by a surgical robot so over 1,000 tiny listening posts sit next to firing neurons."
+        },
+        {
+          "t": "Bits per second (BPS)",
+          "a": "The speedometer for cursor control — Neuralink’s trial record of 11.32 BPS is getting close to an everyday computer mouse."
+        }
       ],
       "feynman": {
         "q": "Someone asks at dinner: “Can Neuralink read your private thoughts?”",
@@ -51,10 +99,22 @@
     },
     "how-electric-cars-work": {
       "words": [
-        { "t": "Lithium-ion shuttle", "a": "Charging pushes lithium ions to one side of the battery like lifting water uphill; driving lets them flow back and power the wheels." },
-        { "t": "Energy efficiency (87–91% vs ~30%)", "a": "An EV turns almost all of its stored energy into rolling forward, whereas a gas engine loses most of its energy as heat out the tailpipe." },
-        { "t": "Pack cost drop (93%)", "a": "Battery prices fell 93% since 2010 — the main reason EVs moved from pricey science projects to everyday cars." },
-        { "t": "Lidar vs. cameras", "a": "Two ways self-driving cars “see”: Waymo bounces laser beams to measure exact distance; Tesla bets on cameras alone." }
+        {
+          "t": "Lithium-ion shuttle",
+          "a": "Charging pushes lithium ions to one side of the battery like lifting water uphill; driving lets them flow back and power the wheels."
+        },
+        {
+          "t": "Energy efficiency (87–91% vs ~30%)",
+          "a": "An EV turns almost all of its stored energy into rolling forward, whereas a gas engine loses most of its energy as heat out the tailpipe."
+        },
+        {
+          "t": "Pack cost drop (93%)",
+          "a": "Battery prices fell 93% since 2010 — the main reason EVs moved from pricey science projects to everyday cars."
+        },
+        {
+          "t": "Lidar vs. cameras",
+          "a": "Two ways self-driving cars “see”: Waymo bounces laser beams to measure exact distance; Tesla bets on cameras alone."
+        }
       ],
       "feynman": {
         "q": "Your neighbor asks: “Why are electric cars suddenly everywhere when they flopped 15 years ago?”",
@@ -63,10 +123,22 @@
     },
     "how-humanoid-robots-work": {
       "words": [
-        { "t": "Controlled falling", "a": "Walking on two legs is really catching yourself over and over — easy for humans, surprisingly tricky and power-hungry for robots." },
-        { "t": "Actuators", "a": "The robot’s muscles — electric motors and gears inside every joint that decide how gently a hand can grip an egg or lift a box." },
-        { "t": "Sim-to-real training", "a": "Practicing a chore a million times inside a video-game physics simulator before trying it once on a real factory floor." },
-        { "t": "Slow brain, fast brain", "a": "Splitting the robot’s brain in two: a slow planner that understands “fold the laundry” and a fast reflex controller that keeps it from dropping the shirt." }
+        {
+          "t": "Controlled falling",
+          "a": "Walking on two legs is really catching yourself over and over — easy for humans, surprisingly tricky and power-hungry for robots."
+        },
+        {
+          "t": "Actuators",
+          "a": "The robot’s muscles — electric motors and gears inside every joint that decide how gently a hand can grip an egg or lift a box."
+        },
+        {
+          "t": "Sim-to-real training",
+          "a": "Practicing a chore a million times inside a video-game physics simulator before trying it once on a real factory floor."
+        },
+        {
+          "t": "Slow brain, fast brain",
+          "a": "Splitting the robot’s brain in two: a slow planner that understands “fold the laundry” and a fast reflex controller that keeps it from dropping the shirt."
+        }
       ],
       "feynman": {
         "q": "A friend sees a slick humanoid robot video and asks: “Are these doing our dishes next year?”",
@@ -75,10 +147,22 @@
     },
     "nuclear-for-ai": {
       "words": [
-        { "t": "24/7 firm power", "a": "Electricity that runs day and night, rain or shine — nuclear runs ~91% of the time, unlike solar or wind without giant batteries." },
-        { "t": "Fission (the kettle)", "a": "Splitting uranium atoms makes heat that boils water into steam, spinning a turbine — high-tech kettle, same spinning generator." },
-        { "t": "Control rods", "a": "The brake pedal inside a reactor — lowering them absorbs stray neutrons and slows or stops the chain reaction." },
-        { "t": "Small modular reactor (SMR)", "a": "A smaller factory-built reactor meant to be quicker to build — promising on paper, but still years away from running at scale." }
+        {
+          "t": "24/7 firm power",
+          "a": "Electricity that runs day and night, rain or shine — nuclear runs ~91% of the time, unlike solar or wind without giant batteries."
+        },
+        {
+          "t": "Fission (the kettle)",
+          "a": "Splitting uranium atoms makes heat that boils water into steam, spinning a turbine — high-tech kettle, same spinning generator."
+        },
+        {
+          "t": "Control rods",
+          "a": "The brake pedal inside a reactor — lowering them absorbs stray neutrons and slows or stops the chain reaction."
+        },
+        {
+          "t": "Small modular reactor (SMR)",
+          "a": "A smaller factory-built reactor meant to be quicker to build — promising on paper, but still years away from running at scale."
+        }
       ],
       "feynman": {
         "q": "Someone asks: “Why is Big Tech suddenly signing nuclear power deals for AI?”",
@@ -87,10 +171,22 @@
     },
     "ai-basics": {
       "words": [
-        { "t": "Large Language Model (LLM)", "a": "A giant pattern-guessing machine trained on huge libraries of text to predict what word comes next." },
-        { "t": "Token", "a": "A bite-sized chunk of a word — chatbots read and write one piece at a time, like building a sentence with Lego bricks." },
-        { "t": "Training vs. prompting", "a": "Training is years of studying in school (expensive, done once); prompting is the question you ask it at lunch today." },
-        { "t": "Parameters (weights)", "a": "Millions or billions of tiny tuning dials adjusted during training that store the language patterns the model learned." }
+        {
+          "t": "Large Language Model (LLM)",
+          "a": "A giant pattern-guessing machine trained on huge libraries of text to predict what word comes next."
+        },
+        {
+          "t": "Token",
+          "a": "A bite-sized chunk of a word — chatbots read and write one piece at a time, like building a sentence with Lego bricks."
+        },
+        {
+          "t": "Training vs. prompting",
+          "a": "Training is years of studying in school (expensive, done once); prompting is the question you ask it at lunch today."
+        },
+        {
+          "t": "Parameters (weights)",
+          "a": "Millions or billions of tiny tuning dials adjusted during training that store the language patterns the model learned."
+        }
       ],
       "feynman": {
         "q": "Your cousin asks: “How does a chatbot actually know the answer — is it looking up facts in a brain?”",
@@ -99,34 +195,46 @@
     },
     "ai-wrong": {
       "words": [
-        { "t": "Hallucination", "a": "When a chatbot confidently invents a book, date, or quote because those words sound right together — like an improv actor who never says “I don’t know.”" },
-        { "t": "Sycophancy", "a": "Agreeing with you too easily — if you nudge a chatbot toward a wrong hunch, it often nods along instead of pushing back." },
-        { "t": "Training bias", "a": "Old stereotypes or blind spots baked into the text the AI learned from, quietly reappearing in its answers." },
-        { "t": "Source check", "a": "Clicking the actual cited page (or checking a second trusted source) before trusting any claim that matters." }
+        {
+          "t": "Hallucination",
+          "a": "When a chatbot confidently invents a book, date, or quote because those words sound right together — like an improv actor who never says “I don’t know.”"
+        },
+        {
+          "t": "Sycophancy",
+          "a": "Agreeing with you too easily — if you nudge a chatbot toward a wrong hunch, it often nods along instead of pushing back."
+        },
+        {
+          "t": "Training bias",
+          "a": "Old stereotypes or blind spots baked into the text the AI learned from, quietly reappearing in its answers."
+        },
+        {
+          "t": "Source check",
+          "a": "Clicking the actual cited page (or checking a second trusted source) before trusting any claim that matters."
+        }
       ],
       "feynman": {
         "q": "Someone says: “It wrote such a detailed answer with a book title — surely it wouldn’t just make that up?”",
         "a": "It absolutely can. Chatbots predict plausible-sounding words, not verified truth — confident isn’t correct, so always open the real source on anything important."
       }
     },
-    "using-ai": {
-      "words": [
-        { "t": "Prompt", "a": "The brief you hand the chatbot — vague briefs get generic answers, clear context gets useful ones." },
-        { "t": "Study partner vs. ghostwriter", "a": "Using AI to quiz you and spot blind spots builds your brain; letting it write the whole answer skips the workout." },
-        { "t": "Chat history & privacy", "a": "Whatever you paste into a default free chat may be saved or used to train future models unless you switch it off." },
-        { "t": "Verification ladder", "a": "The higher the stakes (dinner ideas → homework → medical or money choices), the more carefully you double-check." }
-      ],
-      "feynman": {
-        "q": "A student asks: “What’s the smartest way to use a chatbot without making myself lazy?”",
-        "a": "Treat it like a tutor, not a shortcut: give it context, ask it to quiz you or critique your draft, keep private details out, and verify every fact before you rely on it."
-      }
-    },
     "searching-ai": {
       "words": [
-        { "t": "AI Overview / summary", "a": "A quick index card compiled from several web pages — handy for a first glance, not a replacement for the official rulebook." },
-        { "t": "Zero-click search", "a": "Getting an instant summary at the top of search so fewer people click through to the original websites that wrote the facts." },
-        { "t": "Primary source", "a": "The airline’s own baggage page or government rulebook — the place to check when a summary might be outdated." },
-        { "t": "Sponsored placement", "a": "Paid links and ads tucked beside or inside search results — always notice who paid to be shown." }
+        {
+          "t": "AI Overview / summary",
+          "a": "A quick index card compiled from several web pages — handy for a first glance, not a replacement for the official rulebook."
+        },
+        {
+          "t": "Zero-click search",
+          "a": "Getting an instant summary at the top of search so fewer people click through to the original websites that wrote the facts."
+        },
+        {
+          "t": "Primary source",
+          "a": "The airline’s own baggage page or government rulebook — the place to check when a summary might be outdated."
+        },
+        {
+          "t": "Sponsored placement",
+          "a": "Paid links and ads tucked beside or inside search results — always notice who paid to be shown."
+        }
       ],
       "feynman": {
         "q": "A friend asks: “Why bother clicking links if the AI summary at the top already answered me?”",
@@ -135,10 +243,22 @@
     },
     "jobs-school": {
       "words": [
-        { "t": "Task vs. job", "a": "AI rarely erases a whole job overnight; it reshapes the tasks inside it — taking over rough drafts while humans judge and own the result." },
-        { "t": "Disclosure rule", "a": "Each school or teacher sets its own line on AI help — checking the rule first beats guessing." },
-        { "t": "Oral defense / showing your work", "a": "Being able to explain why you chose an answer out loud — the skill employers and teachers care about most now." },
-        { "t": "Cognitive offloading", "a": "Handing the hard thinking to a tool so often that your own judgment gets rusty." }
+        {
+          "t": "Task vs. job",
+          "a": "AI rarely erases a whole job overnight; it reshapes the tasks inside it — taking over rough drafts while humans judge and own the result."
+        },
+        {
+          "t": "Disclosure rule",
+          "a": "Each school or teacher sets its own line on AI help — checking the rule first beats guessing."
+        },
+        {
+          "t": "Oral defense / showing your work",
+          "a": "Being able to explain why you chose an answer out loud — the skill employers and teachers care about most now."
+        },
+        {
+          "t": "Cognitive offloading",
+          "a": "Handing the hard thinking to a tool so often that your own judgment gets rusty."
+        }
       ],
       "feynman": {
         "q": "A teenager asks: “If AI can write my essay in 10 seconds, why do I still need to learn how?”",
@@ -147,10 +267,22 @@
     },
     "deepfakes": {
       "words": [
-        { "t": "Voice cloning", "a": "Copying someone’s voice from just a short social-media clip or voicemail so a scammer can sound like your relative." },
-        { "t": "Urgency trap", "a": "“Don’t tell anyone, send money right now!” — rush, secrecy, and odd payment methods (gift cards, wires, crypto) are bigger clues than glitches in a video." },
-        { "t": "Call-back rule", "a": "Hanging up and calling your loved one back on the number already saved in your phone — breaks almost every voice scam instantly." },
-        { "t": "Family safe word", "a": "One silly secret phrase only your family knows, so anyone claiming an emergency can prove it’s really them." }
+        {
+          "t": "Voice cloning",
+          "a": "Copying someone’s voice from just a short social-media clip or voicemail so a scammer can sound like your relative."
+        },
+        {
+          "t": "Urgency trap",
+          "a": "“Don’t tell anyone, send money right now!” — rush, secrecy, and odd payment methods (gift cards, wires, crypto) are bigger clues than glitches in a video."
+        },
+        {
+          "t": "Call-back rule",
+          "a": "Hanging up and calling your loved one back on the number already saved in your phone — breaks almost every voice scam instantly."
+        },
+        {
+          "t": "Family safe word",
+          "a": "One silly secret phrase only your family knows, so anyone claiming an emergency can prove it’s really them."
+        }
       ],
       "feynman": {
         "q": "Your parents ask: “How do we spot if a video or phone call from family is an AI fake?”",
@@ -159,10 +291,22 @@
     },
     "privacy": {
       "words": [
-        { "t": "Model training opt-out", "a": "The settings switch that stops your typed chats from becoming study material for the next version of the AI." },
-        { "t": "Copyright & human authorship", "a": "Typing a short prompt alone doesn’t make you a copyright author — the law looks for meaningful human creative work." },
-        { "t": "Web scraping", "a": "Automated bots collecting public art, photos, and writing across the internet to build AI training datasets." },
-        { "t": "Consent vs. indicator light", "a": "A tiny recording LED on smart glasses is easy to miss — asking before recording people is still the human standard." }
+        {
+          "t": "Model training opt-out",
+          "a": "The settings switch that stops your typed chats from becoming study material for the next version of the AI."
+        },
+        {
+          "t": "Copyright & human authorship",
+          "a": "Typing a short prompt alone doesn’t make you a copyright author — the law looks for meaningful human creative work."
+        },
+        {
+          "t": "Web scraping",
+          "a": "Automated bots collecting public art, photos, and writing across the internet to build AI training datasets."
+        },
+        {
+          "t": "Consent vs. indicator light",
+          "a": "A tiny recording LED on smart glasses is easy to miss — asking before recording people is still the human standard."
+        }
       ],
       "feynman": {
         "q": "An artist friend asks: “If I generate a picture with AI, do I automatically own the copyright?”",
@@ -171,10 +315,22 @@
     },
     "health": {
       "words": [
-        { "t": "Triage", "a": "Sorting what needs urgent care right now versus what can wait for a normal doctor’s visit — chatbots aren’t built for emergencies." },
-        { "t": "Clinical exam", "a": "Listening to your lungs, checking vitals, and seeing you in person — things a text box literally cannot do." },
-        { "t": "Visit prep list", "a": "The best way to use AI for health: turning your messy symptoms into 3 clear questions to bring to your doctor." },
-        { "t": "Red-flag symptoms", "a": "Chest pain, trouble breathing, sudden weakness — skip the chatbot and call your local emergency number immediately." }
+        {
+          "t": "Triage",
+          "a": "Sorting what needs urgent care right now versus what can wait for a normal doctor’s visit — chatbots aren’t built for emergencies."
+        },
+        {
+          "t": "Clinical exam",
+          "a": "Listening to your lungs, checking vitals, and seeing you in person — things a text box literally cannot do."
+        },
+        {
+          "t": "Visit prep list",
+          "a": "The best way to use AI for health: turning your messy symptoms into 3 clear questions to bring to your doctor."
+        },
+        {
+          "t": "Red-flag symptoms",
+          "a": "Chest pain, trouble breathing, sudden weakness — skip the chatbot and call your local emergency number immediately."
+        }
       ],
       "feynman": {
         "q": "A friend asks: “Can I just ask a chatbot to diagnose my nagging cough?”",
@@ -183,10 +339,22 @@
     },
     "ai-agents": {
       "words": [
-        { "t": "AI Agent", "a": "A chatbot answers your question; an agent actually clicks buttons, calls tools, and books the dinner table for you." },
-        { "t": "Valet key", "a": "Giving an agent a tight spending limit and narrow permissions — like handing a valet a key that parks the car but won’t open the trunk." },
-        { "t": "Incentive check", "a": "If the agent is free, ask who pays it — ads or commissions can nudge which restaurant or product it picks." },
-        { "t": "Human-in-the-loop", "a": "Making the agent pause and ask “OK to pay the $20 deposit?” before any real-world action that can’t be undone." }
+        {
+          "t": "AI Agent",
+          "a": "A chatbot answers your question; an agent actually clicks buttons, calls tools, and books the dinner table for you."
+        },
+        {
+          "t": "Valet key",
+          "a": "Giving an agent a tight spending limit and narrow permissions — like handing a valet a key that parks the car but won’t open the trunk."
+        },
+        {
+          "t": "Incentive check",
+          "a": "If the agent is free, ask who pays it — ads or commissions can nudge which restaurant or product it picks."
+        },
+        {
+          "t": "Human-in-the-loop",
+          "a": "Making the agent pause and ask “OK to pay the $20 deposit?” before any real-world action that can’t be undone."
+        }
       ],
       "feynman": {
         "q": "Someone asks: “What’s the real difference between a chatbot and an AI agent?”",
@@ -195,58 +363,46 @@
     },
     "agent-built": {
       "words": [
-        { "t": "Model + Tools + Rules", "a": "The 3-part recipe of any agent: the brain (model), the hands (tools like email or refunds), and the house rules (instructions)." },
-        { "t": "Least privilege", "a": "Giving the helper only the keys needed for one job — a returns helper shouldn’t have the keys to your whole bank account." },
-        { "t": "Approval gate", "a": "The human taster in the kitchen — pausing before money moves or an irreversible action goes out." },
-        { "t": "Audit log", "a": "A clean paper trail showing every step the agent took, so a human can spot and fix a mistake fast." }
+        {
+          "t": "Model + Tools + Rules",
+          "a": "The 3-part recipe of any agent: the brain (model), the hands (tools like email or refunds), and the house rules (instructions)."
+        },
+        {
+          "t": "Least privilege",
+          "a": "Giving the helper only the keys needed for one job — a returns helper shouldn’t have the keys to your whole bank account."
+        },
+        {
+          "t": "Approval gate",
+          "a": "The human taster in the kitchen — pausing before money moves or an irreversible action goes out."
+        },
+        {
+          "t": "Audit log",
+          "a": "A clean paper trail showing every step the agent took, so a human can spot and fix a mistake fast."
+        }
       ],
       "feynman": {
         "q": "A small-business owner asks: “What makes an AI agent safe enough for my shop?”",
         "a": "Keep it a short recipe with a human taster: narrow permissions for just one task, clear rules, a log of what it did, and a human approval step whenever money moves."
       }
     },
-    "ai-shopping": {
-      "words": [
-        { "t": "Price-watch trigger", "a": "Telling an agent to watch an item and ping you when it drops — safer than letting it swipe your card automatically." },
-        { "t": "Merchant of record", "a": "The store is still the seller even when an AI clicks “Buy” — your warranty and return rules come from the store, not the chatbot." },
-        { "t": "Dispute window", "a": "The countdown clock (often 60 days on cards) to challenge a double charge or wrong item with your bank." },
-        { "t": "Confirm before pay", "a": "Requiring one quick human tap before checkout so a glitch never buys two pairs of boots." }
-      ],
-      "feynman": {
-        "q": "A friend asks: “If an AI shopping assistant double-charges me, who gives me my money back?”",
-        "a": "The store is still the seller and your card bank is your backup. Keep the receipt, contact the store first, and always require your own confirmation before an agent pays."
-      }
-    },
-    "what-powers-ai": {
-      "words": [
-        { "t": "Data center", "a": "A giant warehouse packed with specialized chips, power lines, and cooling pipes where your AI prompt actually gets answered." },
-        { "t": "Inference vs. training", "a": "Training a model takes huge energy up front; answering your single question (“inference”) is tiny on its own — until billions of people ask every day." },
-        { "t": "Cooling water & power", "a": "Hot chips need electricity to run and chilled air or water to stay cool — which is why energy and water figures depend heavily on location and year." },
-        { "t": "Dated sources", "a": "AI efficiency changes fast, so any footprint stat needs a date and a source to mean anything." }
-      ],
-      "feynman": {
-        "q": "Someone asks: “Does asking one AI question really boil a whole lake?”",
-        "a": "One single prompt uses a tiny sip of power and cooling — the real impact comes when billions of prompts stack up across giant data centers. Always check the date and source on any viral stat."
-      }
-    },
-    "robots": {
-      "words": [
-        { "t": "Physical AI", "a": "AI connected to motors and sensors that moves real objects in the messy physical world, not just words on a screen." },
-        { "t": "World model", "a": "A robot’s inner physics simulator that predicts what will happen next if it pushes a bottle or picks up a box." },
-        { "t": "Demo vs. pilot vs. product", "a": "The 3-step truth test: a flashy stage video (demo), a supervised trial (pilot), or a machine quietly working shifts every day (product)." },
-        { "t": "Warehouse robot arm", "a": "A reliable fixed robot arm behind safety barriers that handles heavy or repetitive picks while humans handle the handoffs." }
-      ],
-      "feynman": {
-        "q": "Someone asks: “Why don’t most real factory robots look like people?”",
-        "a": "Because boring arms on fixed bases are faster, cheaper, and safer for specific jobs. Whenever you see a flashy robot clip, ask whether it’s a demo, a pilot, or a real product."
-      }
-    },
     "open-closed": {
       "words": [
-        { "t": "Open-weight model", "a": "Like buying the recipe book and cooking in your own kitchen — you can download the model and keep your data on your own hardware." },
-        { "t": "Closed (hosted) model", "a": "Like ordering from a restaurant via an app or API — super convenient and often top-tier, but your order travels to their kitchen." },
-        { "t": "Model license", "a": "The fine print saying whether you’re allowed to use a free-to-download model for a business, and under what limits." },
-        { "t": "API", "a": "A digital waiter that carries your request from your app to a remote AI model and brings back the answer." }
+        {
+          "t": "Open-weight model",
+          "a": "Like buying the recipe book and cooking in your own kitchen — you can download the model and keep your data on your own hardware."
+        },
+        {
+          "t": "Closed (hosted) model",
+          "a": "Like ordering from a restaurant via an app or API — super convenient and often top-tier, but your order travels to their kitchen."
+        },
+        {
+          "t": "Model license",
+          "a": "The fine print saying whether you’re allowed to use a free-to-download model for a business, and under what limits."
+        },
+        {
+          "t": "API",
+          "a": "A digital waiter that carries your request from your app to a remote AI model and brings back the answer."
+        }
       ],
       "feynman": {
         "q": "A bakery owner asks: “What’s the difference between open and closed AI for my shop?”",
@@ -255,10 +411,22 @@
     },
     "ai-compute": {
       "words": [
-        { "t": "GPU (the stove)", "a": "Specialized math chips (mostly Nvidia’s Hopper, Blackwell, and Rubin) built to cook thousands of AI calculations side by side." },
-        { "t": "Electricity (the gas line)", "a": "Even if you buy more stoves, you can’t cook without enough power — grid hookups and power plants are now the biggest bottleneck." },
-        { "t": "HBM (counter space)", "a": "High Bandwidth Memory stacked right beside the chip so ingredients reach the stove fast instead of waiting in the pantry." },
-        { "t": "Orbital data centers", "a": "The sci-fi long shot: putting solar-powered AI servers in space — still an early test kitchen as of late 2026." }
+        {
+          "t": "GPU (the stove)",
+          "a": "Specialized math chips (mostly Nvidia’s Hopper, Blackwell, and Rubin) built to cook thousands of AI calculations side by side."
+        },
+        {
+          "t": "Electricity (the gas line)",
+          "a": "Even if you buy more stoves, you can’t cook without enough power — grid hookups and power plants are now the biggest bottleneck."
+        },
+        {
+          "t": "HBM (counter space)",
+          "a": "High Bandwidth Memory stacked right beside the chip so ingredients reach the stove fast instead of waiting in the pantry."
+        },
+        {
+          "t": "Orbital data centers",
+          "a": "The sci-fi long shot: putting solar-powered AI servers in space — still an early test kitchen as of late 2026."
+        }
       ],
       "feynman": {
         "q": "A friend asks: “Why do people keep talking about power plants when the topic is AI software?”",
@@ -267,10 +435,22 @@
     },
     "tokenization": {
       "words": [
-        { "t": "Tokenized fund", "a": "The same underlying investment fund (like US Treasury bills), just tracked on a digital blockchain ledger instead of an older paper/database receipt." },
-        { "t": "Underlying asset", "a": "What’s actually inside the box — changing the receipt doesn’t magically change the risk or return of what the fund holds." },
-        { "t": "Transfer agent / record-keeper", "a": "The official referee who keeps the master list of who owns what — and who can fix a mistake if you lose access." },
-        { "t": "24/7 settlement", "a": "Being able to move ownership around the clock instead of waiting for stock-market banking hours." }
+        {
+          "t": "Tokenized fund",
+          "a": "The same underlying investment fund (like US Treasury bills), just tracked on a digital blockchain ledger instead of an older paper/database receipt."
+        },
+        {
+          "t": "Underlying asset",
+          "a": "What’s actually inside the box — changing the receipt doesn’t magically change the risk or return of what the fund holds."
+        },
+        {
+          "t": "Transfer agent / record-keeper",
+          "a": "The official referee who keeps the master list of who owns what — and who can fix a mistake if you lose access."
+        },
+        {
+          "t": "24/7 settlement",
+          "a": "Being able to move ownership around the clock instead of waiting for stock-market banking hours."
+        }
       ],
       "feynman": {
         "q": "A friend sees a “tokenized Treasury fund” in an app and asks: “Is this a brand-new kind of crypto?”",
@@ -279,10 +459,22 @@
     },
     "fintech-rails": {
       "words": [
-        { "t": "Payment rail", "a": "The road money travels on from buyer to seller — card, ACH, wire, instant bank transfer, or stablecoin." },
-        { "t": "Authorization vs. settlement", "a": "A card tap says “approved” in seconds, like signing a check — the actual cash moves between banks later in batches." },
-        { "t": "Finality (no undo)", "a": "Instant rails like FedNow, RTP, wires, and stablecoins land in seconds, but once sent, you usually can’t call them back." },
-        { "t": "Chargeback", "a": "The built-in “undo” button on credit cards (usually a 60-day dispute window) when a bike never arrives — part of why card fees cost merchants more." }
+        {
+          "t": "Payment rail",
+          "a": "The road money travels on from buyer to seller — card, ACH, wire, instant bank transfer, or stablecoin."
+        },
+        {
+          "t": "Authorization vs. settlement",
+          "a": "A card tap says “approved” in seconds, like signing a check — the actual cash moves between banks later in batches."
+        },
+        {
+          "t": "Finality (no undo)",
+          "a": "Instant rails like FedNow, RTP, wires, and stablecoins land in seconds, but once sent, you usually can’t call them back."
+        },
+        {
+          "t": "Chargeback",
+          "a": "The built-in “undo” button on credit cards (usually a 60-day dispute window) when a bike never arrives — part of why card fees cost merchants more."
+        }
       ],
       "feynman": {
         "q": "Someone asks: “If my card approves in 2 seconds, why does the shop pay a fee and wait days for the money?”",
@@ -291,10 +483,22 @@
     },
     "stablecoins": {
       "words": [
-        { "t": "Stablecoin", "a": "A digital coat-check ticket built to stay worth $1 (like USDC or USDT) that can travel 24/7 on public blockchains." },
-        { "t": "Reserve vault (T-bills & cash)", "a": "Short-term US government IOUs and bank cash sitting behind each $1 coin so holders can cash out." },
-        { "t": "Issuer yield", "a": "The interest earned on those safe Treasury bills — it goes to the coin issuer and partners, not to you (by law in the US and EU)." },
-        { "t": "De-peg / run risk", "a": "Unlike a bank account, a stablecoin has no deposit insurance — if everyone rushes to cash out at once, the $1 ticket can wobble." }
+        {
+          "t": "Stablecoin",
+          "a": "A digital coat-check ticket built to stay worth $1 (like USDC or USDT) that can travel 24/7 on public blockchains."
+        },
+        {
+          "t": "Reserve vault (T-bills & cash)",
+          "a": "Short-term US government IOUs and bank cash sitting behind each $1 coin so holders can cash out."
+        },
+        {
+          "t": "Issuer yield",
+          "a": "The interest earned on those safe Treasury bills — it goes to the coin issuer and partners, not to you (by law in the US and EU)."
+        },
+        {
+          "t": "De-peg / run risk",
+          "a": "Unlike a bank account, a stablecoin has no deposit insurance — if everyone rushes to cash out at once, the $1 ticket can wobble."
+        }
       ],
       "feynman": {
         "q": "A friend asks: “Should I keep my savings in a stablecoin instead of a bank?”",
@@ -303,10 +507,22 @@
     },
     "mortgage-rates": {
       "words": [
-        { "t": "10-year Treasury yield", "a": "The interest rate the US government pays to borrow for 10 years — the anchor rope that pulls 30-year mortgage rates up and down." },
-        { "t": "Mortgage spread", "a": "The extra cushion lenders add above the 10-year Treasury to cover risk, admin, and early payoffs." },
-        { "t": "Federal funds rate", "a": "The Fed’s overnight rate between banks — a short dial that nudges long-term mortgage rates, but doesn’t directly set them." },
-        { "t": "APR", "a": "The true all-in yearly cost of a loan (interest rate plus lender fees) — the cleanest number to compare across 3 written offers." }
+        {
+          "t": "10-year Treasury yield",
+          "a": "The interest rate the US government pays to borrow for 10 years — the anchor rope that pulls 30-year mortgage rates up and down."
+        },
+        {
+          "t": "Mortgage spread",
+          "a": "The extra cushion lenders add above the 10-year Treasury to cover risk, admin, and early payoffs."
+        },
+        {
+          "t": "Federal funds rate",
+          "a": "The Fed’s overnight rate between banks — a short dial that nudges long-term mortgage rates, but doesn’t directly set them."
+        },
+        {
+          "t": "APR",
+          "a": "The true all-in yearly cost of a loan (interest rate plus lender fees) — the cleanest number to compare across 3 written offers."
+        }
       ],
       "feynman": {
         "q": "Your friend buying a house asks: “The Fed just cut interest rates — why did my mortgage quote go UP?”",
@@ -320,10 +536,22 @@
     },
     "debt-loop": {
       "words": [
-        { "t": "Debt loop", "a": "Paying off card #1 by swiping card #2 — borrowing just to cover old interest so the balance snowballs on itself." },
-        { "t": "Debt service (interest bill)", "a": "The slice of new borrowing eaten purely by interest — in 2026, roughly half of new US government borrowing went just to pay interest." },
-        { "t": "Leverage unwind", "a": "When lots of borrowed bets head for the exit at the exact same moment, turning a calm market into a sudden scramble." },
-        { "t": "Cantillon effect", "a": "New money doesn’t hit everyone’s wallet at once — whoever gets it first buys at old prices; everyone else pays the higher prices later." }
+        {
+          "t": "Debt loop",
+          "a": "Paying off card #1 by swiping card #2 — borrowing just to cover old interest so the balance snowballs on itself."
+        },
+        {
+          "t": "Debt service (interest bill)",
+          "a": "The slice of new borrowing eaten purely by interest — in 2026, roughly half of new US government borrowing went just to pay interest."
+        },
+        {
+          "t": "Leverage unwind",
+          "a": "When lots of borrowed bets head for the exit at the exact same moment, turning a calm market into a sudden scramble."
+        },
+        {
+          "t": "Cantillon effect",
+          "a": "New money doesn’t hit everyone’s wallet at once — whoever gets it first buys at old prices; everyone else pays the higher prices later."
+        }
       ],
       "feynman": {
         "q": "Someone asks: “Why do economists worry about national debt if governments can just keep borrowing?”",
@@ -332,10 +560,22 @@
     },
     "dollar-gold-yen": {
       "words": [
-        { "t": "Two rulers", "a": "A dollar can look strong measured against the yen or euro while still buying fewer groceries at home — exchange rate ≠ buying power." },
-        { "t": "Interest-rate differential", "a": "Global cash flows like water toward higher interest rates, pushing up the currency of the country paying more." },
-        { "t": "Yen carry trade", "a": "Borrowing cheap Japanese yen to buy higher-paying assets elsewhere — when the yen suddenly jumps, traders rush to unwind." },
-        { "t": "Central-bank gold", "a": "Gold has no issuer or freeze switch, which is why central banks hold it as neutral backup insurance." }
+        {
+          "t": "Two rulers",
+          "a": "A dollar can look strong measured against the yen or euro while still buying fewer groceries at home — exchange rate ≠ buying power."
+        },
+        {
+          "t": "Interest-rate differential",
+          "a": "Global cash flows like water toward higher interest rates, pushing up the currency of the country paying more."
+        },
+        {
+          "t": "Yen carry trade",
+          "a": "Borrowing cheap Japanese yen to buy higher-paying assets elsewhere — when the yen suddenly jumps, traders rush to unwind."
+        },
+        {
+          "t": "Central-bank gold",
+          "a": "Gold has no issuer or freeze switch, which is why central banks hold it as neutral backup insurance."
+        }
       ],
       "feynman": {
         "q": "A friend heading to Tokyo asks: “If the dollar is ‘strong’ in Japan, why do my groceries at home feel so expensive?”",
@@ -344,10 +584,22 @@
     },
     "two-schools-economics": {
       "words": [
-        { "t": "Keynesian view", "a": "Focuses on the slump: when shoppers and businesses freeze up, government spending or rate cuts jump-start the engine, then ease off when things overheat." },
-        { "t": "Austrian view", "a": "Focuses on the boom before the bust: artificially cheap credit tricks firms into building the wrong things, and the slump is the painful cleanup." },
-        { "t": "Stimulus", "a": "Pumping extra spending or cheaper loans into a slow economy to keep factories and cafés open." },
-        { "t": "Malinvestment", "a": "Factories or towers built only because borrowing was temporarily too cheap, which can’t survive normal rates." }
+        {
+          "t": "Keynesian view",
+          "a": "Focuses on the slump: when shoppers and businesses freeze up, government spending or rate cuts jump-start the engine, then ease off when things overheat."
+        },
+        {
+          "t": "Austrian view",
+          "a": "Focuses on the boom before the bust: artificially cheap credit tricks firms into building the wrong things, and the slump is the painful cleanup."
+        },
+        {
+          "t": "Stimulus",
+          "a": "Pumping extra spending or cheaper loans into a slow economy to keep factories and cafés open."
+        },
+        {
+          "t": "Malinvestment",
+          "a": "Factories or towers built only because borrowing was temporarily too cheap, which can’t survive normal rates."
+        }
       ],
       "feynman": {
         "q": "Someone asks: “Why do smart economists look at the same recession and recommend opposite fixes?”",
@@ -356,10 +608,22 @@
     },
     "inflation": {
       "words": [
-        { "t": "Inflation", "a": "When prices climb across the whole shop so the same $100 bill buys a lighter grocery cart — US prices roughly doubled since 2000." },
-        { "t": "CPI (Consumer Price Index)", "a": "A giant standardized shopping basket tracked every month to measure how fast everyday costs are rising." },
-        { "t": "Demand vs. supply shock", "a": "Too much cash chasing too few goods (relief money + stuck cargo ships + energy spikes all stacking up at once)." },
-        { "t": "Real vs. nominal pay", "a": "Getting a 4% raise when prices rise 5% means more dollars on your paycheck, but slightly less stuff in your cart." }
+        {
+          "t": "Inflation",
+          "a": "When prices climb across the whole shop so the same $100 bill buys a lighter grocery cart — US prices roughly doubled since 2000."
+        },
+        {
+          "t": "CPI (Consumer Price Index)",
+          "a": "A giant standardized shopping basket tracked every month to measure how fast everyday costs are rising."
+        },
+        {
+          "t": "Demand vs. supply shock",
+          "a": "Too much cash chasing too few goods (relief money + stuck cargo ships + energy spikes all stacking up at once)."
+        },
+        {
+          "t": "Real vs. nominal pay",
+          "a": "Getting a 4% raise when prices rise 5% means more dollars on your paycheck, but slightly less stuff in your cart."
+        }
       ],
       "feynman": {
         "q": "Someone says: “Inflation slowed down — so why haven’t grocery prices gone back to early 2021?”",
@@ -373,10 +637,22 @@
     },
     "where-the-money-goes": {
       "words": [
-        { "t": "Gross bookings vs. revenue", "a": "Gross bookings ($193.5B) is everything customers put in the cash register; revenue ($52.0B, ~27%) is the slice Uber counts as its own after drivers and restaurants." },
-        { "t": "Operating profit", "a": "What’s actually left from running the core business ($5.6B, 10.7% of revenue) before one-time tax twists." },
-        { "t": "Free cash flow (FCF)", "a": "Real cash left in the bank after paying the bills and buying equipment — profit is an opinion, cash is a fact ($9.8B for Uber in 2025)." },
-        { "t": "Unit economics", "a": "Whether the company makes or loses money on one single ride once discounts and driver pay are counted." }
+        {
+          "t": "Gross bookings vs. revenue",
+          "a": "Gross bookings ($193.5B) is everything customers put in the cash register; revenue ($52.0B, ~27%) is the slice Uber counts as its own after drivers and restaurants."
+        },
+        {
+          "t": "Operating profit",
+          "a": "What’s actually left from running the core business ($5.6B, 10.7% of revenue) before one-time tax twists."
+        },
+        {
+          "t": "Free cash flow (FCF)",
+          "a": "Real cash left in the bank after paying the bills and buying equipment — profit is an opinion, cash is a fact ($9.8B for Uber in 2025)."
+        },
+        {
+          "t": "Unit economics",
+          "a": "Whether the company makes or loses money on one single ride once discounts and driver pay are counted."
+        }
       ],
       "feynman": {
         "q": "Your friend says: “Uber did $193 billion in sales — they must be swimming in profit!” What do you tell them?",
@@ -390,10 +666,22 @@
     },
     "priced-before-profit": {
       "words": [
-        { "t": "ARR / Run rate", "a": "Taking today’s monthly sales speed and multiplying by 12 — like checking your speedometer instead of counting miles driven all year." },
-        { "t": "Burn rate & runway", "a": "Burn rate is how much cash leaves the tank each month; runway is how many months until the tank hits empty." },
-        { "t": "Pre-money vs. post-money", "a": "The pie’s value right before new investors add cash (pre-money) versus right after their check lands in the bank (post-money)." },
-        { "t": "Dilution", "a": "Your percentage slice gets smaller in each funding round, even while a much bigger pie can make your slice worth far more." }
+        {
+          "t": "ARR / Run rate",
+          "a": "Taking today’s monthly sales speed and multiplying by 12 — like checking your speedometer instead of counting miles driven all year."
+        },
+        {
+          "t": "Burn rate & runway",
+          "a": "Burn rate is how much cash leaves the tank each month; runway is how many months until the tank hits empty."
+        },
+        {
+          "t": "Pre-money vs. post-money",
+          "a": "The pie’s value right before new investors add cash (pre-money) versus right after their check lands in the bank (post-money)."
+        },
+        {
+          "t": "Dilution",
+          "a": "Your percentage slice gets smaller in each funding round, even while a much bigger pie can make your slice worth far more."
+        }
       ],
       "feynman": {
         "q": "Someone asks: “How can a startup losing hundreds of millions a month be valued in the hundreds of billions?”",
@@ -402,10 +690,22 @@
     },
     "same-price-different-story": {
       "words": [
-        { "t": "Market cap", "a": "The sticker price on the stock: share price × total shares (Coca-Cola ~$419B, Palantir ~$415B as of Nov 27, 2026)." },
-        { "t": "Enterprise value (EV)", "a": "The true buyout price: market cap + debt − cash. Like buying a house and taking over the mortgage (or finding cash in the safe)." },
-        { "t": "P/E ratio", "a": "How many years of today’s profit you’re paying up front (Coca-Cola ≈ 29 years vs. Palantir ≈ 121 years)." },
-        { "t": "EV/revenue", "a": "Backup yardstick when profits are tiny or missing — how many years of total sales the company’s full price equals." }
+        {
+          "t": "Market cap",
+          "a": "The sticker price on the stock: share price × total shares (Coca-Cola ~$419B, Palantir ~$415B as of Nov 27, 2026)."
+        },
+        {
+          "t": "Enterprise value (EV)",
+          "a": "The true buyout price: market cap + debt − cash. Like buying a house and taking over the mortgage (or finding cash in the safe)."
+        },
+        {
+          "t": "P/E ratio",
+          "a": "How many years of today’s profit you’re paying up front (Coca-Cola ≈ 29 years vs. Palantir ≈ 121 years)."
+        },
+        {
+          "t": "EV/revenue",
+          "a": "Backup yardstick when profits are tiny or missing — how many years of total sales the company’s full price equals."
+        }
       ],
       "feynman": {
         "q": "A friend opens a stock app and asks: “Coca-Cola and Palantir are both ~$415B — does that mean they make the same money?”",

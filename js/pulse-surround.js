@@ -15,7 +15,6 @@
   var ART = {
     "ai-basics": ["#F5F5F3", "#D8B05C", "#2F496D"],
     "ai-wrong": ["#EEE2C9", "#C9B38E", "#C9B38E"],
-    "using-ai": ["#F8F5EA", "#CF6C5E", "#C99537"],
     "searching-ai": ["#F1E7D3", "#B19877", "#B19877"],
     "jobs-school": ["#F5EDDD", "#80493E", "#80493E"],
     "deepfakes": ["#F4F3F6", "#90B550", "#9C81C9"],
@@ -23,9 +22,6 @@
     "health": ["#E8F2EF", "#99CDBF", "#29436B"],
     "ai-agents": ["#F5EFE1", "#C5AB84", "#C5AB84"],
     "agent-built": ["#F4F1E8", "#A58458", "#A58458"],
-    "ai-shopping": ["#F8F4EF", "#CF7136", "#CF7136"],
-    "what-powers-ai": ["#F2F5F5", "#76B3C3", "#C5AB1B"],
-    "robots": ["#F6EDDB", "#AF6843", "#264B47"],
     "open-closed": ["#F3F2F1", "#8CAACA", "#BF7770"],
     "tokenization": ["#F3EFE5", "#AD8D57", "#872A1E"],
     "mortgage-rates": ["#F4EFE2", "#C8AA79", "#C8AA79"],

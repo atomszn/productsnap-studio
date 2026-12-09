@@ -1269,3 +1269,22 @@ body.page-pulse:has(#lib-hero[hidden]) .lib{padding-top:8px}
   .ps-v{font-size:.9rem}
 }
 @media (prefers-reduced-motion:reduce){.play-bar i,.pbar-tr i{transition:none}}
+
+/* ---- Tactile bottom-right paper corner curl on drawn pages (1-time gentle nudge + clickable corner) ---- */
+.pg-curl{position:absolute;right:0;bottom:0;z-index:4;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;overflow:visible;border-bottom-right-radius:10px;--cs:18px}
+.pg-curl::before{content:"";position:absolute;right:0;bottom:0;width:var(--cs);height:var(--cs);background:linear-gradient(315deg,color-mix(in srgb,var(--tc,#2c3e66) 24%,var(--paper)) 0 49%,transparent 51%);transition:width .28s var(--ease-spring,ease),height .28s var(--ease-spring,ease);pointer-events:none}
+.pg-curl::after{content:"";position:absolute;right:0;bottom:0;width:var(--cs);height:var(--cs);background:linear-gradient(135deg,#fffbf2 0 36%,#dfd2b8 50%,transparent 51%);border-top-left-radius:5px;box-shadow:-2px -2px 7px rgba(0,0,0,.18);transition:width .28s var(--ease-spring,ease),height .28s var(--ease-spring,ease),box-shadow .28s ease;pointer-events:none}
+[data-theme="dark"] .pg-curl::before{background:linear-gradient(315deg,color-mix(in srgb,var(--tc,#8fa6d6) 30%,#14110e) 0 49%,transparent 51%)}
+[data-theme="dark"] .pg-curl::after{background:linear-gradient(135deg,#3e372e 0 36%,#27221c 50%,transparent 51%);box-shadow:-2px -2px 8px rgba(0,0,0,.42)}
+@media (hover:hover) and (pointer:fine){.pg-curl:hover{--cs:32px}.pg-curl:hover::after{box-shadow:-4px -4px 12px rgba(0,0,0,.24)}}
+.pg-curl:focus-visible{outline:3px solid var(--tc,var(--ink));outline-offset:-3px;--cs:30px}
+.pg-curl:active{--cs:36px}
+@keyframes pg-curl-peek{
+  0%,100%{width:18px;height:18px}
+  32%{width:38px;height:38px}
+  58%{width:24px;height:24px}
+  78%{width:33px;height:33px}
+}
+.pg-curl.is-hint::before,.pg-curl.is-hint::after{animation:pg-curl-peek 1.75s cubic-bezier(.35,.05,.25,1) both}
+.leaf .pg-curl{display:none}
+@media (prefers-reduced-motion:reduce){.pg-curl::before,.pg-curl::after{transition:none;animation:none}}

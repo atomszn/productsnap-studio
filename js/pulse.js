@@ -973,6 +973,10 @@
       /* taller than the screen: the sketch fits the card's width and scrolls inside it; a small "Scroll" pill says so */
       var more = function () { d.classList.toggle("g-more", btn.scrollHeight - btn.scrollTop - btn.clientHeight > 12); syncMore(d); };
       btn.addEventListener("scroll", more, { passive: true }); img.addEventListener("load", more); requestAnimationFrame(more); setTimeout(more, 500);
+      var curl = el("button", "pg-curl"); curl.type = "button"; curl.setAttribute("aria-label", i === P.length - 1 ? "Finish the book" : "Turn to next page");
+      curl.title = i === P.length - 1 ? "Finish the book" : "Next page";
+      curl.onclick = function (e) { e.stopPropagation(); turn(1); };
+      d.appendChild(curl);
       var nx = P[i + 1]; if (nx) { var pre = new Image(); pre.src = nx.file; }
     }
     var pn = el("span", "pg-num", p.gist ? "Summary" : "page " + i + " of " + b.pages.length); pn.setAttribute("aria-hidden", "true"); d.appendChild(pn); // kept in the page for scripts; shown in the footer (#rd-count) so it never covers the art // drawn pages count on their own, so the number matches the art (gist = "Summary", end card has none)
@@ -1028,6 +1032,23 @@
     }
     host.innerHTML = ""; host.appendChild(pageNode(cur, idx));
     paintChrome(idx);
+    scheduleCurlHint();
+  }
+  var curlHinted = false, curlTimer = 0;
+  function scheduleCurlHint() {
+    clearTimeout(curlTimer); curlTimer = 0;
+    if (curlHinted || !cur || reduce()) return;
+    var P = pages(cur);
+    if (idx <= 0 || idx >= P.length) return;
+    var b = cur, at = idx;
+    curlTimer = setTimeout(function () {
+      if (curlHinted || cur !== b || idx !== at) return;
+      var c = document.querySelector("#page .pg-curl");
+      if (!c) return;
+      curlHinted = true;
+      c.classList.add("is-hint");
+      setTimeout(function () { if (c.isConnected) c.classList.remove("is-hint"); }, 1850);
+    }, 1200);
   }
   function paintChrome(i) {
     var P = pages(cur), end = i >= P.length;
@@ -1154,6 +1175,7 @@
   }
   function hideReader(was) {
     cancelTurn();
+    clearTimeout(curlTimer); curlTimer = 0;
     if (window.PulseSig) PulseSig.stop();
     clearSurround();
     $("reader").hidden = true; document.body.classList.remove("reading"); cur = null;
@@ -1207,7 +1229,7 @@
   var TEXT = null, textLoading = null;
   function loadText() {
     if (TEXT) return Promise.resolve(TEXT);
-    if (!textLoading) textLoading = fetch("data/page-text.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { TEXT = d.pages || d; return TEXT; });
+    if (!textLoading) textLoading = fetch("data/page-text.json?v=20261208g", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { TEXT = d.pages || d; return TEXT; });
     return textLoading;
   }
   function pageLines(b, i) { // i = reader index; 0 = gist page
@@ -1268,7 +1290,7 @@
   function loadPed() {
     if (PED) return Promise.resolve(PED);
     pedFailed = false;
-    if (!pedLoading) pedLoading = fetch("data/pedagogy.json?v=20261208e", { cache: "no-cache" })
+    if (!pedLoading) pedLoading = fetch("data/pedagogy.json?v=20261208g", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { PED = d.books || d; pedFailed = false; return PED; })
       .catch(function (e) { pedLoading = null; pedFailed = true; throw e; });
