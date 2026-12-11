@@ -3,13 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <script>
-      /* Pre-paint reveal gate. Add `js` always, and `reveal-on` only when we
-         can actually run the scroll reveal (motion allowed + IntersectionObserver).
-         The hidden start-state CSS requires BOTH classes, so if this check fails
-         (or JS is off) content stays visible instead of being permanently hidden. */
       (function () {
-        /* No-flash theme: set data-theme on <html> BEFORE first paint, from
-           the saved choice, else the system color-scheme preference. */
         try {
           var t = localStorage.getItem('psnap-theme');
           if (t !== 'dark' && t !== 'light') {
@@ -19,45 +13,37 @@
           }
           if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
         } catch (e) {}
-        var c = ' js';
-        try {
-          var ok =
-            'IntersectionObserver' in window &&
-            !(window.matchMedia &&
-              window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-          if (ok) c += ' reveal-on';
-        } catch (e) {}
-        document.documentElement.className += c;
+        document.documentElement.className += ' js';
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f6efe1" />
+    <meta name="theme-color" content="#fbf5e8" />
 
-    <title>Jeevan Koppu · Product leader &amp; builder | ProductSnap Studio</title>
+    <title>Jeevan · Product leader &amp; builder | ProductSnap Studio</title>
     <meta
       name="description"
-      content="Jeevan Koppu is a product leader and first-principles builder. Five live products: Ticker Terminal, ProductSnap (iOS and Android), Pulse, FlickMango, and Run It Back."
+      content="Jeevan is a product leader and first-principles builder. Five live products: Ticker Terminal, FlickMango, Pulse (29 picture books), Run It Back, and ProductSnap."
     />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Jeevan Koppu · Product leader &amp; builder" />
+    <meta property="og:title" content="Jeevan · ProductSnap Studio" />
     <meta
       property="og:description"
-      content="Jeevan Koppu's product studio: five live products — a 5-second macro decision terminal, an app on both stores, two web apps, and a shelf of picture-book explainers."
+      content="Five live products built from first principles: Ticker Terminal, FlickMango, Pulse, Run It Back, and ProductSnap."
     />
     <meta property="og:site_name" content="ProductSnap Studio" />
-    <meta property="og:url" content="https://productsnap.studio" />
+    <meta property="og:url" content="https://productsnap.studio/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:image" content="https://productsnap.studio/assets/og-home.png" />
+    <meta property="og:image" content="https://productsnap.studio/assets/og-home-v2.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Jeevan Koppu: I turn what if into it is live. Five live products." />
-    <meta name="twitter:image" content="https://productsnap.studio/assets/og-home.png" />
-    <meta name="twitter:title" content="Jeevan Koppu · Product leader &amp; builder" />
+    <meta property="og:image:alt" content="ProductSnap Studio by Jeevan — five live products: Ticker Terminal, FlickMango, Pulse, Run It Back, and ProductSnap." />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/og-home-v2.png" />
+    <meta name="twitter:title" content="Jeevan · ProductSnap Studio" />
     <meta
       name="twitter:description"
-      content="Jeevan Koppu's studio: five live products built from first principles with AI as the build crew."
+      content="Five live products built from first principles: Ticker Terminal, FlickMango, Pulse, Run It Back, and ProductSnap."
     />
 
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -65,9 +51,10 @@
     <link rel="alternate" type="application/atom+xml" title="Pulse — Picture-Book Explainers" href="https://productsnap.studio/feed.xml" />
     <link rel="alternate" type="text/markdown" title="LLMs summary" href="https://productsnap.studio/llms.txt" />
 
-    <!-- Fonts: Caveat / Kalam (handwritten), Inter (body), Fraunces (serif accent) -->
+    <!-- Self-hosted Fonts: Caveat (handwriting), Inter (body), Fraunces (display serif) -->
     <link rel="preload" href="assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
 
     <link rel="stylesheet" href="css/style.css?v=20261207f" />
@@ -79,20 +66,18 @@
     {
       "@type": "Person",
       "@id": "https://productsnap.studio/#jeevan",
-      "name": "Jeevan Koppu",
+      "name": "Jeevan",
       "givenName": "Jeevan",
-      "familyName": "Koppu",
-      "alternateName": "Jeevan",
-      "url": "https://productsnap.studio",
-      "image": "https://productsnap.studio/assets/og-home.png",
+      "url": "https://productsnap.studio/",
+      "image": "https://productsnap.studio/assets/og-home-v2.png",
       "jobTitle": "Product leader",
-      "description": "Product leader and first-principles builder. Ships ideas end to end with AI as the build crew: Ticker Terminal, ProductSnap, Pulse, FlickMango and Run It Back.",
+      "description": "Product leader and first-principles builder shipping Ticker Terminal, FlickMango, Pulse, Run It Back, and ProductSnap.",
       "knowsAbout": [
         "Ticker Terminal",
-        "Pulse picture-book explainers",
-        "ProductSnap PM",
         "FlickMango",
+        "Pulse picture-book explainers",
         "Run It Back",
+        "ProductSnap PM",
         "Product management",
         "Product strategy",
         "User experience"
@@ -100,6 +85,8 @@
       "sameAs": [
         "https://www.linkedin.com/in/jeevan99",
         "https://ticker.productsnap.studio",
+        "https://www.flickmango.com",
+        "https://runitback.me",
         "https://apps.apple.com/us/app/productsnap-pm/id6767971547",
         "https://play.google.com/store/apps/details?id=com.productsnap"
       ]
@@ -108,32 +95,53 @@
       "@type": "WebSite",
       "@id": "https://productsnap.studio/#website",
       "name": "ProductSnap Studio",
-      "url": "https://productsnap.studio",
-      "description": "The creative studio of Jeevan Koppu, a product leader and first-principles builder. Five live products: Ticker Terminal, ProductSnap, Pulse, FlickMango and Run It Back.",
+      "url": "https://productsnap.studio/",
+      "description": "The independent product studio of Jeevan: Ticker Terminal, FlickMango, Pulse, Run It Back, and ProductSnap.",
       "publisher": { "@id": "https://productsnap.studio/#jeevan" },
       "creator": { "@id": "https://productsnap.studio/#jeevan" },
       "inLanguage": "en-US",
-      "image": "https://productsnap.studio/assets/og-home.png"
-    },
-    {
-      "@type": "CreativeWork",
-      "@id": "https://productsnap.studio/#studio",
-      "name": "ProductSnap Studio",
-      "url": "https://productsnap.studio",
-      "headline": "I turn “what if?” into “it’s live.”",
-      "description": "A personal creative studio about learning, building, and turning ideas into things people can actually use.",
-      "creator": { "@id": "https://productsnap.studio/#jeevan" }
+      "image": "https://productsnap.studio/assets/og-home-v2.png"
     },
     {
       "@type": "WebApplication",
       "@id": "https://productsnap.studio/#ticker-terminal",
       "name": "Ticker Terminal",
       "applicationCategory": "FinanceApplication",
-      "description": "A deterministic 4-pillar macro and technical decision terminal delivering one 5-second posture verdict, exact flip triggers, cross-asset liquidity charts, and a glass-box 2007–2026 historical backtest. Informational only, not financial advice.",
+      "description": "A deterministic macro and technical decision terminal delivering a clear market posture in five seconds. Informational only, not financial advice.",
       "url": "https://ticker.productsnap.studio",
       "sameAs": "https://productsnap.studio/projects/ticker-terminal.html",
       "author": { "@id": "https://productsnap.studio/#jeevan" },
-      "creator": { "@id": "https://productsnap.studio/#jeevan" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://productsnap.studio/#flickmango",
+      "name": "FlickMango",
+      "applicationCategory": "EntertainmentApplication",
+      "description": "Five languages. One great Indian movie tonight, filtered to the streaming services you already have.",
+      "url": "https://www.flickmango.com",
+      "sameAs": "https://productsnap.studio/projects/flickmango.html",
+      "author": { "@id": "https://productsnap.studio/#jeevan" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://productsnap.studio/#pulse",
+      "name": "Pulse",
+      "headline": "Big ideas, explained in little picture books.",
+      "description": "29 original illustrated picture books explaining frontier tech, AI, fintech, macro, and money.",
+      "url": "https://productsnap.studio/pulse.html",
+      "author": { "@id": "https://productsnap.studio/#jeevan" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://productsnap.studio/#runitback",
+      "name": "Run It Back",
+      "applicationCategory": "EducationalApplication",
+      "description": "Grade 7 math, no timer. Built for my son.",
+      "url": "https://runitback.me",
+      "sameAs": "https://productsnap.studio/projects/runitback.html",
+      "author": { "@id": "https://productsnap.studio/#jeevan" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
     },
     {
@@ -143,250 +151,238 @@
       "alternateName": "ProductSnap PM",
       "operatingSystem": ["iOS", "Android"],
       "applicationCategory": "EducationalApplication",
-      "description": "A free mobile app that trains product judgment like a muscle, one card at a time. A concept, a story and a short practice set.",
-      "url": "https://productsnap.studio/projects/productsnap.html",
+      "description": "Sharpen your product judgment, one decision a day. Live on iOS and Android.",
+      "url": "https://productsnap.studio/app.html",
       "downloadUrl": "https://apps.apple.com/us/app/productsnap-pm/id6767971547",
       "installUrl": "https://play.google.com/store/apps/details?id=com.productsnap",
       "author": { "@id": "https://productsnap.studio/#jeevan" },
-      "creator": { "@id": "https://productsnap.studio/#jeevan" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    },
-    {
-      "@type": "WebApplication",
-      "@id": "https://productsnap.studio/#flickmango",
-      "name": "FlickMango",
-      "applicationCategory": "EntertainmentApplication",
-      "description": "A free web app that gives one honest answer to “where can I watch this?” for Indian films, by language and the services you already have.",
-      "url": "https://flickmango.com",
-      "sameAs": "https://productsnap.studio/projects/flickmango.html",
-      "author": { "@id": "https://productsnap.studio/#jeevan" },
-      "creator": { "@id": "https://productsnap.studio/#jeevan" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    },
-    {
-      "@type": "WebApplication",
-      "@id": "https://productsnap.studio/#runitback",
-      "name": "Run It Back",
-      "applicationCategory": "EducationalApplication",
-      "description": "A free grade 7 math site: pictures, plain words, and practice that feels less like a test and more like play. No account needed.",
-      "url": "https://runitback.me",
-      "sameAs": "https://productsnap.studio/projects/runitback.html",
-      "author": { "@id": "https://productsnap.studio/#jeevan" },
-      "creator": { "@id": "https://productsnap.studio/#jeevan" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    },
-    {
-      "@type": "CreativeWork",
-      "@id": "https://productsnap.studio/#pulse",
-      "name": "Pulse",
-      "headline": "Small books for big shifts.",
-      "description": "A library of hand-drawn picture books that explain frontier tech, AI, fintech, macro and Money Talk in about five minutes each. Not financial advice.",
-      "url": "https://productsnap.studio/pulse",
-      "author": { "@id": "https://productsnap.studio/#jeevan" },
-      "creator": { "@id": "https://productsnap.studio/#jeevan" },
-      "isPartOf": { "@id": "https://productsnap.studio/#studio" }
     }
   ]
 }
     </script>
-      <link rel="stylesheet" href="css/portfolio.css?v=20261211a" />
+    <link rel="stylesheet" href="css/portfolio.css?v=20261211b" />
     <link rel="stylesheet" href="css/season.css?v=20261208d" />
     <script src="js/season.js?v=20261208d"></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
   </head>
   <body class="page-door" data-feature="tt">
     <a class="skip-link" href="#main">Skip to content</a>
-    <!-- Paper texture background -->
     <div class="paper" aria-hidden="true"></div>
     <div class="paper-dots" aria-hidden="true"></div>
 
-    <!-- Unified top nav — identical chrome on every page (four-route arch) -->
-    <header class="topnav-wrap">
+    <!-- Restrained Studio Header (gives all 5 products equal dignity inside the editorial index) -->
+    <header class="topnav-wrap door-topbar">
       <div class="topnav">
-      <a href="index.html" class="brand" aria-label="ProductSnap Studio home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="6" y="7" width="22" height="26" rx="2.5" />
-            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
-            <circle cx="6" cy="11" r="1.1" />
-            <circle cx="6" cy="17" r="1.1" />
-            <circle cx="6" cy="23" r="1.1" />
-            <circle cx="6" cy="29" r="1.1" />
-            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
-            <path d="M27 31 h3" stroke-width="2" />
-            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
-          </svg>
-        </span>
-        <span class="brand-word">
-          <span class="brand-word-1">ProductSnap</span>
-          <span class="brand-word-2">Studio</span>
-        </span>
-      </a>
+        <a href="index.html" class="brand" aria-label="ProductSnap Studio home" aria-current="page">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="7" width="22" height="26" rx="2.5" />
+              <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+              <circle cx="6" cy="11" r="1.1" />
+              <circle cx="6" cy="17" r="1.1" />
+              <circle cx="6" cy="23" r="1.1" />
+              <circle cx="6" cy="29" r="1.1" />
+              <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+              <path d="M27 31 h3" stroke-width="2" />
+              <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+            </svg>
+          </span>
+          <span class="brand-word">
+            <span class="brand-word-1">ProductSnap</span>
+            <span class="brand-word-2">Studio</span>
+          </span>
+        </a>
 
-      <!-- Desktop nav (>760px) -->
-      <nav class="nav-links" aria-label="Primary">
-        <a href="index.html" class="is-active" aria-current="page">Work</a>
-        <a href="pulse.html">Pulse</a>
-        <a href="app.html">App</a>
-        <a href="sketches.html">Sketches</a>
-        <a href="notes.html">Notes</a>
-        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
-      </nav>
+        <nav class="nav-links" aria-label="Studio pages">
+          <a href="sketches.html">Sketches</a>
+          <a href="notes.html">Notes</a>
+          <a href="about.html">About</a>
+          <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+        </nav>
 
-      <button class="theme-toggle theme-toggle-desktop" type="button"
-              aria-pressed="false" aria-label="Switch to Late Night Mode.">
-        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
-        <span class="tt-label">Late Night Mode</span>
-      </button>
-
-      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-
-      <button class="theme-toggle theme-toggle-compact" type="button"
-              aria-pressed="false" aria-label="Switch to Late Night Mode.">
-        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
-        <span class="tt-label">Late Night Mode</span>
-      </button>
-
-      <!-- Mobile menu button (<=760px) -->
-      <button class="nav-toggle" id="nav-toggle" type="button"
-              aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
-        <span class="nav-toggle-bars" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
-      </button>
-
-      <!-- Mobile nav panel (<=760px) -->
-      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
-        <button class="theme-toggle theme-toggle-panel" type="button"
-              aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <button class="theme-toggle theme-toggle-desktop" type="button"
+                aria-pressed="false" aria-label="Switch to Late Night Mode.">
           <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
           <span class="tt-label">Late Night Mode</span>
         </button>
-        <a href="index.html" class="is-active" aria-current="page">Work</a>
-        <a href="pulse.html">Pulse</a>
-        <a href="app.html">App</a>
-        <a href="sketches.html">Sketches</a>
-        <a href="notes.html">Notes</a>
-        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
-      </nav>
-    </div>
+
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+
+        <button class="theme-toggle theme-toggle-compact" type="button"
+                aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+
+        <button class="nav-toggle" id="nav-toggle" type="button"
+                aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+          <span class="nav-toggle-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+
+        <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+          <button class="theme-toggle theme-toggle-panel" type="button"
+                aria-pressed="false" aria-label="Switch to Late Night Mode.">
+            <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+            <span class="tt-label">Late Night Mode</span>
+          </button>
+          <a href="sketches.html">Sketches</a>
+          <a href="notes.html">Notes</a>
+          <a href="about.html">About</a>
+          <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+        </nav>
+      </div>
     </header>
 
     <a id="top"></a>
 
     <main id="main">
-      <!-- ============================================================ -->
-      <!-- FRONT DOOR V2: One product in full spotlight, all five 1 tap  -->
-      <!-- ============================================================ -->
+      <!-- Ambient desk light — shifts gently with the selected product -->
       <div class="door-ambient" aria-hidden="true"></div>
+
       <section class="door-shell" id="work" aria-labelledby="door-greeting">
-        <!-- Left Rail (Desktop) / Top Greeting (Mobile) -->
+        <!-- Editorial Intro -->
         <header class="door-intro">
           <p class="door-hi" id="door-greeting">Hi, I&rsquo;m <b>Jeevan</b>. Come on in.</p>
           <p class="door-role">Product leader and first-principles builder.</p>
         </header>
 
-        <!-- Centerpiece Spotlight Stage: ONE giant clickable doorway -->
+        <!-- Centerpiece Spotlight: FIVE bespoke miniature worlds, ONE clickable doorway -->
         <div class="door-main">
           <div class="door-stage-wrap">
-            <a class="door-card" id="door-card" data-item="tt" href="https://ticker.productsnap.studio/" target="_blank" rel="noopener noreferrer" aria-label="Ticker Terminal: Deploy, hold or cash? A five-second macro check. Open terminal (opens in a new tab)">
+            <a class="door-card" id="door-card" data-item="tt" href="https://ticker.productsnap.studio/" target="_blank" rel="noopener noreferrer" aria-label="Ticker Terminal: A clear market posture in five seconds. Open terminal (opens in a new tab)">
+              <div class="door-card-glow" aria-hidden="true"></div>
               <div class="door-card-in" id="door-card-in">
-                <div class="door-card-top">
-                  <span class="door-idx" id="door-idx">01 / 05</span>
-                  <span class="door-spec" id="door-spec">MACRO CHECK &middot; ZERO LOGIN</span>
-                </div>
+                <!-- Bespoke World Stage (fixed height = 0px CLS across all 5 worlds) -->
+                <div class="door-world" id="door-world" aria-hidden="true">
 
-                <!-- Bespoke Artwork Window (fixed height = 0px CLS across all 5 states) -->
-                <div class="door-art" id="door-art" aria-hidden="true">
-                  <!-- State 1: Ticker Terminal (static default for no-JS & first paint) -->
-                  <div class="art-plate art-tt" data-art="tt">
-                    <div class="art-tt-modes">
-                      <span>DEPLOY</span>
-                      <i>&middot;</i>
-                      <span>HOLD</span>
-                      <i>&middot;</i>
-                      <span>CASH</span>
-                    </div>
-                    <svg class="art-stroke" viewBox="0 0 320 56" fill="none" preserveAspectRatio="none">
-                      <path class="art-stroke-line" d="M6 34 H58 L74 16 L90 42 L106 24 L122 34 H174 L190 12 L206 38 L222 26 H314" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-                      <circle cx="314" cy="26" r="4" fill="currentColor" />
+                  <!-- WORLD 01: TICKER TERMINAL — Precision financial chart & deterministic instrument -->
+                  <div class="world-scene world-tt" data-art="tt">
+                    <svg class="tt-chart" viewBox="0 0 360 116" fill="none">
+                      <defs>
+                        <linearGradient id="ttFill" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#52E8AC" stop-opacity="0.28" />
+                          <stop offset="100%" stop-color="#52E8AC" stop-opacity="0" />
+                        </linearGradient>
+                      </defs>
+                      <!-- Subtle financial grid & threshold reference lines -->
+                      <line x1="10" y1="22" x2="320" y2="22" stroke="#52E8AC" stroke-opacity="0.14" stroke-dasharray="2 5" />
+                      <line x1="10" y1="54" x2="320" y2="54" stroke="#52E8AC" stroke-opacity="0.18" stroke-dasharray="3 4" />
+                      <line x1="10" y1="86" x2="320" y2="86" stroke="#52E8AC" stroke-opacity="0.12" />
+                      <!-- Instrument scale markings -->
+                      <text x="328" y="25" fill="#52E8AC" fill-opacity="0.62" font-family="ui-monospace,monospace" font-size="9">64</text>
+                      <text x="328" y="57" fill="#52E8AC" fill-opacity="0.52" font-family="ui-monospace,monospace" font-size="9">40</text>
+                      <text x="328" y="89" fill="#52E8AC" fill-opacity="0.38" font-family="ui-monospace,monospace" font-size="9">0</text>
+                      <!-- Authentic market trend curve with subtle area fill -->
+                      <path d="M12 78 C36 74, 52 66, 74 68 C96 70, 112 52, 136 48 C158 44, 174 58, 196 50 C220 42, 240 28, 266 31 C286 33, 300 24, 316 20 L316 94 L12 94 Z" fill="url(#ttFill)" />
+                      <path d="M12 78 C36 74, 52 66, 74 68 C96 70, 112 52, 136 48 C158 44, 174 58, 196 50 C220 42, 240 28, 266 31 C286 33, 300 24, 316 20" stroke="#52E8AC" stroke-width="2.4" stroke-linecap="round" />
+                      <circle cx="316" cy="20" r="4" fill="#52E8AC" />
+                      <circle cx="316" cy="20" r="8" fill="#52E8AC" fill-opacity="0.22" />
                     </svg>
-                    <div class="art-tt-foot">
-                      <span>4 PILLARS</span>
-                      <span>DETERMINISTIC</span>
-                      <span>5 SECONDS</span>
+                    <div class="tt-states">
+                      <span class="tt-pill">Deploy</span>
+                      <span class="tt-pill">Hold</span>
+                      <span class="tt-pill">Cash</span>
                     </div>
                   </div>
 
-                  <!-- State 2: FlickMango (punched amber cinema ticket) -->
-                  <div class="art-plate art-fm" data-art="fm" hidden>
-                    <div class="art-fm-stub">
-                      <span>ADMIT ONE</span>
-                      <span>ROW 04 &middot; SEAT 12</span>
-                      <span>FM-02</span>
-                    </div>
-                    <svg class="art-stroke" viewBox="0 0 320 26" fill="none" preserveAspectRatio="none">
-                      <line class="art-stroke-line" x1="8" y1="13" x2="312" y2="13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 8" />
-                    </svg>
-                    <div class="art-fm-langs">
-                      <span>Hindi</span><span>Telugu</span><span>Tamil</span><span>Malayalam</span><span>Kannada</span>
+                  <!-- WORLD 02: FLICKMANGO — Vintage Indian cinema ticket with bespoke mango-cinema emblem -->
+                  <div class="world-scene world-fm" data-art="fm" hidden>
+                    <div class="fm-ticket-frame">
+                      <div class="fm-emblem-row">
+                        <svg class="fm-mango" viewBox="0 0 88 76" fill="none">
+                          <!-- Warm cinema projector beam -->
+                          <path d="M48 30 L86 14 L86 58 L48 44 Z" fill="#48230B" fill-opacity="0.09" />
+                          <!-- Sprocket halo -->
+                          <circle cx="34" cy="40" r="27" stroke="#48230B" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 4" />
+                          <!-- Bespoke mango-cinema silhouette -->
+                          <path d="M35 16 C48 16, 56 27, 54 41 C52 55, 39 64, 27 61 C18 59, 15 50, 19 38 C22 27, 26 16, 35 16 Z" fill="#D97706" stroke="#48230B" stroke-width="2.2" />
+                          <path d="M34 16 C37 9, 43 7, 48 9" stroke="#48230B" stroke-width="2.2" stroke-linecap="round" />
+                          <path d="M38 14 C44 10, 50 13, 47 18 C43 18, 40 16, 38 14 Z" fill="#48230B" />
+                          <!-- Tiny vintage cinema reel holes inside the mango -->
+                          <circle cx="35" cy="37" r="4" fill="#FFC251" stroke="#48230B" stroke-width="1.6" />
+                          <circle cx="29" cy="48" r="2.6" fill="#FFC251" />
+                          <circle cx="42" cy="47" r="2.6" fill="#FFC251" />
+                          <circle cx="36" cy="27" r="2.4" fill="#FFC251" />
+                        </svg>
+                        <div class="fm-copy-stub">
+                          <span class="fm-admit">INDIAN CINEMA &middot; ADMIT ONE</span>
+                          <span class="fm-seat">Row 04 &middot; Seat 12</span>
+                          <span class="fm-langs">Hindi &middot; Telugu &middot; Tamil &middot; Malayalam &middot; Kannada</span>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  <!-- State 3: Pulse (cloth-bound picture book spread) -->
-                  <div class="art-plate art-pulse" data-art="pulse" hidden>
-                    <div class="art-pulse-spread">
-                      <div class="art-pulse-plate">
+                  <!-- WORLD 03: PULSE — Cozy open picture-book spread with real art, golden bookmark & page curl -->
+                  <div class="world-scene world-pulse" data-art="pulse" hidden>
+                    <div class="pulse-book">
+                      <div class="pulse-pg pulse-pg-l">
                         <img src="assets/pulse/how-starlink-works/cover.webp?v=20261208c" alt="" width="320" height="240" loading="eager" decoding="async" />
                       </div>
-                      <div class="art-pulse-meta">
-                        <span class="art-pulse-k">THE SKETCH LIBRARY</span>
-                        <span class="art-pulse-s">Frontier &middot; AI &middot; Fintech &middot; Macro &middot; Money</span>
+                      <div class="pulse-gutter" aria-hidden="true"></div>
+                      <div class="pulse-pg pulse-pg-r">
+                        <span class="pulse-ch">Book 01</span>
+                        <span class="pulse-cap">The cell tower moves to the sky.</span>
+                        <span class="pulse-lines"><i></i><i></i><i></i></span>
+                        <span class="pulse-curl"></span>
+                      </div>
+                      <span class="pulse-ribbon"></span>
+                    </div>
+                  </div>
+
+                  <!-- WORLD 04: RUN IT BACK — Hand-drawn chocolate fraction bar settling into place on graph paper -->
+                  <div class="world-scene world-rib" data-art="rib" hidden>
+                    <svg class="rib-sketch" viewBox="0 0 340 124" fill="none">
+                      <!-- Three hand-drawn shaded chocolate squares -->
+                      <rect x="20" y="34" width="58" height="50" rx="7" fill="#103D38" fill-opacity="0.9" stroke="#103D38" stroke-width="2.2" />
+                      <rect x="28" y="42" width="42" height="34" rx="3" stroke="#A5EAD5" stroke-opacity="0.38" stroke-width="1.4" />
+                      <rect x="86" y="34" width="58" height="50" rx="7" fill="#103D38" fill-opacity="0.9" stroke="#103D38" stroke-width="2.2" />
+                      <rect x="94" y="42" width="42" height="34" rx="3" stroke="#A5EAD5" stroke-opacity="0.38" stroke-width="1.4" />
+                      <rect x="152" y="34" width="58" height="50" rx="7" fill="#103D38" fill-opacity="0.9" stroke="#103D38" stroke-width="2.2" />
+                      <rect x="160" y="42" width="42" height="34" rx="3" stroke="#A5EAD5" stroke-opacity="0.38" stroke-width="1.4" />
+                      <!-- Target outline for the 4th piece -->
+                      <rect x="218" y="34" width="58" height="50" rx="7" stroke="#103D38" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4" />
+                      <!-- Missing 4th piece settling playfully into place -->
+                      <g class="rib-piece" transform="translate(226 16) rotate(-7)">
+                        <rect x="0" y="0" width="56" height="48" rx="7" fill="#EBFDF7" stroke="#103D38" stroke-width="2.2" />
+                        <text x="28" y="31" text-anchor="middle" fill="#103D38" font-family="Caveat,cursive" font-size="22" font-weight="700">1/4</text>
+                      </g>
+                      <!-- Gentle curved arrow + hand-drawn checkmark -->
+                      <path d="M294 26 C306 34, 306 50, 292 58" stroke="#103D38" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4" />
+                      <path d="M298 80 L306 89 L322 68" stroke="#103D38" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                      <!-- Handwritten fraction note -->
+                      <text x="22" y="109" fill="#103D38" font-family="Caveat,cursive" font-size="20" font-weight="700">3/4 + 1/4 = one whole</text>
+                    </svg>
+                  </div>
+
+                  <!-- WORLD 05: PRODUCTSNAP — Physical layered stack of judgment cards showing a real PM call -->
+                  <div class="world-scene world-ps" data-art="ps" hidden>
+                    <div class="ps-stack">
+                      <div class="ps-card-back"></div>
+                      <div class="ps-card-front">
+                        <span class="ps-card-k">iOS &amp; Android</span>
+                        <p class="ps-card-q">Signups are up 18%. Retention hasn&rsquo;t moved. <b>What would you investigate first?</b></p>
                       </div>
                     </div>
-                    <svg class="art-stroke" viewBox="0 0 320 20" fill="none" preserveAspectRatio="none">
-                      <path class="art-stroke-line" d="M6 10 H248 L256 17 L264 10 H314" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
                   </div>
 
-                  <!-- State 4: Run It Back (mint notebook fraction bar) -->
-                  <div class="art-plate art-rib" data-art="rib" hidden>
-                    <div class="art-rib-bars">
-                      <span class="rib-q is-fill"></span>
-                      <span class="rib-q is-fill"></span>
-                      <span class="rib-q is-fill"></span>
-                      <span class="rib-q is-sketch">?</span>
-                    </div>
-                    <svg class="art-stroke" viewBox="0 0 320 26" fill="none" preserveAspectRatio="none">
-                      <path class="art-stroke-line" d="M10 14 Q160 7 310 14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-                    </svg>
-                    <div class="art-rib-foot">
-                      <span>3/4 + 1/4 = 1</span>
-                      <span>NO CLOCK &middot; HINTS WHEN ASKED</span>
-                    </div>
-                  </div>
+                </div>
 
-                  <!-- State 5: ProductSnap (violet daily judgment flashcard) -->
-                  <div class="art-plate art-ps" data-art="ps" hidden>
-                    <div class="art-ps-deck">
-                      <span class="art-ps-eyebrow">DAILY JUDGMENT REP</span>
-                      <span class="art-ps-q">Ship or wait?</span>
-                    </div>
-                    <svg class="art-stroke" viewBox="0 0 320 22" fill="none" preserveAspectRatio="none">
-                      <path class="art-stroke-line" d="M10 11 H268 M282 11 H310" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-                    </svg>
-                    <div class="art-ps-foot">
-                      <span>iOS &amp; ANDROID</span>
-                      <span>SOLO AI BUILD</span>
-                    </div>
-                  </div>
+                <!-- SIGNATURE INTERACTION: One continuous pencil line that physically morphs across all 5 products -->
+                <div class="door-morph-wrap" aria-hidden="true">
+                  <svg class="door-morph-svg" viewBox="0 0 360 22" fill="none" preserveAspectRatio="none">
+                    <path id="door-morph-path" d="M4 17 L40 15 L76 13 L112 14 L148 9 L184 11 L220 7 L256 9 L292 5 L328 6 L356 3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
                 </div>
 
                 <h1 class="door-title" id="door-title">Ticker Terminal</h1>
-                <p class="door-promise" id="door-promise">Deploy, hold or cash? A five-second macro check.</p>
+                <p class="door-promise" id="door-promise">A clear market posture in five seconds.</p>
 
                 <div class="door-action-row">
                   <span class="door-cta" id="door-cta">
@@ -399,22 +395,15 @@
             </a>
           </div>
 
-          <!-- Browse controls (outside the single feature link — zero confusion) -->
+          <!-- Single Clean Progress System (outside the card link) -->
           <div class="door-controls">
             <div class="door-nav" role="group" aria-label="Browse studio products">
               <button type="button" class="door-btn" id="door-prev" aria-label="Previous product">
-                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
               </button>
               <span class="door-count" id="door-count">1 of 5</span>
-              <div class="door-pips" aria-hidden="true">
-                <button type="button" class="door-pip is-on" data-pip="0" tabindex="-1" aria-label="Show Ticker Terminal"></button>
-                <button type="button" class="door-pip" data-pip="1" tabindex="-1" aria-label="Show FlickMango"></button>
-                <button type="button" class="door-pip" data-pip="2" tabindex="-1" aria-label="Show Pulse"></button>
-                <button type="button" class="door-pip" data-pip="3" tabindex="-1" aria-label="Show Run It Back"></button>
-                <button type="button" class="door-pip" data-pip="4" tabindex="-1" aria-label="Show ProductSnap"></button>
-              </div>
               <button type="button" class="door-btn" id="door-next" aria-label="Next product">
-                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
               </button>
             </div>
             <a class="door-story" id="door-story" href="projects/ticker-terminal.html">
@@ -425,7 +414,7 @@
           </div>
         </div>
 
-        <!-- Open directly: all 5 destinations in exact priority order, 1 tap straight in -->
+        <!-- Editorial Product Index: balanced on every screen (320px to 1440px), 1 tap straight in -->
         <nav class="door-direct" aria-labelledby="door-direct-k">
           <p class="door-direct-k" id="door-direct-k">Open directly</p>
           <ul class="door-direct-list">
@@ -470,21 +459,20 @@
           </ul>
         </nav>
 
-        <!-- Warm Payoff: Atom (panting in Day, sleeping in Late Night) + LinkedIn -->
-        <aside class="door-atom-card" id="contact" data-atom-interactive aria-label="Built by Jeevan, supervised by Atom">
+        <!-- Frameless Atom Closing: sits naturally on the studio paper (no enclosing box!) -->
+        <aside class="door-atom-band" id="contact" data-atom-interactive aria-label="Built by Jeevan, supervised by Atom">
           <figure class="door-atom-fig">
             <button type="button" class="atom-tap door-atom-btn" aria-label="Tap Atom for a handwritten build note">
-              <img class="door-atom-img door-atom-day" src="assets/wires/atom.webp?v=20261211a" width="140" height="140" decoding="async" loading="eager" alt="Hand-drawn pencil portrait of Atom, a happy black English Labrador panting with a warm smile" />
-              <img class="door-atom-img door-atom-night" src="assets/wires/atom-night.webp?v=20261211a" width="140" height="140" decoding="async" loading="lazy" alt="Hand-drawn chalk sketch of Atom, a black English Labrador peacefully curled up asleep" />
-              <span class="door-atom-cue" aria-hidden="true">tap Atom &#x1f43e;</span>
+              <img class="door-atom-img door-atom-day" src="assets/wires/atom.webp?v=20261211b" width="160" height="160" decoding="async" loading="eager" alt="Hand-drawn pencil portrait of Atom, a happy five-year-old black English Labrador panting with a warm smile" />
+              <img class="door-atom-img door-atom-night" src="assets/wires/atom-night.webp?v=20261211b" width="160" height="160" decoding="async" loading="lazy" alt="Hand-drawn chalk sketch of Atom, a black English Labrador peacefully curled up asleep" />
+              <span class="door-atom-cue" aria-hidden="true">tap Atom</span>
             </button>
           </figure>
           <div class="door-atom-copy">
             <p class="door-atom-h">Built by <b>Jeevan</b>. Supervised by <b>Atom</b>.</p>
-            <p class="door-atom-sub">Got a messy problem? I&rsquo;m listening.</p>
+            <p class="door-atom-sub" id="door-atom-sub">Five years old. Very particular about treats.</p>
             <span class="atom-stamp door-atom-stamp" role="status" aria-live="polite" hidden></span>
             <a href="https://www.linkedin.com/in/jeevan99" class="door-li" target="_blank" rel="noopener noreferrer">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
               <span>Say hi on LinkedIn</span>
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
               <span class="sr-only"> (opens in a new tab)</span>
@@ -497,7 +485,7 @@
     <footer class="footer door-footer">
       <div class="foot-inner">
         <span class="foot-brand">
-          <svg width="20" height="20" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="6" y="7" width="22" height="26" rx="2.5"/>
             <circle cx="6" cy="14" r="1"/>
             <circle cx="6" cy="20" r="1"/>
@@ -509,11 +497,10 @@
         <p class="foot-contact">
           <a href="sketches.html">Sketches</a> &middot;
           <a href="notes.html">Notes</a> &middot;
-          <a href="app.html">App</a> &middot;
           <a href="about.html">About</a> &middot;
           <a href="privacy.html">Privacy</a> &middot;
           <a href="contact.html">Contact</a> &middot;
-          <a class="foot-li" href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a><span class="foot-paw" aria-hidden="true">&#x1f43e;</span>
+          <a class="foot-li" href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </p>
       </div>
     </footer>
@@ -521,10 +508,7 @@
     <script src="js/nav.js" defer></script>
     <script src="js/touches.js?v=20261207f" defer></script>
     <script src="js/theme.js" defer></script>
-    <script src="js/reveal.js?v=20261207b" defer></script>
-    <script src="js/main.js?v=20261211a" defer></script>
-    <script src="js/projects.js?v=20261207b" defer></script>
-    <!-- Privacy-friendly analytics (Umami) — cookieless, deferred, no-op until configured. See README. -->
+    <script src="js/main.js?v=20261211b" defer></script>
     <script src="js/analytics.js?v=20261208b" defer></script>
   </body>
 </html>

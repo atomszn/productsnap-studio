@@ -303,14 +303,12 @@
       });
   }
 
-  /* ---------- Front Door V2: One Product at a Time Spotlight Stage ---------- */
+  /* ---------- Front Door V3: Five Miniature Worlds + Morphing Signature Stroke ---------- */
   function initStudioDoor() {
     const card = document.getElementById("door-card");
     if (!card) return;
     const prevBtn = document.getElementById("door-prev");
     const nextBtn = document.getElementById("door-next");
-    const idxEl = document.getElementById("door-idx");
-    const specEl = document.getElementById("door-spec");
     const titleEl = document.getElementById("door-title");
     const promiseEl = document.getElementById("door-promise");
     const ctaTextEl = document.getElementById("door-cta-t");
@@ -320,81 +318,128 @@
     const storyEl = document.getElementById("door-story");
     const storyTextEl = document.getElementById("door-story-t");
     const liveEl = document.getElementById("door-live");
+    const morphPath = document.getElementById("door-morph-path");
+    const atomSub = document.getElementById("door-atom-sub");
     const artPlates = Array.from(document.querySelectorAll("[data-art]"));
-    const pips = Array.from(document.querySelectorAll("[data-pip]"));
     const directs = Array.from(document.querySelectorAll("[data-direct]"));
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const STORE_KEY = "psnap-door-idx";
+    const VISIT_KEY = "psnap-visits";
 
+    /* Returning-visitor gentle Atom greeting */
+    try {
+      const visits = (parseInt(localStorage.getItem(VISIT_KEY), 10) || 0) + 1;
+      localStorage.setItem(VISIT_KEY, String(visits));
+      if (atomSub && visits >= 3 && visits % 2 === 1) {
+        atomSub.textContent = "Welcome back. Atom still expects treats.";
+      }
+    } catch (e) {}
+
+    /* 11-point shared coordinate geometry for smooth SVG line morphing */
+    const X = [4, 40, 76, 112, 148, 184, 220, 256, 292, 328, 356];
     const ITEMS = [
       {
         id: "tt",
-        num: "01 / 05",
-        spec: "MACRO CHECK · ZERO LOGIN",
         name: "Ticker Terminal",
-        promise: "Deploy, hold or cash? A five-second macro check.",
+        promise: "A clear market posture in five seconds.",
         cta: "Open terminal",
         href: "https://ticker.productsnap.studio/",
         ext: true,
         story: "projects/ticker-terminal.html",
-        storyLabel: "Read the story"
+        storyLabel: "Read the story",
+        ys: [17, 15, 13, 14, 9, 11, 7, 9, 5, 6, 3],
+        dash: ""
       },
       {
         id: "fm",
-        num: "02 / 05",
-        spec: "MOVIE NIGHT · 5 LANGUAGES",
         name: "FlickMango",
-        promise: "Five languages. One Indian film for tonight.",
+        promise: "Five languages. One great movie tonight.",
         cta: "Pick a film",
         href: "https://www.flickmango.com/",
         ext: true,
         story: "projects/flickmango.html",
-        storyLabel: "Read the story"
+        storyLabel: "Read the story",
+        ys: [11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11],
+        dash: "6 8"
       },
       {
         id: "pulse",
-        num: "03 / 05",
-        spec: "29 PICTURE BOOKS · ~5 MIN",
         name: "Pulse",
-        promise: "AI, tech and money in 29 picture books.",
-        cta: "Browse books",
+        promise: "Big ideas, explained in little picture books.",
+        cta: "Browse 29 books",
         href: "pulse.html",
         ext: false,
         story: "stories/where-the-money-goes/",
-        storyLabel: "Try Story Mode"
+        storyLabel: "Try Story Mode",
+        ys: [9, 9, 9, 9, 9, 9, 9, 9, 18, 9, 9],
+        dash: ""
       },
       {
         id: "rib",
-        num: "04 / 05",
-        spec: "GRADE 7 MATH · NO TIMER",
         name: "Run It Back",
         promise: "Grade 7 math, no timer. Built for my son.",
         cta: "Try math",
         href: "https://runitback.me/",
         ext: true,
         story: "projects/runitback.html",
-        storyLabel: "Read the story"
+        storyLabel: "Read the story",
+        ys: [13, 11, 10, 9.5, 9, 9, 9.5, 10, 11, 12, 13],
+        dash: ""
       },
       {
         id: "ps",
-        num: "05 / 05",
-        spec: "iOS & ANDROID · SOLO AI BUILD",
         name: "ProductSnap",
-        promise: "One product judgment call a day.",
-        cta: "See the app",
+        promise: "Sharpen your product judgment, one decision a day.",
+        cta: "Get the app",
         href: "app.html",
         ext: false,
         story: "projects/productsnap.html",
-        storyLabel: "Read the story"
+        storyLabel: "Read the story",
+        ys: [11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 4],
+        dash: ""
       }
     ];
 
+    function buildPath(ys) {
+      let d = "M" + X[0] + " " + ys[0].toFixed(1);
+      for (let k = 1; k < X.length; k++) d += " L" + X[k] + " " + ys[k].toFixed(1);
+      return d;
+    }
+
     let cur = 0;
+    let curYs = ITEMS[0].ys.slice();
     let swapTimer = 0;
+    let rafId = 0;
+
     try {
       const saved = parseInt(sessionStorage.getItem(STORE_KEY), 10);
-      if (!Number.isNaN(saved) && saved >= 0 && saved < ITEMS.length) cur = saved;
+      if (!Number.isNaN(saved) && saved >= 0 && saved < ITEMS.length) {
+        cur = saved;
+        curYs = ITEMS[cur].ys.slice();
+      }
     } catch (e) {}
+
+    function morphTo(targetYs, dash, instant) {
+      if (!morphPath) return;
+      cancelAnimationFrame(rafId);
+      morphPath.style.strokeDasharray = dash || "none";
+      if (instant || reduced) {
+        curYs = targetYs.slice();
+        morphPath.setAttribute("d", buildPath(curYs));
+        return;
+      }
+      const startYs = curYs.slice();
+      const t0 = performance.now();
+      const dur = 340;
+      function frame(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        for (let k = 0; k < X.length; k++) curYs[k] = startYs[k] + (targetYs[k] - startYs[k]) * e;
+        morphPath.setAttribute("d", buildPath(curYs));
+        if (p < 1) rafId = requestAnimationFrame(frame);
+      }
+      rafId = requestAnimationFrame(frame);
+    }
 
     function applyState(i, announce) {
       const item = ITEMS[i];
@@ -412,8 +457,6 @@
         "aria-label",
         item.name + ": " + item.promise + " " + item.cta + (item.ext ? " (opens in a new tab)" : "")
       );
-      if (idxEl) idxEl.textContent = item.num;
-      if (specEl) specEl.textContent = item.spec;
       if (titleEl) titleEl.textContent = item.name;
       if (promiseEl) promiseEl.textContent = item.promise;
       if (ctaTextEl) ctaTextEl.textContent = item.cta;
@@ -423,8 +466,8 @@
       if (storyEl) storyEl.setAttribute("href", item.story);
       if (storyTextEl) storyTextEl.textContent = item.storyLabel;
       artPlates.forEach((p) => { p.hidden = p.getAttribute("data-art") !== item.id; });
-      pips.forEach((p, k) => { p.classList.toggle("is-on", k === i); });
       directs.forEach((d) => { d.classList.toggle("is-current", d.getAttribute("data-direct") === item.id); });
+      morphTo(item.ys, item.dash, !announce);
       try { sessionStorage.setItem(STORE_KEY, String(i)); } catch (e) {}
       if (announce && liveEl) liveEl.textContent = (i + 1) + " of " + ITEMS.length + ": " + item.name + ". " + item.promise;
     }
@@ -443,16 +486,13 @@
       swapTimer = setTimeout(() => {
         applyState(cur, announce);
         requestAnimationFrame(() => card.classList.remove("is-swapping"));
-      }, 115);
+      }, 110);
     }
 
     if (prevBtn) prevBtn.addEventListener("click", () => show(cur - 1, true));
     if (nextBtn) nextBtn.addEventListener("click", () => show(cur + 1, true));
-    pips.forEach((p) => {
-      p.addEventListener("click", () => show(parseInt(p.getAttribute("data-pip"), 10) || 0, true));
-    });
 
-    /* Horizontal swipe on the spotlight card (optional delight on phones) */
+    /* Optional horizontal phone swipe on the spotlight card */
     let sx = 0, sy = 0, swiping = false;
     card.addEventListener("touchstart", (e) => {
       if (e.touches.length !== 1) return;
@@ -468,7 +508,6 @@
       }
     }, { passive: true });
 
-    /* Keyboard arrow support when focused on browse controls */
     const navWrap = document.querySelector(".door-nav");
     if (navWrap) {
       navWrap.addEventListener("keydown", (e) => {
@@ -477,7 +516,6 @@
       });
     }
 
-    /* Restore saved selection cleanly on back/forward bfcache */
     window.addEventListener("pageshow", () => {
       try {
         const saved = parseInt(sessionStorage.getItem(STORE_KEY), 10);
