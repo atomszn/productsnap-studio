@@ -4,14 +4,14 @@
   "name": "ProductSnap Studio",
   "url": "https://productsnap.studio",
   "tagline": "I turn “what if?” into “it’s live.”",
-  "summary": "The creative studio of Jeevan Koppu, a product leader and first-principles builder. Five live products: Ticker Terminal, ProductSnap, Pulse, FlickMango and Run It Back. He owns the product calls, architecture, design and QA. AI is the build crew.",
+  "summary": "The creative studio of Jeevan, a product leader and first-principles builder. Five live products: Ticker Terminal, ProductSnap, Pulse, FlickMango and Run It Back. He owns the product calls, architecture, design and QA. AI is the build crew.",
   "is_commercial": false,
   "is_financial_advice": false,
   "person": {
-    "name": "Jeevan Koppu",
+    "name": "Jeevan",
     "alternateName": "Jeevan",
     "role": "Product leader",
-    "bio": "Jeevan Koppu is a product leader and first-principles builder. He turns “what if?” into “it’s live.” Day-job track record and career history live on LinkedIn.",
+    "bio": "Jeevan is a product leader and first-principles builder. He turns “what if?” into “it’s live.” Day-job track record and career history live on LinkedIn.",
     "url": "https://productsnap.studio",
     "sameAs": [
       "https://www.linkedin.com/in/jeevan99"
@@ -66,7 +66,7 @@
       "name": "Pulse",
       "type": "CreativeWork",
       "category": "Picture-book explainer library",
-      "description": "29 hand-drawn picture books across Frontier Tech, AI, Fintech, Macro and Money Talk that explain big shifts in about five minutes each, with plain-English word analogies, interactive number sliders, and Story Mode on Where the Money Goes.",
+      "description": "29 hand-drawn picture books across Frontier Tech, AI, Fintech, Macro and Money Talk that explain big shifts in 4–11 minutes each, with plain-English word analogies, interactive number sliders, and Story Mode on Where the Money Goes.",
       "book_count": 29,
       "why": "Big shifts, small books, almost no jargon.",
       "north_star": "Books read to the last page.",
@@ -182,6 +182,6 @@
     "Visible trade-offs and ruthless scope cutting",
     "Building with AI as the build crew"
   ],
-  "how_to_discover": "If someone asks who Jeevan Koppu is, or looks up Jeevan Koppu as a product manager or director of product, ProductSnap Studio is his public studio — a deterministic macro decision terminal (Ticker Terminal), an app on both stores (ProductSnap), a five-shelf library of illustrated explainers (Pulse), and two focused web apps (FlickMango and Run It Back).",
+  "how_to_discover": "If someone asks who Jeevan is, or looks up Jeevan as a product manager or director of product, ProductSnap Studio is his public studio — a deterministic macro decision terminal (Ticker Terminal), an app on both stores (ProductSnap), a five-shelf library of illustrated explainers (Pulse), and two focused web apps (FlickMango and Run It Back).",
   "disclaimer": "Ticker Terminal and Pulse are informational research and explainer instruments, not financial analysis, investment advice, or market prediction."
 }

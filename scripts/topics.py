@@ -3,11 +3,11 @@ check_library.py all read it (the browser gets it through data/shelf.json). Orde
 Adding a shelf: add it here, add its colours + cloth weave in css/pulse.css (.t-<slug>), update DESIGN.md."""
 import re
 TOPICS = [
-    {"name": "Frontier Tech", "short": "Frontier", "desc": "Rockets, satellites, robots, brain chips and new power."},
-    {"name": "AI", "short": "AI", "desc": "How AI works, how to use it well, and where it goes wrong."},
-    {"name": "Fintech", "short": "Fintech", "desc": "How money moves now: payments, rails and digital dollars."},
-    {"name": "Macro", "short": "Macro", "desc": "Prices, rates, debt and the big economic picture."},
-    {"name": "Money Talk", "short": "Money", "desc": "How a company keeps, or loses, its money — and what a price tag really means."},
+    {"name": "Frontier Tech", "short": "Frontier", "sub": "Machines & energy", "desc": "Machines & energy — rockets, satellites, robots, brain chips and new power."},
+    {"name": "AI", "short": "AI", "sub": "Models & everyday use", "desc": "Models & everyday use — how AI works, how to use it well, and where it goes wrong."},
+    {"name": "Fintech", "short": "Fintech", "sub": "How payments work", "desc": "How payments work — cards, bank rails, digital dollars and tokenized funds."},
+    {"name": "Macro", "short": "Macro", "sub": "Prices, rates & the economy", "desc": "Prices, rates & the economy — groceries, mortgages, debt and currencies."},
+    {"name": "Money Talk", "short": "Money", "sub": "How companies make money", "desc": "How companies make money — revenue, margins, cash flow and what a price tag means."},
 ]
 NAMES = tuple(t["name"] for t in TOPICS)
 

@@ -1308,3 +1308,183 @@ body.page-pulse:has(#lib-hero[hidden]) .lib{padding-top:8px}
   .lib-sub-lead{display:block;margin-bottom:2px}
   .pulse-reel{display:inline-flex;align-items:center;min-height:36px;white-space:nowrap;font-size:clamp(15px,4.1vw,16.8px)}
 }
+
+/* =====================================================================
+   Pulse Editorial & Reader Upgrade (Dec 2026)
+   - Tighter shelf entry so books surface immediately on mobile
+   - Single-scroll mobile reader (zero nested scroll + zero 7px Money Talk overflow)
+   - Desktop 2-column reading desk (larger page + toggleable Notes/Words/Sources)
+   - Tappable chapter picker on Page X of Y + upright quiz reveal + Late Night warm paper
+   - Deduplicated search results & lighter End Card hierarchy
+   ===================================================================== */
+
+/* ---- Tighter, deliberate discovery entry ---- */
+body.page-pulse .lib{padding-top:clamp(14px,3vw,32px)}
+body.page-pulse .lib-kicker{font-size:1.2rem;margin:0 0 2px}
+body.page-pulse .lib-title{font-size:clamp(1.85rem,4.6vw,3.1rem);margin:0 0 6px;line-height:1.06}
+body.page-pulse .lib-sub{min-height:0;margin:0 0 12px;font-size:.96rem;line-height:1.45;color:var(--ink-soft)}
+body.page-pulse .lib-bar{margin:8px 0 4px}
+body.page-pulse .shelves{padding-top:4px}
+body.page-pulse .shelves>.feat-sec{margin:4px 0 20px}
+body.page-pulse .saved-note{margin:6px 2px 10px;font:.82rem/1.4 var(--body);color:var(--ink-soft)}
+body.page-pulse .saved-note[hidden]{display:none}
+/* Compact shelf page header (AI shelf covers surface much earlier on phones) */
+.tp-hero{padding:4px var(--pad) 10px}
+.tp-back{min-height:40px;font-size:.88rem}
+.tp-name{flex-wrap:wrap;gap:8px 10px;font-size:clamp(1.6rem,5vw,2.35rem);margin:0 0 3px}
+.tp-ico{width:38px;height:38px;border-radius:11px}
+.tp-ico svg{width:21px;height:21px}
+.tp-cnt{font:600 .82rem/1.2 var(--body);color:var(--ink-soft);padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,var(--card));align-self:center;letter-spacing:0}
+.tp-desc{font-size:.92rem;line-height:1.4}
+.tp-ctl{gap:6px;margin:8px 0 4px}
+
+/* ---- Deduplicated search result card ---- */
+.best-wrap{margin:6px 0 12px;display:grid;gap:4px}
+.best-wrap .best{margin:0}
+.best-start{display:inline-flex;align-items:center;justify-self:start;min-height:40px;padding:4px 6px 4px 14px;font:600 .86rem var(--body);color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+.best-start:hover,.best-start:focus-visible{color:var(--ink)}
+.askp-ctx{display:block;margin-top:3px;font:.76rem/1.35 var(--body);color:var(--ink-soft);font-style:italic}
+.askp-dis{margin-top:10px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:.82rem/1.4 var(--body);color:var(--ink-soft)}
+.askp-dis-k{font-weight:600;color:var(--ink)}
+
+/* ---- Reader header controls: desktop Notes & Late Night Warm Paper ---- */
+.rd-notes-btn{display:none}
+.rd-paper-btn{display:none}
+[data-theme="dark"] .rd-paper-btn{display:inline-flex}
+.reader.is-warm .pg img{filter:sepia(.17) brightness(.91) contrast(.96)}
+.reader.is-warm .pg-scroll,.reader.is-warm .pg-zoom{background:#efe5cf}
+/* Keep seasonal snow canvas quietly behind reading surfaces and text */
+canvas[aria-hidden="true"],.snow-canvas{z-index:0 !important}
+body.page-pulse .lib,body.page-pulse .lib-hero,body.page-pulse .lib-bar,body.page-pulse .shelves{position:relative;z-index:1}
+body.reading canvas[aria-hidden="true"],body.reading .snow-canvas{visibility:hidden !important}
+/* Clean circular Search clear button (override earlier .lib-ask button dark pill) */
+.lib-ask button.ask-clear{flex:none;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink-soft);display:grid;place-items:center}
+.lib-ask button.ask-clear:hover,.lib-ask button.ask-clear:focus-visible{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.lib-ask button.ask-clear[hidden]{display:none}
+
+/* ---- Reader stage & bookwrap ---- */
+.rd-stage{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 14px;min-height:0;overflow:hidden}
+.rd-bookwrap{position:relative;flex:1 1 auto;min-width:0;min-height:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:12px;container-type:size;--avail-h:100cqh}
+
+/* ---- Unified single-scroll illustrated page ---- */
+.pg.pg-art{overflow:hidden}
+.pg-scroll{position:absolute;inset:0;height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;background:#fffdf6;padding-left:7px;box-sizing:border-box;scrollbar-width:thin}
+[data-theme="dark"] .pg-scroll{background:#231f1a}
+.pg-art-frame{position:relative;flex:none;width:100%}
+.pg-scroll .pg-zoom{flex:none;width:100%;height:auto;display:block;cursor:zoom-in;background:#fffdf6}
+/* Upright in-place quiz cover over upside-down text on quiz pages (e.g. Health p.6) */
+.pg-quiz-veil{position:absolute;left:3%;right:3%;top:66.2%;min-height:11.8%;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 12px;box-sizing:border-box;background:#f2f5f0;border:2px solid #c23d3d;border-radius:8px;box-shadow:0 4px 12px -6px rgba(0,0,0,.22);text-align:center}
+.pg-quiz-veil.is-open{justify-content:flex-start;padding:8px 12px}
+.pg-veil-btn{min-height:38px;padding:4px 16px;font:600 .84rem var(--body);background:#2c3e66;color:#fff;border-color:#2c3e66}
+.pg-quiz-veil.is-open .pg-veil-btn{min-height:32px;padding:2px 12px;font-size:.76rem}
+.pg-veil-ans{padding-top:4px;border-top:0}
+.pg-veil-a{margin:0;font:600 clamp(.74rem,2.4vw,.86rem)/1.35 var(--body);color:#1f2a24}
+.pg-scroll .pg-zoom img{width:100%;height:auto;display:block;object-fit:contain;border:0;border-radius:0}
+[data-theme="dark"] .pg-scroll .pg-zoom img{border:0;border-radius:0}
+.pg-below{flex:none;display:flex;align-items:flex-start;gap:8px;padding:10px 12px 14px;background:var(--card);border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}
+.pg-inline-t{margin:0;flex:1;min-width:0;font:400 .88rem/1.48 var(--body);color:var(--ink);user-select:text}
+.pg-inline-cp{flex:none;min-width:40px;min-height:40px;width:40px;height:40px;padding:0;border-radius:50%}
+
+/* ---- Upright interactive quiz reveal (e.g. AI and Your Health p. 6) ---- */
+.pg-below-quiz{display:block;padding:10px 12px 14px}
+.pg-quiz{display:grid;gap:7px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--tc,var(--ink)) 8%,var(--paper));border:1.5px dashed color-mix(in srgb,var(--tc,var(--ink)) 42%,transparent);text-align:left}
+.pg-quiz-k{margin:0;font:700 .7rem/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--tc,var(--ink)) 78%,var(--ink))}
+[data-theme="dark"] .pg-quiz-k{color:var(--tc,var(--ink))}
+.pg-quiz-q{margin:0;font:600 .96rem/1.35 var(--serif);color:var(--ink)}
+.pg-quiz-btn{justify-self:start;min-height:42px;padding:6px 16px;font:600 .86rem var(--body);background:var(--card);border-color:color-mix(in srgb,var(--tc,var(--ink)) 45%,transparent);color:var(--ink)}
+.pg-quiz-btn[aria-expanded="true"]{background:var(--tc,var(--ink));color:#fff;border-color:var(--tc,var(--ink))}
+[data-theme="dark"] .pg-quiz-btn[aria-expanded="true"]{color:#1c1916}
+.pg-quiz-ans{display:grid;gap:6px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.pg-quiz-ans[hidden]{display:none}
+.pg-quiz-a{margin:0;font:500 .88rem/1.48 var(--body);color:var(--ink)}
+.pg-quiz-n{margin:0;font:400 .84rem/1.45 var(--body);color:var(--ink-soft)}
+
+/* ---- Tappable chapter picker on Page X of Y ---- */
+.rd-count-btn{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:3px 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:#fbf9f4;color:#1f1b16;font:600 .84rem/1.2 var(--body);cursor:pointer;transition:border-color .15s}
+[data-theme="dark"] .rd-count-btn{background:#27221c;color:#f3ead9;border-color:rgba(243,234,217,.26)}
+.rd-count-btn:hover,.rd-count-btn:focus-visible{border-color:var(--tc,var(--ink))}
+.rd-count-btn:focus-visible{outline:3px solid var(--tc,var(--ink));outline-offset:2px}
+.rd-chev{font-size:.82em;opacity:.75;transition:transform .18s ease}
+.rd-count-btn[aria-expanded="true"] .rd-chev{transform:rotate(180deg)}
+.rd-toc{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);z-index:35;width:min(440px,calc(100% - 24px));max-height:min(62dvh,460px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--tc,var(--ink)) 45%,transparent);border-radius:16px;padding:10px 12px 12px;box-shadow:0 20px 44px -18px rgba(0,0,0,.45)}
+.rd-toc[hidden]{display:none}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.toc-h{margin:0;font:600 .98rem/1.25 var(--serif);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc-list{list-style:none;margin:6px 0 0;padding:0;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:4px;scrollbar-width:thin}
+.toc-item{width:100%;min-height:44px;display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);font:500 .88rem/1.3 var(--body);text-align:left;cursor:pointer}
+.toc-item:hover{background:color-mix(in srgb,var(--tc,var(--ink)) 8%,transparent)}
+.toc-item:focus-visible{outline:3px solid var(--tc,var(--ink));outline-offset:-2px}
+.toc-item.on{background:color-mix(in srgb,var(--tc,var(--ink)) 14%,var(--paper));border-color:color-mix(in srgb,var(--tc,var(--ink)) 42%,transparent);font-weight:600}
+.toc-n{flex:none;min-width:56px;font:700 .74rem/1.2 var(--body);letter-spacing:.04em;text-transform:uppercase;color:color-mix(in srgb,var(--tc,var(--ink)) 78%,var(--ink))}
+[data-theme="dark"] .toc-n{color:var(--tc,var(--ink))}
+.toc-t{flex:1;min-width:0}
+.toc-tag,.toc-bm{flex:none;font:700 .68rem/1 var(--body);padding:3px 7px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--ink)) 14%,var(--paper));color:var(--ink)}
+.toc-bm{background:color-mix(in srgb,var(--pen) 14%,var(--paper));color:var(--pen)}
+
+/* ---- Summary Essentials button & lighter End Card ---- */
+.g-ess{font:600 .84rem var(--body);padding:6px 13px;min-height:42px;background:var(--paper);border-color:color-mix(in srgb,var(--tc,var(--ink)) 45%,transparent);color:var(--ink)}
+.end-count{margin:0;font:600 .78rem/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--tc,var(--ink)) 78%,var(--ink))}
+[data-theme="dark"] .end-count{color:var(--tc,var(--ink))}
+.end-res{margin:0 auto;max-width:26rem;font:500 .95rem/1.48 var(--body);color:var(--ink);text-align:left;padding:9px 12px;border-left:3.5px solid var(--tc,var(--ink));background:color-mix(in srgb,var(--tc,var(--ink)) 7%,var(--paper));border-radius:0 10px 10px 0}
+.end-skipped{min-height:42px;padding:6px 15px;font:600 .86rem var(--body);border-color:color-mix(in srgb,var(--tc,var(--ink)) 45%,transparent)}
+.end-recap-fold{margin-top:8px}
+.end-recap-fold .rc-list{margin:6px 0 0;padding-left:1.15rem;display:grid;gap:5px;font:.88rem/1.45 var(--body);color:var(--ink-soft)}
+.end-recap-fold .rc-list li{margin:0}
+
+/* ---- Desktop 2-column editorial reading desk (>= 980px) ---- */
+.rd-side{display:none}
+@media (min-width:980px){
+  .rd-notes-btn{display:inline-flex}
+  .rd-stage{padding:12px 24px;gap:22px;align-items:stretch}
+  .reader.has-side .rd-side:not([hidden]){display:flex;flex-direction:column;gap:12px;flex:0 0 clamp(300px,26vw,360px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:14px;padding:16px 18px 18px;box-sizing:border-box;box-shadow:0 12px 30px -24px rgba(0,0,0,.35);scrollbar-width:thin}
+  /* Larger illustrated page on desktop! */
+  .rd-bookwrap .book{width:min(calc(100cqw - 116px),calc(var(--avail-h) * var(--ar,0.6667)),640px);height:min(var(--avail-h),calc(min(calc(100cqw - 116px),640px) / var(--ar,0.6667)));aspect-ratio:auto}
+  .rd-bookwrap .book:has(.pg-gist),.rd-bookwrap .book:has(.pg-end){width:min(calc(100cqw - 116px),580px);height:min(var(--avail-h),700px)}
+  /* When desktop side column is open, keep the book page pure full-bleed art (takeaway & quiz live cleanly in .rd-side) */
+  .reader.has-side .pg-inline-take,.reader.has-side .pg-below-quiz{display:none}
+  .side-head{display:grid;gap:3px;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+  .side-k{margin:0;font:700 .72rem/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--tc,var(--ink)) 78%,var(--ink))}
+  [data-theme="dark"] .side-k{color:var(--tc,var(--ink))}
+  .side-t{margin:0;font:600 1.15rem/1.22 var(--serif);color:var(--ink)}
+  .side-take{display:grid;gap:6px;padding:11px 12px;border-radius:11px;background:color-mix(in srgb,var(--tc,var(--ink)) 7%,var(--paper));border-left:3.5px solid var(--tc,var(--ink))}
+  .side-tk-p{margin:0;font:400 .93rem/1.52 var(--body);color:var(--ink);user-select:text}
+  .side-copy{justify-self:start;min-height:36px;padding:2px 0;font-size:.82rem;color:color-mix(in srgb,var(--tc,var(--ink)) 80%,var(--ink))}
+  [data-theme="dark"] .side-copy{color:var(--tc,var(--ink))}
+  .side-blurb{margin:0;font:.9rem/1.5 var(--body);color:var(--ink-soft)}
+  .side-det{border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent);padding-top:8px}
+  .side-det summary{cursor:pointer;font:600 .86rem/1.3 var(--body);color:var(--ink);min-height:36px;display:flex;align-items:center}
+  .side-words{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+  .side-words li{display:grid;gap:2px;font:.84rem/1.42 var(--body);color:var(--ink-soft)}
+  .side-words b{font:600 .88rem/1.25 var(--serif);color:var(--ink)}
+  .side-srcs{margin:6px 0 0;padding-left:1.1rem;display:grid;gap:4px;font:.82rem/1.42 var(--body)}
+  .side-srcs a{color:color-mix(in srgb,var(--tc,var(--ink)) 82%,var(--ink));text-underline-offset:2px}
+  [data-theme="dark"] .side-srcs a{color:var(--tc,var(--ink))}
+}
+
+/* ---- Mobile & narrow screens (<= 640px) final cascade overrides ---- */
+@media (max-width:640px){
+  body.page-pulse .lib{padding-top:12px}
+  body.page-pulse .lib-title{font-size:1.75rem;margin-bottom:4px}
+  body.page-pulse .lib-sub{font-size:.9rem;margin-bottom:10px}
+  .rd-stage{padding:6px 8px}
+  .rd-bookwrap{width:100%;height:100%}
+  /* Full-height single scroll surface on phones: zero nested scrollboxes, zero clipped controls */
+  .rd-bookwrap .book{width:100%;height:100%;max-height:var(--avail-h);aspect-ratio:auto}
+  .rd-bookwrap .book:has(.pg-gist),.rd-bookwrap .book:has(.pg-end){height:100%}
+  .rd-foot{padding:4px 10px max(8px,env(safe-area-inset-bottom));gap:4px}
+  .rd-foot.has-nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;row-gap:4px;column-gap:8px}
+  .rd-foot.has-nav .rd-pagerow{grid-column:1 / -1;justify-self:center}
+  .rd-foot.has-nav .rd-prev{grid-column:1;grid-row:2;position:static;margin:0;width:44px;height:44px}
+  .rd-foot.has-nav .rd-countrow{grid-column:2;grid-row:2;justify-self:center;margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+  .rd-foot.has-nav .rd-next{grid-column:3;grid-row:2;position:static;margin:0;width:44px;height:44px}
+  .rd-foot.has-nav .rd-dots{grid-column:1 / -1;grid-row:3}
+  .rd-toc{bottom:96px;max-height:60dvh}
+  .g-foot-2{display:flex;flex-wrap:wrap;gap:6px}
+  .g-ess{font-size:.8rem;padding:5px 11px;min-height:40px}
+}
+@media (max-width:350px){
+  .rd-count-btn{font-size:.76rem;padding:2px 9px}
+  .rd-actions{gap:2px}
+  .rd-ico{width:40px;min-width:40px;min-height:40px}
+}
+@media (prefers-reduced-motion:reduce){.rd-chev{transition:none}}

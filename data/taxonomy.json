@@ -70,7 +70,12 @@
         "large language model",
         "machine learning",
         "how ai works",
-        "beginner"
+        "beginner",
+        "token",
+        "tokens",
+        "what is a token",
+        "next word",
+        "recipe"
       ],
       "cover": {
         "page": 1,
@@ -295,7 +300,11 @@
         "real world assets",
         "buidl",
         "shares on chain",
-        "tokenised"
+        "tokenised",
+        "tokenization",
+        "tokenized funds",
+        "tokenized fund",
+        "fund token"
       ],
       "cover": {
         "page": 1,
@@ -318,7 +327,14 @@
         "mastercard",
         "bank transfer",
         "how money moves",
-        "pay"
+        "pay",
+        "fintech rails",
+        "where your payment goes",
+        "payment rails",
+        "rtp",
+        "fednow",
+        "ach",
+        "wire"
       ],
       "cover": {
         "page": 1,
@@ -458,7 +474,14 @@
         "groceries",
         "eggs",
         "cpi",
-        "why is everything so expensive"
+        "why is everything so expensive",
+        "why are prices high",
+        "prices high",
+        "high prices",
+        "rising prices",
+        "grocery bill",
+        "grocery prices",
+        "rising costs"
       ],
       "cover": {
         "page": 1,
@@ -534,10 +557,10 @@
       "cover": {
         "page": 1,
         "box": [
-          110,
-          975,
-          1330,
-          1890
+          45,
+          960,
+          965,
+          1650
         ]
       }
     },

@@ -502,7 +502,7 @@
       ],
       "feynman": {
         "q": "A friend asks: “Should I keep my savings in a stablecoin instead of a bank?”",
-        "a": "Think of stablecoins as handy 24/7 plumbing for moving dollars, not a savings account. The issuer keeps the interest on the backing T-bills, and there’s no bank deposit insurance."
+        "a": "Think of stablecoins as handy 24/7 plumbing for moving dollars, not a savings account. What you get back depends on venue, fees, and direct redemption terms; the issuer keeps the interest on the backing T-bills, and there’s no bank deposit insurance."
       }
     },
     "mortgage-rates": {
@@ -627,7 +627,7 @@
       ],
       "feynman": {
         "q": "Someone says: “Inflation slowed down — so why haven’t grocery prices gone back to early 2021?”",
-        "a": "Lower inflation means prices are climbing more slowly, not falling back down. Once a $100 cart climbs to ~$128, it usually stays there until wages catch up over time."
+        "a": "Lower inflation means prices are climbing more slowly, not falling back down. A $100 cart that rose to $128 costs $130.56 after another 2% rise — wages affect affordability, not when prices stop rising."
       },
       "widget": {
         "type": "grocery-cart",
@@ -700,11 +700,11 @@
         },
         {
           "t": "P/E ratio",
-          "a": "How many years of today’s profit you’re paying up front (Coca-Cola ≈ 29 years vs. Palantir ≈ 121 years)."
+          "a": "Dollars paid per $1 of past profit (Coca-Cola ≈ $29 per $1 vs. Palantir ≈ $121 per $1 of profit, as of Nov 27, 2026)."
         },
         {
           "t": "EV/revenue",
-          "a": "Backup yardstick when profits are tiny or missing — how many years of total sales the company’s full price equals."
+          "a": "Backup yardstick when profits are tiny or missing — dollars of full enterprise value paid per $1 of annual sales."
         }
       ],
       "feynman": {

@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   var TOPICS = [], TOP = {}; // the shelves, in order, from shelf.json: {name, short, desc, slug, subs}
-  var LS = { seen: "pulse_seen", opens: "pulse_opens", bm: "pulse_bm_", prog: "pulse_prog_", sound: "pulse_sound", saved: "pulse_saved", last: "pulse_last", lastX: "pulse_last_x", done: "pulse_done", hideRead: "pulse_hide_read" };
+  var LS = { seen: "pulse_seen", opens: "pulse_opens", bm: "pulse_bm_", prog: "pulse_prog_", sound: "pulse_sound", saved: "pulse_saved", last: "pulse_last", lastX: "pulse_last_x", done: "pulse_done", hideRead: "pulse_hide_read", notes: "pulse_notes", warm: "pulse_warm" };
   /* related words. A synonym never stands in for a word silently: results found only through one are labelled "related". */
   var SYN = {
     gpu: ["chip", "compute", "nvidia"], chip: ["gpu", "compute"], chips: ["gpu", "compute"], compute: ["gpu", "chip"], nvidia: ["gpu", "chip"],
@@ -26,6 +26,7 @@
     asset: ["tokenization", "tokenized"], token: ["tokens", "tokenization"],
     simulate: ["world", "simulation"], security: ["permissions", "sandbox", "privacy"], safe: ["safely", "permissions", "sandbox"],
     price: ["prices", "cost", "inflation"], cost: ["price", "prices"], cheap: ["cheaper", "cost"], expensive: ["inflation", "prices"],
+    groceries: ["inflation", "prices", "expensive"], grocery: ["inflation", "prices", "expensive"], bill: ["inflation", "prices", "expensive"],
     mortgage: ["mortgages", "yield", "home"], rate: ["rates", "mortgage", "yield", "fed"], fed: ["federal", "mortgage", "rates"],
     home: ["mortgage", "house", "housing"], house: ["mortgage", "home", "housing"], housing: ["mortgage", "home"],
     debt: ["deficit", "interest"], deficit: ["debt"], inflation: ["prices", "expensive", "cpi"],
@@ -40,7 +41,7 @@
   var STOP = ["the", "and", "are", "why", "what", "how", "does", "for", "with", "who", "can", "this", "that", "your", "you", "about", "into", "from", "is", "a", "an", "of", "to", "in", "on", "so", "do", "my", "me", "it"];
   var $ = function (id) { return document.getElementById(id); };
   var lib = null, query = "", libSlug = "", tSub = "All", tSort = "suggested";
-  var cur = null, idx = 0, turning = false;
+  var cur = null, idx = 0, turning = false, essMode = false, quizOpen = {};
   var fromShelf = function () { return !!(history.state && history.state.pulseShelf); };
   var reduce = function () { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; };
   var touch = !!(window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)").matches);
@@ -89,6 +90,7 @@
     var list = $("saved-list"); list.innerHTML = "";
     var s = saved();
     $("saved-empty").hidden = !!s.length;
+    if ($("saved-note")) $("saved-note").hidden = !s.length;
     s.forEach(function (x) {
       var b = find(x.id), li = el("li", "sv-item " + tcls(b.topic));
       var a = el("a", "sv-link"); a.href = "#book/" + b.id + "/" + x.p;
@@ -195,7 +197,7 @@
     var P = b.pages || (b.pt || []).map(function (t) { return { title: t }; });
     b._ix = { title: bag(b.title), aka: bag((b.aka || []).join(" ")), phr: (b.aka || []).map(norm),
       tag: bag([b.tagline, b.blurb, b.topic, b.sub, (b.tags || []).join(" ")].join(" ")), gist: bag((b.gist || []).join(" ")),
-      pages: P.map(function (p) { return { t: bag(p.title + " " + (p.takeaway || "")), k: bag(p.kw || "") }; }),
+      pages: P.map(function (p) { return { h: bag(p.title), t: bag(p.title + " " + (p.takeaway || "")), k: bag(p.kw || "") }; }),
       raw: norm([b.title, b.tagline, b.blurb, (b.gist || []).join(" "), (b.aka || []).join(" ")].concat(P.map(function (p) { return p.title + " " + (p.takeaway || ""); })).join(" ")) };
     return b._ix;
   }
@@ -215,7 +217,7 @@
     var best = 0, real = 0, pageS = ix.pages.map(function () { return 0; });
     g.forEach(function (x) {
       var e = !!x.syn, s = Math.max(8 * hits(ix.title, x.t, 0, e), 7 * hits(ix.aka, x.t, 0, e), 5 * hits(ix.tag, x.t, 0, e), 4 * hits(ix.gist, x.t, 0, e));
-      ix.pages.forEach(function (p, i) { var ps = Math.max(4 * hits(p.t, x.t, 0, e), 1.5 * hits(p.k, x.t, true, e)); if (ps) { pageS[i] += ps * x.w; s = Math.max(s, ps); } });
+      ix.pages.forEach(function (p, i) { var ps = Math.max(5 * hits(p.h || [], x.t, 0, e), 3.6 * hits(p.t, x.t, 0, e), 1.5 * hits(p.k, x.t, true, e)); if (ps) { pageS[i] += ps * x.w; s = Math.max(s, ps); } });
       s *= x.w; if (s > best) best = s; if (s && !x.syn) real = Math.max(real, s);
     });
     return { s: best, real: real, pages: pageS };
@@ -228,7 +230,7 @@
       var ix = index(b), s = 0, real = 0, matched = 0, pages = ix.pages.map(function () { return 0; });
       G.forEach(function (g) { var r = scoreGroup(ix, g); if (r.s) { matched++; s += r.s; real += r.real; r.pages.forEach(function (v, i) { pages[i] += v; }); } });
       if (G.length > 1 && matched < Math.ceil(G.length * .6)) s = 0; // most words should match
-      if (s && qn.indexOf(" ") > 0 && ix.phr.some(function (p) { return p === qn || p.indexOf(qn) >= 0; })) { s += 10; real += 10; } // a reader phrase like "elon musk" or "ai at school"
+      if (s && ix.phr.some(function (p) { return p === qn || (p.indexOf(" ") > 0 && qn.indexOf(p) >= 0) || (qn.indexOf(" ") > 0 && p.indexOf(qn) >= 0); })) { s += 14; real += 14; } // exact reader phrase like "why are prices high" or "elon musk"
       if (s && G.length > 1 && ix.raw.indexOf(qn) >= 0) s += 8;
       var p = -1, bp = 2.9; pages.forEach(function (v, i) { if (v > bp) { bp = v; p = i; } });
       return { b: b, s: s, p: p, real: real };
@@ -239,17 +241,22 @@
     return { res: res.filter(function (r) { return r.s >= top * (related ? .5 : .3); }), fixed: T.fixed, related: related };
   }
   function why(b, page, q) {
+    if (page >= 0 && b.pages && b.pages[page] && b.pages[page].takeaway) {
+      var tk = b.pages[page].takeaway;
+      var first = tk.match(/^.{18,125}?[.!?](\s|$)/);
+      return first ? first[0].trim() : snip(tk);
+    }
     var ix = index(b), g = terms(q).groups, out = null;
     g.forEach(function (grp) { grp.forEach(function (x) {
       if (out) return;
       var pre = x.syn ? "related word \u201c" : "\u201c";
-      if (hits(ix.title, x.t)) out = x.syn ? pre + x.t + "\u201d is in the title" : "it\u2019s in the title";
-      else if (hits(ix.aka, x.t) || hits(ix.tag, x.t)) out = x.syn ? "it\u2019s about " + x.t : "it\u2019s what the book is about";
-      else if (page >= 0 && hits(ix.pages[page].t, x.t)) out = "a page title says " + pre + x.t + "\u201d";
-      else if (page >= 0 && hits(ix.pages[page].k, x.t, true)) out = "the page mentions " + pre + x.t + "\u201d";
-      else if (hits(ix.gist, x.t)) out = "the summary mentions " + pre + x.t + "\u201d";
+      if (hits(ix.title, x.t)) out = x.syn ? "Matches \u201c" + x.t + "\u201d in the title" : tagline(b);
+      else if (hits(ix.aka, x.t) || hits(ix.tag, x.t)) out = tagline(b);
+      else if (page >= 0 && hits(ix.pages[page].t, x.t)) out = "Page " + (page + 1) + " covers " + pre + x.t + "\u201d";
+      else if (page >= 0 && hits(ix.pages[page].k, x.t, true)) out = "Page " + (page + 1) + " mentions " + pre + x.t + "\u201d";
+      else if (hits(ix.gist, x.t)) out = "Summary covers " + pre + x.t + "\u201d";
     }); });
-    return out || "closest match";
+    return out || tagline(b);
   }
   /* ---------- covers and spines ---------- */
   function tagline(b) { return b.tagline || b.blurb; }
@@ -299,7 +306,7 @@
     var c = el("span", "cv cloth " + tcls(b.topic) + (opt.small ? " cv-sm" : ""));
     c.setAttribute("aria-hidden", "true");
     var top = el("span", "cv-top"), tk = el("span", "cv-topic", TOP[b.topic].short); if (opt.step) tk.insertBefore(el("span", "cv-step", String(opt.step)), tk.firstChild); top.appendChild(tk); top.appendChild(el("span", "cv-title", b.title)); if (b.vol) top.appendChild(el("span", "cv-vol", "Vol. " + b.vol)); c.appendChild(top);
-    var art = el("span", "cv-art"); var im = el("img"); im.src = b.thumb + "?v=20261208c"; im.alt = ""; im.width = b.tw; im.height = b.th; im.loading = opt.eager ? "eager" : "lazy"; if (opt.eager) im.setAttribute("fetchpriority", "high"); im.decoding = "async"; art.appendChild(im);
+    var art = el("span", "cv-art"); var im = el("img"); im.src = b.thumb + "?v=20261211c"; im.alt = ""; im.width = b.tw; im.height = b.th; im.loading = opt.eager ? "eager" : "lazy"; if (opt.eager) im.setAttribute("fetchpriority", "high"); im.decoding = "async"; art.appendChild(im);
     art.appendChild(el("span", "cv-min", mins(b)));
     if (b.story && b.story.href && !opt.small) art.appendChild(el("span", "cv-story", "\u25b6 Story"));
     c.appendChild(art);
@@ -430,9 +437,11 @@
     t.appendChild(g);
   }
   function heroMeta() {
-    var B = lib.books, sh = TOPICS.filter(function (t) { return booksOf(t.name).length; }).length;
-    var mm = B.map(function (b) { return b.minutes || 5; }).sort(function (a, c) { return a - c; }), med = mm[Math.floor(mm.length / 2)] || 5;
-    $("lib-stats").innerHTML = "<b>" + B.length + "</b> books<i>\u00b7</i><b>" + sh + "</b> shelves<i>\u00b7</i>about <b>" + med + "</b> min each";
+    var B = lib.books;
+    var mm = B.map(function (b) { return b.minutes || 5; }).sort(function (a, c) { return a - c; });
+    var lo = mm[0] || 4, hi = mm[mm.length - 1] || 11;
+    var st = $("lib-stats");
+    if (st) st.textContent = B.length + " illustrated books on technology and money. Read in " + lo + "\u2013" + hi + " minutes.";
     $("ask-input").placeholder = "Search " + B.length + " books\u2026 " + HINTS[0];
   }
   var introDone = false;
@@ -452,7 +461,6 @@
   var featTab = "start", yearHandled = false;
   function renderHome(host) {
     var c = continueCard(); if (c) host.appendChild(c);
-    var cq = curiosityRow(); if (cq) host.appendChild(cq);
     var f = featuredRow(); if (f) {
       host.appendChild(f);
       if (location.hash === "#year" && !yearHandled) {
@@ -569,7 +577,7 @@
     var isVolSeries = isSmallSeries && bs.every(function (b) { return !!b.vol; });
     var all = el("a", "sh-all"); all.href = "#shelf/" + t.slug; all.innerHTML = "See all " + bs.length + '<span class="sr-only"> ' + t.name + " books</span> \u2192";
     all.onclick = function (e) { e.preventDefault(); go2("#shelf/" + t.slug); };
-    var desc = (isVolSeries ? bs.length + "-part series \u00b7 read in order. " : "") + t.desc + (read ? " \u00b7 \u2713 " + read + " of " + bs.length + " read" : "");
+    var desc = (isVolSeries ? bs.length + "-part series · " : "") + (t.sub || t.desc) + (read ? " · ✓ " + read + " of " + bs.length + " read" : "");
     s.appendChild(rowHead(h, desc, all));
     // Large shelves (10+ books): compact sub-topic jump pills right under the shelf header
     if (bs.length >= 10 && t.subs && t.subs.length) {
@@ -663,11 +671,12 @@
     var hero = el("section", "tp-hero " + tcls(t.name));
     var back = el("a", "tp-back", "\u2190 All shelves"); back.href = location.pathname + location.search; back.onclick = function (e) { e.preventDefault(); go2(""); };
     hero.appendChild(back);
-    var h = el("h1", "tp-name"); h.innerHTML = '<span class="tp-ico">' + ico(t.name) + "</span>"; h.appendChild(document.createTextNode(t.name)); hero.appendChild(h);
-    hero.appendChild(el("p", "tp-desc", t.desc));
-    hero.appendChild(el("p", "tp-stats", all.length + " books \u00b7 about " + total + " min in all \u00b7 " + (read ? "\u2713 " + read + " read" : "none read yet")));
-    var pb = el("div", "tp-prog"); pb.setAttribute("role", "progressbar"); pb.setAttribute("aria-label", t.name + " shelf read"); pb.setAttribute("aria-valuemin", "0"); pb.setAttribute("aria-valuemax", String(all.length)); pb.setAttribute("aria-valuenow", String(read));
-    var pf = el("i"); pf.style.width = Math.round(read / all.length * 100) + "%"; pb.appendChild(pf); hero.appendChild(pb);
+    var h = el("h1", "tp-name"); h.innerHTML = '<span class="tp-ico">' + ico(t.name) + "</span>"; h.appendChild(document.createTextNode(t.name)); h.appendChild(el("span", "tp-cnt", all.length + " books · " + total + " min")); hero.appendChild(h);
+    hero.appendChild(el("p", "tp-desc", t.sub ? t.sub + (read ? " · ✓ " + read + " read" : "") : t.desc));
+    if (read) {
+      var pb = el("div", "tp-prog"); pb.setAttribute("role", "progressbar"); pb.setAttribute("aria-label", t.name + " shelf read"); pb.setAttribute("aria-valuemin", "0"); pb.setAttribute("aria-valuemax", String(all.length)); pb.setAttribute("aria-valuenow", String(read));
+      var pf = el("i"); pf.style.width = Math.round(read / all.length * 100) + "%"; pb.appendChild(pf); hero.appendChild(pb);
+    }
     host.appendChild(hero);
     var ctl = el("div", "tp-ctl");
     var subs = all.length >= 6 ? (t.subs || []).filter(function (s) { return all.filter(function (b) { return b.sub === s; }).length >= 2; }) : [];
@@ -690,11 +699,14 @@
       seg.appendChild(b);
     });
     row.appendChild(seg);
-    var hide = !!ls(LS.hideRead), sw = el("button", "switch"); sw.type = "button"; sw.setAttribute("role", "switch"); sw.setAttribute("aria-checked", String(hide));
-    sw.innerHTML = '<span class="sw-t">Hide read</span><span class="sw-k" aria-hidden="true"><i></i></span>';
-    sw.disabled = !read && !hide;
-    sw.onclick = function () { ls(LS.hideRead, !hide); renderLib(); var f = document.querySelector(".tp-ctl .switch"); if (f) f.focus(); };
-    row.appendChild(sw); ctl.appendChild(row); host.appendChild(ctl);
+    var hide = !!ls(LS.hideRead);
+    if (read > 0 || hide) {
+      var sw = el("button", "switch"); sw.type = "button"; sw.setAttribute("role", "switch"); sw.setAttribute("aria-checked", String(hide));
+      sw.innerHTML = '<span class="sw-t">Hide read</span><span class="sw-k" aria-hidden="true"><i></i></span>';
+      sw.onclick = function () { ls(LS.hideRead, !hide); renderLib(); var f = document.querySelector(".tp-ctl .switch"); if (f) f.focus(); };
+      row.appendChild(sw);
+    }
+    ctl.appendChild(row); host.appendChild(ctl);
     var list = all.filter(function (b) { return tSub === "All" || b.sub === tSub; });
     var hidden = hide ? list.filter(isDone).length : 0; if (hide) list = list.filter(function (b) { return !isDone(b); });
     var order = lib.books;
@@ -745,26 +757,34 @@
     if (r.related) H.appendChild(document.createTextNode("No book mentions \u201c" + q + "\u201d yet. Related books: "));
     H.appendChild(document.createTextNode(n > shown.length ? "Showing " + shown.length + " of " + n + " books. " : n + (n === 1 ? " book." : " books.")));
     if (n > shown.length) { H.appendChild(document.createTextNode(" ")); H.appendChild(chipBtn("Show all " + n, "linkbtn", function () { showAll = true; renderResults(); })); }
-    var top = shown[0];
-    if (!r.related && top.p >= 0) { // the best single page, one tap away
-      var tp = titlesOf(top.b)[top.p], best = el("a", "best " + tcls(top.b.topic)), href = "#book/" + top.b.id + "/" + (top.p + 2);
+    var top = shown[0], listShown = shown;
+    if (!r.related && top.p >= 0) { // the best single page, one tap away (deduped from the list below!)
+      var tp = titlesOf(top.b)[top.p], bestBox = el("div", "best-wrap " + tcls(top.b.topic));
+      var best = el("a", "best " + tcls(top.b.topic)), href = "#book/" + top.b.id + "/" + (top.p + 2);
       best.href = href; best.onclick = openBook(href);
-      var bi = el("img", "best-thumb"); bi.src = top.b.thumb + "?v=20261208c"; bi.alt = ""; bi.width = 52; bi.height = Math.round(52 * top.b.th / top.b.tw); best.appendChild(bi);
-      var bt = el("span", "best-text"); bt.appendChild(el("span", "best-k", "Best page"));
-      bt.appendChild(el("span", "best-t", top.b.title + " \u00b7 page " + (top.p + 1) + ": " + tp));
-      bt.appendChild(el("span", "best-why", "Why: " + why(top.b, top.p, q))); best.appendChild(bt); best.appendChild(el("span", "best-go", "Open \u2192"));
-      R.appendChild(best);
+      var bi = el("img", "best-thumb"); bi.src = top.b.thumb + "?v=20261211c"; bi.alt = ""; bi.width = 52; bi.height = Math.round(52 * top.b.th / top.b.tw); best.appendChild(bi);
+      var bt = el("span", "best-text"); bt.appendChild(el("span", "best-k", TOP[top.b.topic].name + " · " + mins(top.b) + " · best match"));
+      bt.appendChild(el("span", "best-t", top.b.title + " · page " + (top.p + 1) + ": " + tp));
+      bt.appendChild(el("span", "best-why", why(top.b, top.p, q))); best.appendChild(bt); best.appendChild(el("span", "best-go", "Open p. " + (top.p + 1) + " →"));
+      bestBox.appendChild(best);
+      var startA = el("a", "best-start", "Or start at the beginning (Summary) →");
+      startA.href = "#book/" + top.b.id + "/1"; startA.onclick = openBook(startA.href);
+      bestBox.appendChild(startA);
+      R.appendChild(bestBox);
+      listShown = shown.slice(1);
     }
-    var ul = el("ul", "res-list"); ul.setAttribute("aria-label", "Books matching " + q);
-    shown.forEach(function (x) {
-      var li = el("li"), a = el("a", "res " + tcls(x.b.topic)), href = "#book/" + x.b.id + "/" + (x.p >= 0 ? x.p + 2 : 1); a.href = href; a.onclick = openBook(href);
-      var im = el("img", "res-thumb"); im.src = x.b.thumb + "?v=20261208c"; im.alt = ""; im.loading = "lazy"; im.width = 48; im.height = Math.round(48 * x.b.th / x.b.tw); a.appendChild(im);
-      var tx = el("span", "res-tx"); tx.appendChild(el("span", "res-t", x.b.title));
-      tx.appendChild(el("span", "res-m", TOP[x.b.topic].name + " \u00b7 " + mins(x.b) + (isDone(x.b) ? " \u00b7 \u2713 read" : "")));
-      tx.appendChild(el("span", "res-why", x.p >= 0 ? "Opens at page " + (x.p + 1) + ": " + titlesOf(x.b)[x.p] : "Why: " + why(x.b, x.p, q)));
-      a.appendChild(tx); li.appendChild(a); ul.appendChild(li);
-    });
-    R.appendChild(ul);
+    if (listShown.length) {
+      var ul = el("ul", "res-list"); ul.setAttribute("aria-label", "Books matching " + q);
+      listShown.forEach(function (x) {
+        var li = el("li"), a = el("a", "res " + tcls(x.b.topic)), href = "#book/" + x.b.id + "/" + (x.p >= 0 ? x.p + 2 : 1); a.href = href; a.onclick = openBook(href);
+        var im = el("img", "res-thumb"); im.src = x.b.thumb + "?v=20261211c"; im.alt = ""; im.loading = "lazy"; im.width = 48; im.height = Math.round(48 * x.b.th / x.b.tw); a.appendChild(im);
+        var tx = el("span", "res-tx"); tx.appendChild(el("span", "res-t", x.b.title));
+        tx.appendChild(el("span", "res-m", TOP[x.b.topic].name + " · " + mins(x.b) + (isDone(x.b) ? " · ✓ read" : "")));
+        tx.appendChild(el("span", "res-why", x.p >= 0 ? "Page " + (x.p + 1) + ": " + titlesOf(x.b)[x.p] + " — " + why(x.b, x.p, q) : why(x.b, x.p, q)));
+        a.appendChild(tx); li.appendChild(a); ul.appendChild(li);
+      });
+      R.appendChild(ul);
+    }
     if (!lib._full) { R.appendChild(el("p", "s-note", "Searching titles and summaries\u2026 the words on every page are still loading.")); loadFull().then(function () { if (query) renderResults(); }, function () {}); }
     fitResults();
   }
@@ -875,15 +895,22 @@
   function srcHost(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "Source"; } }
   /* shelves after this one in shelf order (Frontier Tech, AI, Fintech, Macro, Money Talk), wrapping round */
   function shelvesAfter(topic) { var N = TOPICS.map(function (t) { return t.name; }), i = N.indexOf(topic); return i < 0 ? N : N.slice(i + 1).concat(N.slice(0, i)); }
-  /* "Up next": the next unread book on the same shelf (in the shelf's order), else the first unread one on the NEXT shelf in order, and so on */
-  function nextBook(b) {
+  /* "Up next": next unread on same shelf (in shelf order), else unread earlier on same shelf, else first unread on next shelf */
+  function nextBookInfo(b) {
     var unread = function (x) { return x !== b && !isDone(x); };
     var same = booksOf(b.topic), i = same.indexOf(b);
-    var n = same.slice(i + 1).concat(same.slice(0, i)).filter(unread)[0]; if (n) return n;
+    var after = same.slice(i + 1).filter(unread)[0];
+    if (after) return { book: after, why: "Next on " + b.topic };
+    var earlier = same.slice(0, i).filter(unread)[0];
+    if (earlier) return { book: earlier, why: "Unread on " + b.topic };
     var doors = shelvesAfter(b.topic);
-    for (var k = 0; k < doors.length; k++) { n = booksOf(doors[k]).filter(unread)[0]; if (n) return n; }
+    for (var k = 0; k < doors.length; k++) {
+      var n = booksOf(doors[k]).filter(unread)[0];
+      if (n) return { book: n, why: "Next shelf · " + doors[k] };
+    }
     return null;
   }
+  function nextBook(b) { var info = nextBookInfo(b); return info ? info.book : null; }
   /* "Pairs with": 2-3 related books by shared topic + rare shared words (document-frequency weighted) */
   function rawWords(b) {
     if (b._rw) return b._rw; var o = {};
@@ -931,38 +958,88 @@
     });
     w.appendChild(ul); return w;
   }
+  function essIndices(b) {
+    if (!b || !b.essentials || !b.essentials.length) return null;
+    var P = pages(b);
+    return [0].concat(b.essentials.filter(function (p) { return p >= 1 && p <= b.pages.length; })).concat([P.length]);
+  }
+  function copyTakeawayText(b, pgIdx, text) {
+    var base = location.href.replace(/[#?].*$/, "").replace(/pulse(\.html)?$/, "");
+    var t = text + " — " + b.title + ", Pulse: " + base + "share/" + b.id + ".html?p=" + (pgIdx + 1);
+    var done = function () { toast("Takeaway + link copied", 1600); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, function () { fallbackCopy(t) ? done() : toast(t); });
+    else fallbackCopy(t) ? done() : toast(t);
+  }
+  function syncQuizUI(b, pgIdx) {
+    var key = b.id + "/" + pgIdx, now = !!quizOpen[key];
+    [].forEach.call(document.querySelectorAll(".pg-quiz-btn"), function (b2) { b2.setAttribute("aria-expanded", String(now)); b2.textContent = now ? "Hide answer" : "Show answer"; });
+    [].forEach.call(document.querySelectorAll(".pg-quiz-ans"), function (a2) { a2.hidden = !now; });
+    [].forEach.call(document.querySelectorAll(".pg-quiz-veil"), function (v) { v.classList.toggle("is-open", now); });
+    requestAnimationFrame(refreshMore);
+  }
+  function quizCardNode(b, pgIdx, qz) {
+    var key = b.id + "/" + pgIdx, opened = !!quizOpen[key];
+    var box = el("div", "pg-quiz");
+    box.appendChild(el("p", "pg-quiz-k", "Guess first"));
+    box.appendChild(el("p", "pg-quiz-q", qz.prompt));
+    var btn = el("button", "rd-btn pg-quiz-btn", opened ? "Hide answer" : "Show answer");
+    btn.type = "button"; btn.setAttribute("aria-expanded", String(opened));
+    var ans = el("div", "pg-quiz-ans"); ans.hidden = !opened;
+    ans.appendChild(el("p", "pg-quiz-a", qz.answer));
+    if (qz.note) ans.appendChild(el("p", "pg-quiz-n", qz.note));
+    btn.onclick = function (e) {
+      e.stopPropagation();
+      quizOpen[key] = !quizOpen[key];
+      syncQuizUI(b, pgIdx);
+    };
+    box.appendChild(btn); box.appendChild(ans);
+    return box;
+  }
   function endNode(b) {
-    var n = nextBook(b), d = el("div", "pg pg-end");
-    var st = el("span", "end-stamp", "Finished!"); st.setAttribute("aria-hidden", "true"); d.appendChild(st);
+    var ni = nextBookInfo(b), n = ni && ni.book, d = el("div", "pg pg-end");
+    var st = el("span", "end-stamp", essMode && b.essentials ? "Essentials done!" : "Finished!"); st.setAttribute("aria-hidden", "true"); d.appendChild(st);
     var k = el("p", "g-kicker", "You finished "); k.appendChild(el("b", null, b.title)); d.appendChild(k);
-    if (b.recap && b.recap.length) { // whole-book recap, written for the current page count (scripts/check_library.py enforces it)
-      var rc = el("div", "recap"); rc.appendChild(el("p", "rc-k", "In short"));
-      var rl = el("ul", "rc-list"); b.recap.forEach(function (x) { rl.appendChild(el("li", null, x)); }); rc.appendChild(rl); d.appendChild(rc);
+    var metaTxt = essMode && b.essentials ? "Finished " + b.essentials.length + " essential pages of " + b.pages.length : "Finished all " + b.pages.length + " pages";
+    d.appendChild(el("p", "end-count", metaTxt));
+    if (b.recap && b.recap.length) d.appendChild(el("p", "end-res", b.recap[0]));
+    if (essMode && b.essentials) {
+      var skipped = [];
+      for (var sk = 1; sk <= b.pages.length; sk++) if (b.essentials.indexOf(sk) < 0) skipped.push(sk);
+      if (skipped.length) {
+        var skBtn = el("button", "rd-btn end-skipped", "Read the " + skipped.length + " skipped pages →");
+        skBtn.type = "button";
+        skBtn.onclick = function () { essMode = false; go(skipped[0]); };
+        d.appendChild(skBtn);
+      }
     }
     var fy = feynmanNode(b); if (fy) d.appendChild(fy);
     var pw = playWidgetNode(b, "end"); if (pw) d.appendChild(pw);
+    var nx = el("div", "end-next"), col = el("div", "end-col");
+    if (n) {
+      var a = el("a", "end-cover"); a.href = "#book/" + n.id + "/1"; a.setAttribute("aria-label", "Open next book: " + n.title + " — " + tagline(n));
+      a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); essMode = false; history.replaceState(history.state, "", a.getAttribute("href")); route(); });
+      a.appendChild(coverArt(n, { small: true, eager: true })); nx.appendChild(a);
+      col.appendChild(el("p", "end-label", ni.why));
+      col.appendChild(el("p", "end-nt", n.title));
+      col.appendChild(el("p", "end-why", tagline(n) + " · " + mins(n)));
+    } else {
+      col.appendChild(el("p", "end-label", "You\u2019ve read every book"));
+      col.appendChild(el("p", "end-nt", "The whole library, done."));
+      col.appendChild(el("p", "end-why", "New books land as we sketch them."));
+    }
+    var row = el("div", "end-actions");
+    if (n) { var open1 = el("a", "g-go", "Open book \u2192"); open1.href = "#book/" + n.id + "/1"; open1.setAttribute("aria-label", "Open " + n.title); open1.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); essMode = false; history.replaceState(history.state, "", open1.getAttribute("href")); route(); }); row.appendChild(open1); }
+    if (b.story && b.story.href) { var st2 = el("a", "linkbtn end-story", "\u25b6 " + (b.story.label || "Interactive, 8 steps")); st2.href = b.story.href; st2.addEventListener("click", function () { emitPulse("pulse story", { book: b.id, from: "end" }); }); row.appendChild(st2); }
+    var back = el("button", "linkbtn end-shelf", backTo().long); back.type = "button"; back.onclick = close; row.appendChild(back);
+    col.appendChild(row); nx.appendChild(col); d.appendChild(nx);
     var sh = booksOf(b.topic), rd = sh.filter(isDone).length, sp = el("div", "end-prog");
     sp.appendChild(el("span", "ep-t", TOP[b.topic].name + " shelf: " + rd + " of " + sh.length + " read"));
     var eb = el("span", "ep-bar"); eb.setAttribute("aria-hidden", "true"); var ef = el("i"); ef.style.width = Math.round(rd / sh.length * 100) + "%"; eb.appendChild(ef); sp.appendChild(eb);
     d.appendChild(sp);
-    var nx = el("div", "end-next"), col = el("div", "end-col");
-    if (n) {
-      var a = el("a", "end-cover"); a.href = "#book/" + n.id + "/1"; a.setAttribute("aria-label", "Open next book: " + n.title + " \u2014 " + tagline(n));
-      a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); history.replaceState(history.state, "", a.getAttribute("href")); route(); });
-      a.appendChild(coverArt(n, { small: true, eager: true })); nx.appendChild(a);
-      col.appendChild(el("p", "end-label", n.topic === b.topic ? "Up next on this shelf" : "Next shelf: " + n.topic));
-      col.appendChild(el("p", "end-nt", n.title));
-      col.appendChild(el("p", "end-why", tagline(n) + " \u00b7 " + mins(n)));
-    } else {
-      col.appendChild(el("p", "end-label", "You\u2019ve read every book"));
-      col.appendChild(el("p", "end-nt", "The whole library, done."));
-      col.appendChild(el("p", "end-why", "New books land every week."));
+    if (b.recap && b.recap.length > 1) {
+      var rf = el("details", "end-sources end-recap-fold"); rf.appendChild(el("summary", null, "Full recap (" + b.recap.length + " takeaways)"));
+      var rl = el("ul", "rc-list"); b.recap.forEach(function (x) { rl.appendChild(el("li", null, x)); }); rf.appendChild(rl); d.appendChild(rf);
     }
-    var row = el("div", "end-actions");
-    if (n) { var open1 = el("a", "g-go", "Open book \u2192"); open1.href = "#book/" + n.id + "/1"; open1.setAttribute("aria-label", "Open " + n.title); open1.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); history.replaceState(history.state, "", open1.getAttribute("href")); route(); }); row.appendChild(open1); }
-    if (b.story && b.story.href) { var st = el("a", "linkbtn end-story", "\u25b6 " + (b.story.label || "See it as a story")); st.href = b.story.href; st.addEventListener("click", function () { emitPulse("pulse story", { book: b.id, from: "end" }); }); row.appendChild(st); }
-    var back = el("button", "linkbtn end-shelf", backTo().long); back.type = "button"; back.onclick = close; row.appendChild(back);
-    col.appendChild(row); nx.appendChild(col); d.appendChild(nx);
     var pr = pairsNode(b, n); if (pr) d.appendChild(pr);
     if (b.sources && b.sources.length) {
       var sd = el("details", "end-sources"); sd.appendChild(el("summary", null, "Sources for this book (" + b.sources.length + ")"));
@@ -981,8 +1058,8 @@
   /* Re-check after the takeaway box is resized, otherwise a stale pill can linger once the card already fits. */
   function refreshMore() {
     var d = document.querySelector("#page .pg"); if (!d) return;
-    var sc = d.classList.contains("pg-end") ? d : (d.querySelector(".g-scroll, .pg-zoom") || d);
-    var pad = d.classList.contains("pg-gist") ? 3 : 12;
+    var sc = d.classList.contains("pg-end") ? d : (d.querySelector(".g-scroll, .pg-scroll, .pg-zoom") || d);
+    var pad = d.classList.contains("pg-gist") ? 3 : 10;
     d.classList.toggle("g-more", sc.scrollHeight - sc.scrollTop - sc.clientHeight > pad);
     syncMore(d);
   }
@@ -993,36 +1070,69 @@
     if (p.gist) {
       d.classList.add("pg-gist");
       var sc = el("div", "g-scroll");
-      sc.appendChild(el("p", "g-kicker", "The 60-second version"));
+      sc.appendChild(el("p", "g-kicker", "The 60-second version · " + b.pages.length + " pages · " + mins(b)));
       sc.appendChild(el("h3", "g-title", b.title));
       sc.appendChild(el("p", "g-blurb", tagline(b)));
       var ol = el("ol", "g-list"); b.gist.forEach(function (g, gi) {
-        var li = el("li"), ld = b.gist_lead && b.gist_lead[gi]; // a bold lead phrase makes each point scannable; the full sentence stays plain text everywhere else
+        var li = el("li"), ld = b.gist_lead && b.gist_lead[gi];
         if (ld && g.indexOf(ld) === 0) { li.appendChild(el("strong", "g-lead", ld)); li.appendChild(document.createTextNode(g.slice(ld.length))); } else li.textContent = g;
         ol.appendChild(li);
       }); sc.appendChild(ol);
       d.appendChild(sc);
-      /* the page-turn button lives outside the scrolling text, so it is always on screen, however short the phone */
-      var ft = el("div", "g-foot"), go = el("button", "g-go", "Turn the page →"); go.type = "button"; go.onclick = function () { turn(1); };
-      /* a book can offer a scroll-driven story ("See it as a story"): a plain link, so the browser's Back button returns here */
-      if (b.story && b.story.href) { var sb = el("a", "g-go g-story"); sb.href = b.story.href; sb.addEventListener("click", function () { emitPulse("pulse story", { book: b.id, from: "summary" }); }); sb.appendChild(el("span", "g-story-t", b.story.label || "See it as a story")); if (b.story.sub) sb.appendChild(el("span", "g-story-sub", b.story.sub)); ft.classList.add("g-foot-2"); ft.appendChild(sb); }
-      ft.appendChild(go); d.appendChild(ft);
+      var ft = el("div", "g-foot"), goBtn = el("button", "g-go", "Turn the page →"); goBtn.type = "button"; goBtn.onclick = function () { essMode = false; turn(1); };
+      if (b.story && b.story.href) { var sb = el("a", "g-go g-story"); sb.href = b.story.href; sb.addEventListener("click", function () { emitPulse("pulse story", { book: b.id, from: "summary" }); }); sb.appendChild(el("span", "g-story-t", "\u25b6 " + (b.story.label || "Interactive, 8 steps"))); if (b.story.sub) sb.appendChild(el("span", "g-story-sub", b.story.sub)); ft.classList.add("g-foot-2"); ft.appendChild(sb); }
+      if (b.essentials && b.essentials.length) {
+        var es = el("button", "rd-btn g-ess", "Read the essentials (" + b.essentials.length + " pages)");
+        es.type = "button";
+        es.onclick = function () { essMode = true; go(b.essentials[0]); };
+        ft.classList.add("g-foot-2"); ft.appendChild(es);
+      }
+      ft.appendChild(goBtn); d.appendChild(ft);
       var more = function () { d.classList.toggle("g-more", sc.scrollHeight - sc.scrollTop - sc.clientHeight > 3); syncMore(d); };
       sc.addEventListener("scroll", more, { passive: true }); requestAnimationFrame(more); setTimeout(more, 400);
     } else {
-      var btn = el("button", "pg-zoom"); btn.type = "button"; btn.setAttribute("aria-label", "Zoom into page: " + p.title);
-      var img = el("img"); img.src = p.file; img.alt = "Sketch page from " + b.title + ": " + p.title + ". " + tagline(b) + "."; img.width = p.w; img.height = p.h; img.decoding = "async"; if (Math.abs(i - idx) > 1) img.loading = "lazy";
-      btn.appendChild(img); btn.onclick = function () { if (Date.now() - askBlurAt < 800) { if ($("askp-in").value.trim() && !$("askp-out").textContent) askPage($("askp-in").value); return; } zoom(p, b); }; d.appendChild(btn); // a tap meant for Ask can land here after the keyboard drops
-      /* taller than the screen: the sketch fits the card's width and scrolls inside it; a small "Scroll" pill says so */
-      var more = function () { d.classList.toggle("g-more", btn.scrollHeight - btn.scrollTop - btn.clientHeight > 12); syncMore(d); };
-      btn.addEventListener("scroll", more, { passive: true }); img.addEventListener("load", more); requestAnimationFrame(more); setTimeout(more, 500);
+      d.classList.add("pg-art");
+      var wrap = el("div", "pg-scroll");
+      var artWrap = el("div", "pg-art-frame");
+      var btn = el("button", "pg-zoom"); btn.type = "button"; btn.setAttribute("aria-label", "Zoom into page " + i + ": " + p.title);
+      var img = el("img"); img.src = p.file; img.alt = "Page " + i + " of " + b.title + ": " + p.title + ". " + (p.quiz ? p.quiz.prompt : (p.takeaway || tagline(b))); img.width = p.w; img.height = p.h; img.decoding = "async"; if (Math.abs(i - idx) > 1) img.loading = "lazy";
+      btn.appendChild(img); btn.onclick = function () { if (Date.now() - askBlurAt < 800) { if ($("askp-in").value.trim() && !$("askp-out").textContent) askPage($("askp-in").value); return; } zoom(p, b); };
+      artWrap.appendChild(btn);
+      if (p.quiz) {
+        var key = b.id + "/" + i, isOpen = !!quizOpen[key];
+        var veil = el("div", "pg-quiz-veil" + (isOpen ? " is-open" : ""));
+        var vBtn = el("button", "rd-btn pg-quiz-btn pg-veil-btn", isOpen ? "Hide answer" : "Show answer");
+        vBtn.type = "button"; vBtn.setAttribute("aria-expanded", String(isOpen));
+        vBtn.onclick = function (e) { e.stopPropagation(); quizOpen[key] = !quizOpen[key]; syncQuizUI(b, i); };
+        var vAns = el("div", "pg-quiz-ans pg-veil-ans"); vAns.hidden = !isOpen;
+        vAns.appendChild(el("p", "pg-veil-a", p.quiz.answer));
+        veil.appendChild(vBtn); veil.appendChild(vAns);
+        artWrap.appendChild(veil);
+      }
+      wrap.appendChild(artWrap);
+      if (p.quiz) {
+        var qb = el("div", "pg-below pg-below-quiz");
+        qb.appendChild(quizCardNode(b, i, p.quiz));
+        wrap.appendChild(qb);
+      } else if (p.takeaway) {
+        var tbInline = el("div", "pg-below pg-inline-take");
+        tbInline.appendChild(el("p", "pg-inline-t", p.takeaway));
+        var cpBtn = el("button", "rd-btn rd-ico pg-inline-cp"); cpBtn.type = "button"; cpBtn.setAttribute("aria-label", "Copy takeaway + link"); cpBtn.title = "Copy takeaway + link";
+        cpBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>';
+        cpBtn.onclick = function (e) { e.stopPropagation(); copyTakeawayText(b, i, p.takeaway); };
+        tbInline.appendChild(cpBtn);
+        wrap.appendChild(tbInline);
+      }
+      d.appendChild(wrap);
+      var more2 = function () { d.classList.toggle("g-more", wrap.scrollHeight - wrap.scrollTop - wrap.clientHeight > 10); syncMore(d); };
+      wrap.addEventListener("scroll", more2, { passive: true }); img.addEventListener("load", more2); requestAnimationFrame(more2); setTimeout(more2, 500);
       var curl = el("button", "pg-curl"); curl.type = "button"; curl.setAttribute("aria-label", i === P.length - 1 ? "Finish the book" : "Turn to next page");
       curl.title = i === P.length - 1 ? "Finish the book" : "Next page";
       curl.onclick = function (e) { e.stopPropagation(); turn(1); };
       d.appendChild(curl);
       var nx = P[i + 1]; if (nx) { var pre = new Image(); pre.src = nx.file; }
     }
-    var pn = el("span", "pg-num", p.gist ? "Summary" : "page " + i + " of " + b.pages.length); pn.setAttribute("aria-hidden", "true"); d.appendChild(pn); // kept in the page for scripts; shown in the footer (#rd-count) so it never covers the art // drawn pages count on their own, so the number matches the art (gist = "Summary", end card has none)
+    var pn = el("span", "pg-num", p.gist ? "Summary" : "page " + i + " of " + b.pages.length); pn.setAttribute("aria-hidden", "true"); d.appendChild(pn);
     return d;
   }
   /* How tall the takeaway can be without shrinking a 1600×2400 card off the screen.
@@ -1093,29 +1203,130 @@
       setTimeout(function () { if (c.isConnected) c.classList.remove("is-hint"); }, 1850);
     }, 1200);
   }
+  function notesOn() { return ls(LS.notes) !== false; }
+  function warmOn() { return ls(LS.warm) === true; }
+  function syncReaderPrefs() {
+    var rd = $("reader"), side = $("rd-side"), nb = $("rd-notes"), wb = $("rd-paper");
+    var wide = innerWidth >= 980;
+    var showSide = wide && notesOn() && !!cur;
+    if (rd) {
+      rd.classList.toggle("has-side", showSide);
+      rd.classList.toggle("is-warm", warmOn());
+    }
+    if (side) side.hidden = !showSide;
+    if (nb) { nb.setAttribute("aria-pressed", String(notesOn())); nb.title = notesOn() ? "Hide reading notes" : "Show reading notes"; }
+    if (wb) { wb.setAttribute("aria-pressed", String(warmOn())); wb.title = warmOn() ? "Switch to neutral paper" : "Warm paper tint"; }
+  }
+  function renderSide(b, i) {
+    var side = $("rd-side"); if (!side) return;
+    side.innerHTML = "";
+    if (!b) return;
+    var P = pages(b), end = i >= P.length, p = !end ? P[i] : null;
+    var head = el("div", "side-head");
+    head.appendChild(el("p", "side-k", end ? "Finished" : p.gist ? "Summary · 60-second version" : "Page " + i + " of " + b.pages.length));
+    head.appendChild(el("h3", "side-t", end ? "Finished all " + b.pages.length + " pages" : p.gist ? b.title : p.title));
+    side.appendChild(head);
+    if (!end && p && !p.gist) {
+      if (p.quiz) {
+        side.appendChild(quizCardNode(b, i, p.quiz));
+      } else if (p.takeaway) {
+        var tkBox = el("div", "side-take");
+        tkBox.appendChild(el("p", "side-tk-p", p.takeaway));
+        var cp = el("button", "linkbtn side-copy", "Copy takeaway + link"); cp.type = "button";
+        cp.onclick = function () { copyTakeawayText(b, i, p.takeaway); };
+        tkBox.appendChild(cp);
+        side.appendChild(tkBox);
+      }
+    } else if (!end && p && p.gist) {
+      side.appendChild(el("p", "side-blurb", b.blurb || tagline(b)));
+    } else if (end && b.recap && b.recap.length) {
+      side.appendChild(el("p", "side-blurb", b.recap[0]));
+    }
+    var pd = pedOf(b), wlist = pd && pd.words;
+    if (wlist && wlist.length) {
+      var wdSec = el("details", "side-det"); wdSec.open = true;
+      wdSec.appendChild(el("summary", null, "Words in this book (" + wlist.length + ")"));
+      var ul = el("ul", "side-words");
+      wlist.forEach(function (w) {
+        var li = el("li");
+        li.appendChild(el("b", null, w.t));
+        li.appendChild(el("span", null, w.a));
+        ul.appendChild(li);
+      });
+      wdSec.appendChild(ul); side.appendChild(wdSec);
+    }
+    if (b.sources && b.sources.length) {
+      var srSec = el("details", "side-det");
+      srSec.appendChild(el("summary", null, "Sources (" + b.sources.length + ")"));
+      var sul = el("ul", "side-srcs");
+      b.sources.forEach(function (s) {
+        var li = el("li"), a = el("a", null, s.title || srcHost(s.url));
+        a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+        li.appendChild(a); sul.appendChild(li);
+      });
+      srSec.appendChild(sul); side.appendChild(srSec);
+    }
+  }
+  function toggleToc(on) {
+    var toc = $("rd-toc"), btn = $("rd-count"); if (!toc || !btn) return;
+    on = on == null ? toc.hidden : on;
+    toc.hidden = !on;
+    btn.setAttribute("aria-expanded", String(on));
+    if (on) {
+      renderToc();
+      var active = toc.querySelector(".toc-item.on") || toc.querySelector(".toc-item");
+      if (active) setTimeout(function () { active.focus({ preventScroll: true }); }, 20);
+    } else if (cur) btn.focus({ preventScroll: true });
+  }
+  function renderToc() {
+    var list = $("toc-list"), h = $("toc-h"); if (!list || !cur) return;
+    list.innerHTML = "";
+    if (h) h.textContent = cur.title + " · " + cur.pages.length + " pages";
+    var P = pages(cur), sv = savedFor(cur), ess = cur.essentials || [];
+    P.concat([{ end: true }]).forEach(function (q, k) {
+      var li = el("li"), bt = el("button", "toc-item" + (k === idx ? " on" : k < idx ? " seen" : ""));
+      bt.type = "button";
+      var num = q.gist ? "Summary" : q.end ? "End" : String(k);
+      var lbl = q.gist ? "The 60-second version" : q.end ? "Finish & Explain it back" : q.title;
+      bt.appendChild(el("span", "toc-n", num));
+      bt.appendChild(el("span", "toc-t", lbl));
+      if (!q.gist && !q.end && ess.indexOf(k) >= 0) bt.appendChild(el("span", "toc-tag", "Essential"));
+      if (!q.end && sv.indexOf(k + 1) >= 0) bt.appendChild(el("span", "toc-bm", "Saved"));
+      if (k === idx) bt.setAttribute("aria-current", "page");
+      bt.onclick = function () { essMode = false; toggleToc(false); go(k); };
+      li.appendChild(bt); list.appendChild(li);
+    });
+  }
   function paintChrome(i) {
     var P = pages(cur), end = i >= P.length;
-    $("rd-progfill").style.width = Math.round((i + 1) / P.length * 100) + "%"; $("rd-pagetitle").textContent = end ? "Finished — " + P.length + " pages" : P[i].gist ? "The 60-second version" : P[i].title;
+    $("rd-progfill").style.width = Math.round((i + 1) / P.length * 100) + "%";
+    $("rd-pagetitle").textContent = end ? "Finished all " + cur.pages.length + " pages" : P[i].gist ? "The 60-second version" : P[i].title;
     $("rd-prev").disabled = i === 0; $("rd-next").disabled = end;
     $("rd-next").setAttribute("aria-label", i === P.length - 1 ? "Finish the book" : "Next page");
     $("rd-more").hidden = true;
-    $("rd-count").textContent = end ? "Finished" : P[i].gist ? "Summary" : "Page " + i + " of " + (P.length - 1);
-    var dots = $("rd-dots"); dots.innerHTML = ""; dots.classList.toggle("seg", P.length - 1 > 9); // long books: a slim segmented bar, always one row
+    var ess = essMode ? essIndices(cur) : null, ePos = ess ? ess.indexOf(i) : -1;
+    var countLabel = end ? "Finished · " + cur.pages.length + " pages"
+      : P[i].gist ? "Summary"
+      : (ess && ePos > 0 && ePos < ess.length - 1) ? "Essential " + ePos + " of " + cur.essentials.length + " (p. " + i + ")"
+      : "Page " + i + " of " + cur.pages.length;
+    $("rd-count").innerHTML = countLabel + ' <span class="rd-chev" aria-hidden="true">\u25be</span>';
+    $("rd-count").setAttribute("aria-label", countLabel + ". Open page list");
+    var dots = $("rd-dots"); dots.innerHTML = ""; dots.classList.toggle("seg", P.length - 1 > 9);
     P.forEach(function (q, k) {
       var d = el("button", "dot" + (q.gist ? " dot-sum" : "") + (k === i ? " on" : k < i ? " seen" : ""));
       d.type = "button";
-      d.setAttribute("aria-label", q.gist ? "Summary (60-second version)" : "Page " + k + " of " + (P.length - 1));
+      d.setAttribute("aria-label", q.gist ? "Summary (60-second version)" : "Page " + k + " of " + cur.pages.length);
       if (k === i) d.setAttribute("aria-current", "page");
-      d.dataset.i = k; d.onclick = function (e) { go(nearestDot(e, k)); };
+      d.dataset.i = k; d.onclick = function (e) { essMode = false; go(nearestDot(e, k)); };
       dots.appendChild(d);
-    }); // index 0 = Summary pill, 1..N = drawn pages
+    });
     var bk = $("book"), base = parseFloat(bk.dataset.ar || "0.58");
     var baseClamped = Math.max(0.54, Math.min(0.78, base));
     var pgObj = !end && i > 0 ? cur.pages[i - 1] : null;
     var pgAr = pgObj && pgObj.w && pgObj.h ? Math.max(0.54, Math.min(0.78, pgObj.w / pgObj.h)) : baseClamped;
-    bk.style.setProperty("--ar", (end || (P[i] && P[i].gist)) && baseClamped > 0.75 ? "0.75" : pgAr.toFixed(4)); // per-page AR stops letterboxing on mixed-ratio books
+    bk.style.setProperty("--ar", (end || (P[i] && P[i].gist)) && baseClamped > 0.75 ? "0.75" : pgAr.toFixed(4));
     var on = !end && isSaved(cur.id, i + 1);
-    $("rd-bm").setAttribute("aria-pressed", String(on)); $("rd-bm-lbl").textContent = on ? "Saved" : "Save page"; $("rd-bm").disabled = end;
+    $("rd-bm").setAttribute("aria-pressed", String(on)); $("rd-bm-lbl").textContent = on ? "Saved" : "Save"; $("rd-bm").disabled = end;
     $("rd-bm").setAttribute("aria-label", on ? "Page saved. Remove from Saved" : "Save this page");
     $("ribbon").hidden = !on;
     ["rd-stamps", "rd-stamps2"].forEach(function (id, k) {
@@ -1123,18 +1334,15 @@
       if (k === 0 && freshSet()[cur.id]) st.appendChild(stamp("New", "rd-stamp"));
       if (!end && i > 0 && cur.pages[i - 1].outlook) { var os = stamp("Outlook", "rd-stamp"); os.classList.add("is-ol"); st.appendChild(os); }
     });
-    var anyOl = cur.pages.some(function (q) { return q.outlook; }), hasSt = !!$("rd-stamps2").childNodes.length; // books with an Outlook page keep the stamp row's space on every page
+    var anyOl = cur.pages.some(function (q) { return q.outlook; }), hasSt = !!$("rd-stamps2").childNodes.length;
     $("rd-pagerow").hidden = !hasSt && !anyOl; $("rd-pagerow").classList.toggle("rd-pagerow-ghost", !hasSt && anyOl);
     if (!end) ls(LS.last, { id: cur.id, p: i + 1 });
-    var pg = !end && i > 0 ? cur.pages[i - 1] : null, tk = pg && pg.takeaway;
-    var tb = $("rd-take"), tkCount = cur.pages.filter(function (q) { return q.takeaway; }).length, anyTk = tkCount > 0;
-    if (anyTk && tb.dataset.book !== cur.id + "@" + innerWidth + "x" + innerHeight) { reserveTake._done = false; reserveTake(cur, tk); }
-    if (!anyTk) { tb.style.minHeight = ""; tb.style.maxHeight = ""; tb.style.height = ""; tb.removeAttribute("data-clip"); tb.dataset.book = ""; }
-    var isTextCard = end || (P[i] && P[i].gist);
-    var fullTk = tkCount >= Math.ceil(cur.pages.length * 0.75);
-    var showGhost = !isTextCard && !tk && fullTk;
-    tb.hidden = !tk && !showGhost; tb.classList.toggle("rd-take-ghost", showGhost); tb.setAttribute("aria-hidden", String(!tk));
-    $("rd-take-t").textContent = tk || "";
+    // Takeaway now lives inside the unified single-scroll page (.pg-inline-take) on mobile & .rd-side on desktop — zero nested scroll!
+    var tb = $("rd-take");
+    if (tb) { tb.hidden = true; tb.setAttribute("aria-hidden", "true"); tb.style.minHeight = ""; tb.style.maxHeight = ""; tb.style.height = ""; }
+    syncReaderPrefs();
+    renderSide(cur, i);
+    if ($("rd-toc") && !$("rd-toc").hidden) renderToc();
     askReset();
     var reached = Math.min(i + 1, P.length); if (reached > (ls(LS.prog + cur.id) || 0)) ls(LS.prog + cur.id, reached);
     var h = "#book/" + cur.id + "/" + Math.min(i + 1, P.length);
@@ -1173,8 +1381,9 @@
     }
     cancelTurn();
     var first = !cur || cur.id !== id;
+    if (first) essMode = false;
     cur = b; idx = Math.max(0, Math.min((n || 1) - 1, b.pages.length));
-    $("rd-title").textContent = b.title; $("rd-topic").textContent = b.topic;
+    $("rd-title").textContent = b.title; $("rd-topic").textContent = b.topic + (TOP[b.topic] && TOP[b.topic].sub ? " · " + TOP[b.topic].sub : "");
     var vtOn = document.documentElement.hasAttribute("data-vt");
     $("reader").className = "reader " + tcls(b.topic) + (first && !vtOn && !reduce() ? " rd-enter" : "");
     applySurround(b); // className above wipes the field; put this book's paper back
@@ -1221,8 +1430,9 @@
     clearTimeout(curlTimer); curlTimer = 0;
     if (window.PulseSig) PulseSig.stop();
     clearSurround();
-    $("reader").hidden = true; document.body.classList.remove("reading"); cur = null;
+    $("reader").hidden = true; document.body.classList.remove("reading"); cur = null; essMode = false;
     $("rd-askp").hidden = true; $("rd-ask").setAttribute("aria-expanded", "false");
+    if ($("rd-toc")) { $("rd-toc").hidden = true; $("rd-count").setAttribute("aria-expanded", "false"); }
     renderLib();
     restoreY(libY); /* same view, same scroll position as when the book was opened */
     var sp = document.querySelector('#shelves a[data-id="' + was.id + '"]'); if (sp) { sp.focus({ preventScroll: true }); var sc = sp.closest(".row-scroll"); if (sc) sp.scrollIntoView({ inline: "nearest", block: "nearest" }); }
@@ -1253,7 +1463,18 @@
   function turn(dir) {
     if (turning) finishTurn();
     var P = pages(cur), to = idx + dir;
-    if (to < 0 || to > P.length) return;
+    if (essMode) {
+      var seq = essIndices(cur);
+      if (seq) {
+        var pos = seq.indexOf(idx);
+        if (pos >= 0) to = seq[pos + dir];
+        else {
+          var nexts = dir > 0 ? seq.filter(function (k) { return k > idx; }) : seq.filter(function (k) { return k < idx; }).reverse();
+          to = nexts.length ? nexts[0] : -1;
+        }
+      }
+    }
+    if (to == null || to < 0 || to > P.length) return;
     rustle(); haptic();
     if (reduce()) { idx = to; paint(); return; }
     turning = true;
@@ -1557,9 +1778,10 @@
   function hydratePed(b) {
     renderWordsPane(b);
     renderPlayPane(b);
+    if (cur === b) renderSide(b, idx);
     var endPg = document.querySelector("#page .pg-end");
     if (endPg && cur === b) {
-      var anchor = endPg.querySelector(".recap") || endPg.querySelector(".g-kicker");
+      var anchor = endPg.querySelector(".end-skipped") || endPg.querySelector(".end-res") || endPg.querySelector(".end-count") || endPg.querySelector(".g-kicker");
       if (anchor && !endPg.querySelector(".feyn")) {
         var fy = feynmanNode(b);
         if (fy) { anchor.insertAdjacentElement("afterend", fy); anchor = fy; }
@@ -1573,18 +1795,62 @@
       requestAnimationFrame(refreshMore);
     }
   }
-  function askLib(hits) {
+  function askLib(hits, heading, extraNote) {
     var o = $("askp-out"); o.innerHTML = "";
-    o.appendChild(el("p", "askp-lead", "From the library:"));
+    o.appendChild(el("p", "askp-lead", heading || "From another book:"));
     var ul = el("ul", "askp-lines askp-lib");
     hits.forEach(function (h) {
       var li = el("li"); li.appendChild(el("span", "askp-q", h.t));
-      var a = el("a", "askp-from", "from " + h.b.title + " · " + (h.i === 0 ? "Summary" : "page " + h.i) + " →");
+      if (h.b.id === "where-the-money-goes" && /\$14\.26|\$3\.83|\$0\.41|average|fare|trip/i.test(h.t)) {
+        li.appendChild(el("span", "askp-ctx", "Historic 2025 company average, not a live fare estimate."));
+      }
+      var same = cur && h.b.id === cur.id;
+      var a = el("a", "askp-from", (same ? "Jump to " : "From " + h.b.title + " · ") + (h.i === 0 ? "Summary" : "page " + h.i) + " →");
       a.href = "#book/" + h.b.id + "/" + (h.i + 1);
-      a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); history.replaceState(history.state, "", a.getAttribute("href")); route(); });
+      a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); toggleAsk(false); if (same) { essMode = false; go(h.i); } else { history.replaceState(history.state, "", a.getAttribute("href")); route(); } });
       li.appendChild(a); ul.appendChild(li);
     });
     o.appendChild(ul);
+    if (extraNote) o.appendChild(extraNote);
+  }
+  function bookHits(b, qs) {
+    var all = [], coreN = qs.filter(function (q) { return q.w === 2; }).length, minM = coreN >= 2 ? Math.max(2, Math.ceil(coreN * 0.6)) : 1;
+    var sc = function (l) { var r = lineMatch(l, qs); return r.m >= minM ? r.s : 0; };
+    b.pages.forEach(function (pg, k) {
+      if (pg.takeaway) { var s = sc(pg.takeaway); if (s >= 2) all.push({ t: snip(pg.takeaway), s: s + 0.4, b: b, i: k + 1 }); }
+      pageLines(b, k + 1).forEach(function (l) { if (l.length < 24 || isHeading(l)) return; var s = sc(l); if (s >= 2) all.push({ t: snip(l), s: s, b: b, i: k + 1 }); });
+    });
+    b.gist.forEach(function (l) { var s = sc(l); if (s >= 2) all.push({ t: snip(l), s: s + 0.1, b: b, i: 0 }); });
+    all.sort(function (a, c) { return c.s - a.s || a.t.length - c.t.length; });
+    var out = [], seen = {};
+    all.forEach(function (c) { var key = c.i; if (out.length >= 2 || seen[key]) return; seen[key] = 1; out.push(c); });
+    return out;
+  }
+  function wordHits(b, qs) {
+    var pd = pedOf(b), list = pd && pd.words; if (!list || !list.length) return [];
+    var core = qs.filter(function (q) { return q.w === 2; }).map(function (q) { return q.t; });
+    if (!core.length) return [];
+    var scored = [];
+    list.forEach(function (w) {
+      var tw = words(w.t).map(stem), aw = words(w.a).map(stem);
+      var titleHit = core.filter(function (c) { return tw.some(function (x) { return x === c || (c.length >= 4 && x.indexOf(c) === 0); }); }).length;
+      var bodyHit = core.filter(function (c) { return aw.some(function (x) { return x === c; }); }).length;
+      if (titleHit > 0) scored.push({ w: w, s: titleHit * 10 + bodyHit });
+    });
+    scored.sort(function (a, c) { return c.s - a.s; });
+    return scored.slice(0, 2).map(function (x) { return x.w; });
+  }
+  function tokenDisambig(b, q) {
+    if (!/\btoken/i.test(q)) return null;
+    var otherId = b.id === "tokenization" ? "ai-basics" : "tokenization";
+    var other = find(otherId); if (!other) return null;
+    var box = el("div", "askp-dis");
+    box.appendChild(el("span", "askp-dis-k", "Two meanings of “token”: "));
+    var a = el("a", "askp-from", otherId === "ai-basics" ? "Text in AI (AI Basics) →" : "Ownership of a fund (Tokenized Funds) →");
+    a.href = "#book/" + otherId + "/1";
+    a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); toggleAsk(false); history.replaceState(history.state, "", a.getAttribute("href")); route(); });
+    box.appendChild(a);
+    return box;
   }
   /* nothing in the library: say so plainly and point back to plain-English words (never an invented answer or external detour) */
   function askOutside() {
@@ -1598,18 +1864,42 @@
     q = (q || "").trim(); if (!q || !cur) return;
     var b = cur, i = idx;
     askRender("Looking…", []);
-    loadText().then(function () {
+    Promise.all([loadText(), loadPed().catch(function () { return null; })]).then(function () {
       if (cur !== b || idx !== i) return;
-      var qs = expand(q); if (!qs.length) { askRender("", [], "", "Try a few more words, like “who pays?” or “what is a sandbox?”"); return; }
-      var cand = pageLines(b, i).filter(function (l) { return !isHeading(l); }).map(function (l) { return { l: l, s: lineScore(l, qs), g: false }; })
-        .concat(b.gist.map(function (l) { return { l: l, s: lineScore(l, qs), g: true }; }));
-      var best = cand.filter(function (c) { return c.s >= 2; }).sort(function (a, c) { return c.s - a.s || a.g - c.g; });
-      var need = qs.filter(function (q) { return q.w === 2; }).length > 1 ? 4 : 2;
+      var qs = expand(q); if (!qs.length) { askRender("", [], "", "Try a few more words, like “who pays?” or “what is a token?”"); return; }
+      var dis = tokenDisambig(b, q);
+      // 1. Exact glossary match in CURRENT book first!
+      var wh = wordHits(b, qs);
+      if (wh.length) {
+        var o = $("askp-out"); o.innerHTML = "";
+        o.appendChild(el("p", "askp-lead", "In this book\u2019s Words (" + b.title + "):"));
+        var ul = el("ul", "askp-lines");
+        wh.forEach(function (w) { var li = el("li"); li.appendChild(el("b", null, w.t + ": ")); li.appendChild(document.createTextNode(w.a)); ul.appendChild(li); });
+        o.appendChild(ul);
+        var bh0 = bookHits(b, qs);
+        if (bh0.length) {
+          var jmp = el("a", "askp-from", "See it in " + b.title + " · " + (bh0[0].i === 0 ? "Summary" : "page " + bh0[0].i) + " →");
+          jmp.href = "#book/" + b.id + "/" + (bh0[0].i + 1);
+          jmp.addEventListener("click", function (e) { e.preventDefault(); toggleAsk(false); essMode = false; go(bh0[0].i); });
+          o.appendChild(jmp);
+        }
+        if (dis) o.appendChild(dis);
+        return;
+      }
+      // 2. Current page lines + takeaway
+      var curPg = i > 0 && i <= b.pages.length ? b.pages[i - 1] : null;
+      var cand = pageLines(b, i).filter(function (l) { return !isHeading(l); }).map(function (l) { return { l: l, s: lineScore(l, qs), g: false }; });
+      if (curPg && curPg.takeaway) cand.push({ l: curPg.takeaway, s: lineScore(curPg.takeaway, qs) + 0.5, g: false });
+      var best = cand.filter(function (c) { return c.s >= 2; }).sort(function (a, c) { return c.s - a.s; });
+      var need = qs.filter(function (x) { return x.w === 2; }).length > 1 ? 4 : 2;
       var hit = best.filter(function (c) { return c.s >= Math.min(need, best.length ? best[0].s : need); }).slice(0, 3);
-      var onPage = hit.length && (i === 0 || hit.some(function (c) { return !c.g; }));
-      if (onPage) { askRender("From this page:", hit, ""); return; }
+      if (hit.length) { askRender("From this page:", hit, ""); if (dis) $("askp-out").appendChild(dis); return; }
+      // 3. Other pages in THIS book before searching other books!
+      var bh = bookHits(b, qs);
+      if (bh.length) { askLib(bh, "Elsewhere in " + b.title + ":", dis); return; }
+      // 4. Other books in the library (clearly labeled)
       var lh = libHits(qs);
-      if (lh.length) { askLib(lh); return; }
+      if (lh.length) { askLib(lh, "From another book:", dis); return; }
       askOutside();
     }).catch(function () { askRender("", [], "", "The page text didn’t load. Check your connection and try again."); });
   }
@@ -1662,6 +1952,7 @@
   var pendingSub = "";
   function route() {
     var h = location.hash;
+    if (document.body.classList.contains("searching") && (h || libSlug)) { clearQuery(); closeSearch(); }
     if (h === "#topics") { history.replaceState(null, "", location.pathname + location.search); h = ""; } // the old Topics view is now the home rows
     if (h === "#year") {
       featTab = "best"; yearHandled = false;
@@ -1705,12 +1996,16 @@
     $("rd-prev").onclick = function () { turn(-1); };
     $("rd-next").onclick = function () { turn(1); };
     (function () { // phones: arrows sit in the counter row under the card, never over card text; desktop keeps them beside the book
-      var mq = matchMedia("(max-width: 640px)"), pv = $("rd-prev"), nx = $("rd-next"), stg = $("rd-stage"), bk = $("book"), row = document.querySelector(".rd-foot");
-      function place() { if (mq.matches) { row.appendChild(pv); row.appendChild(nx); row.classList.add("has-nav"); } else { stg.insertBefore(pv, bk); stg.appendChild(nx); row.classList.remove("has-nav"); } }
+      var mq = matchMedia("(max-width: 640px)"), pv = $("rd-prev"), nx = $("rd-next"), wrap = $("rd-bookwrap") || $("rd-stage"), bk = $("book"), row = document.querySelector(".rd-foot");
+      function place() { if (mq.matches) { row.appendChild(pv); row.appendChild(nx); row.classList.add("has-nav"); } else { wrap.insertBefore(pv, bk); wrap.appendChild(nx); row.classList.remove("has-nav"); } }
       place(); if (mq.addEventListener) mq.addEventListener("change", place); else mq.addListener(place);
     })();
+    if ($("rd-count")) $("rd-count").onclick = function () { toggleToc(); };
+    if ($("toc-x")) $("toc-x").onclick = function () { toggleToc(false); };
+    if ($("rd-notes")) $("rd-notes").onclick = function () { ls(LS.notes, !notesOn()); syncReaderPrefs(); };
+    if ($("rd-paper")) $("rd-paper").onclick = function () { ls(LS.warm, !warmOn()); syncReaderPrefs(); toast(warmOn() ? "Warm paper on" : "Neutral paper"); };
     $("rd-close").onclick = close;
-    $("rd-stage").addEventListener("click", function (e) { if (e.target === $("rd-stage")) close(); });
+    $("rd-stage").addEventListener("click", function (e) { if (e.target === $("rd-stage") || e.target === $("rd-bookwrap")) close(); });
     $("reader").addEventListener("click", function (e) { if (e.target === $("reader")) close(); });
     var syncSound = function () { $("rd-sound").setAttribute("aria-pressed", String(soundOn())); };
     syncSound();
@@ -1791,7 +2086,7 @@
         if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
         return;
       }
-      if (cur && e.key === "Escape" && $("zoom").hidden) { e.preventDefault(); if (!$("rd-askp").hidden) toggleAsk(false); else close(); return; }
+      if (cur && e.key === "Escape" && $("zoom").hidden) { e.preventDefault(); if ($("rd-toc") && !$("rd-toc").hidden) toggleToc(false); else if (!$("rd-askp").hidden) toggleAsk(false); else close(); return; }
       if (!cur && e.key === "Escape" && document.body.classList.contains("searching")) {
         e.preventDefault(); clearQuery(); closeSearch(); blurSearch(); return;
       }
@@ -1818,7 +2113,7 @@
       var x = e.touches[0].clientX;
       if (x < 24 || x > innerWidth - 24) { sx = null; sAbort = true; return; }
       sx = x; sy = e.touches[0].clientY; sAbort = false;
-      sEl = e.target && e.target.closest ? e.target.closest(".pg-zoom, .g-scroll, .pg-end") : null;
+      sEl = e.target && e.target.closest ? e.target.closest(".pg-scroll, .pg-zoom, .g-scroll, .pg-end") : null;
       sTop = sEl ? sEl.scrollTop : 0;
     }, { passive: true });
     $("rd-stage").addEventListener("touchcancel", function () { sx = null; sAbort = true; }, { passive: true });
@@ -1870,13 +2165,9 @@
       clearTimeout(rt);
       rt = setTimeout(function () {
         if (!cur) return;
-        var tb = $("rd-take");
-        if (tb && cur.pages && cur.pages.some(function (q) { return q.takeaway; }) && tb.dataset.book !== cur.id + "@" + innerWidth + "x" + innerHeight) {
-          var pg = idx > 0 && idx <= cur.pages.length ? cur.pages[idx - 1] : null;
-          reserveTake._done = false;
-          reserveTake(cur, pg && pg.takeaway);
-        }
-      }, 150);
+        syncReaderPrefs();
+        requestAnimationFrame(refreshMore);
+      }, 120);
     }, { passive: true });
   }
   /* the full books (pages, recaps, sources, page words) load after the shelf has painted */
@@ -1886,7 +2177,7 @@
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (d) {
         var byId = {}; d.books.forEach(function (x) { byId[x.id] = x; });
-        lib.books.forEach(function (b) { var x = byId[b.id]; if (!x) return; ["pages", "recap", "recap_pages", "sources", "gist_lead", "gist", "palette", "story"].forEach(function (k) { if (x[k] != null) b[k] = x[k]; }); b._ix = null; b._rw = null; });
+        lib.books.forEach(function (b) { var x = byId[b.id]; if (!x) return; ["pages", "recap", "recap_pages", "sources", "gist_lead", "gist", "palette", "story", "essentials"].forEach(function (k) { if (x[k] != null) b[k] = x[k]; }); b._ix = null; b._rw = null; });
         lib.moved = d.moved; lib._full = true; lib._df = null; VOC = null;
         return lib;
       })

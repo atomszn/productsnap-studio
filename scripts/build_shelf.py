@@ -59,7 +59,7 @@ def build(write=True):
              "thumb": cv, "tw": cw, "th": ch,
              "pt": [p["title"] for p in b["pages"]],
              "sub": t.get("sub"), "tags": t.get("tags", []), "aka": t.get("aka", [])}
-        for k in ("updated", "start_here", "vol", "story"):
+        for k in ("updated", "start_here", "vol", "story", "essentials"):
             if b.get(k): e[k] = b[k]
         if t.get("pairs"): e["pairs"] = list(t["pairs"])  # hand-picked "See also" books for the end card
         if t.get("sub") and t["sub"] not in tax["_subs"].get(b["topic"], []):

@@ -32,6 +32,12 @@
 .bk-pg-h{display:block;font:600 .98rem/1.3 var(--serif);color:var(--ink);margin-bottom:4px}
 .bk-pg-n{font:700 .74rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-right:8px}
 .bk-pg-t{margin:0;font:.92rem/1.5 var(--body);color:var(--ink-soft)}
+.bk-quiz{margin-top:6px}
+.bk-quiz summary{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--tc,#2c3e66) 45%,transparent);background:color-mix(in srgb,var(--tc,#2c3e66) 8%,var(--paper));color:var(--ink);font:600 .88rem var(--body);cursor:pointer;list-style:none}
+.bk-quiz summary::-webkit-details-marker{display:none}
+.bk-quiz[open] summary{background:var(--tc,#2c3e66);color:#fff;border-color:var(--tc,#2c3e66);margin-bottom:8px}
+[data-theme="dark"] .bk-quiz[open] summary{color:#1c1916}
+.bk-quiz p+p{margin-top:6px}
 .bk-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
 .bk-words li{padding:13px 15px;border-radius:12px;background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
 .bk-words b{display:block;font:600 .96rem/1.25 var(--serif);margin-bottom:4px;color:var(--ink)}
