@@ -189,12 +189,12 @@
   ]
 }
     </script>
-      <link rel="stylesheet" href="css/portfolio.css?v=20261209f" />
+      <link rel="stylesheet" href="css/portfolio.css?v=20261211a" />
     <link rel="stylesheet" href="css/season.css?v=20261208d" />
     <script src="js/season.js?v=20261208d"></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
   </head>
-  <body>
+  <body class="page-door" data-feature="tt">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- Paper texture background -->
     <div class="paper" aria-hidden="true"></div>
@@ -225,7 +225,7 @@
 
       <!-- Desktop nav (>760px) -->
       <nav class="nav-links" aria-label="Primary">
-        <a href="#work" class="is-active">Work</a>
+        <a href="index.html" class="is-active" aria-current="page">Work</a>
         <a href="pulse.html">Pulse</a>
         <a href="app.html">App</a>
         <a href="sketches.html">Sketches</a>
@@ -265,7 +265,7 @@
           <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
           <span class="tt-label">Late Night Mode</span>
         </button>
-        <a href="#work" class="is-active">Work</a>
+        <a href="index.html" class="is-active" aria-current="page">Work</a>
         <a href="pulse.html">Pulse</a>
         <a href="app.html">App</a>
         <a href="sketches.html">Sketches</a>
@@ -279,491 +279,222 @@
 
     <main id="main">
       <!-- ============================================================ -->
-      <!-- HERO: the studio door. Name, point of view, proof, LinkedIn.   -->
+      <!-- FRONT DOOR V2: One product in full spotlight, all five 1 tap  -->
       <!-- ============================================================ -->
-      <section class="pf-hero section" id="hero" aria-labelledby="pf-head">
-        <div class="pf-hero-grid">
-          <div class="pf-hero-left">
-            <p class="pf-hi">Hi, I'm <b>Jeevan</b>. Come on in.</p>
-            <h1 class="pf-name" id="pf-head">I turn <span class="pf-mark pf-mark-u">&ldquo;what if?&rdquo;</span> into <span class="pf-mark pf-mark-c">&ldquo;it's live.&rdquo;</span></h1>
-            <p class="pf-role">Product leader. First-principles builder.</p>
-            <p class="pf-whatif">
-              <span class="pf-wi-k">What if</span>
-              <a class="pf-wi-link" id="pf-whatif-link" data-pj="tt" href="#idea-ticker-terminal" aria-label="Jump to Ticker Terminal: What if a market check took 5 seconds?">
-                <span class="pf-wi-t" id="pf-whatif-t">a market check took 5 seconds?</span><span class="pf-wi-caret" aria-hidden="true"></span>
-              </a>
-            </p>
-            <p class="pf-pitch">
-              This is my studio. Five live products, from a 5-second macro
-              terminal to an app on both stores. I start in the user&rsquo;s
-              shoes, sweat every tiny UX detail, and handle the product calls
-              and QA. AI is the build crew.
-            </p>
+      <div class="door-ambient" aria-hidden="true"></div>
+      <section class="door-shell" id="work" aria-labelledby="door-greeting">
+        <!-- Left Rail (Desktop) / Top Greeting (Mobile) -->
+        <header class="door-intro">
+          <p class="door-hi" id="door-greeting">Hi, I&rsquo;m <b>Jeevan</b>. Come on in.</p>
+          <p class="door-role">Product leader and first-principles builder.</p>
+        </header>
 
-            <nav class="pf-jump" aria-label="Jump to a product">
-              <a href="#idea-ticker-terminal" class="pj pj-tt">
-                <span class="pj-tt-l">
-                  <span class="pj-tt-dot" aria-hidden="true"></span>
-                  <span>Ticker Terminal</span>
-                </span>
-                <span class="pj-tt-meta"><span class="pj-tt-meta-long">Flagship &middot; 5-sec verdict</span><span class="pj-tt-arr" aria-hidden="true">&rarr;</span></span>
-              </a>
-              <a href="#idea-productsnap" class="pj pj-ps"><svg class="pj-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20V19H4z"/><circle cx="12" cy="13.5" r="3.4"/></svg><span>ProductSnap</span></a>
-              <a href="#idea-flickmango" class="pj pj-fm"><svg class="pj-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3.2a1.8 1.8 0 0 0 0 3.6V17H3v-3.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M9 7.5v9" stroke-dasharray="1.6 2.2"/></svg><span>FlickMango</span></a>
-              <a href="#idea-runitback" class="pj pj-rib"><svg class="pj-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v3.6h3.6"/><path d="M10.6 9.4v5.2l4.2-2.6z" fill="currentColor" stroke="none"/></svg><span>Run It Back</span></a>
-              <a href="#idea-pulse" class="pj pj-pulse"><svg class="pj-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12.5h4l2-5 3.2 10 2.2-6 1.3 1h6.3"/></svg><span>Pulse</span></a>
-            </nav>
+        <!-- Centerpiece Spotlight Stage: ONE giant clickable doorway -->
+        <div class="door-main">
+          <div class="door-stage-wrap">
+            <a class="door-card" id="door-card" data-item="tt" href="https://ticker.productsnap.studio/" target="_blank" rel="noopener noreferrer" aria-label="Ticker Terminal: Deploy, hold or cash? A five-second macro check. Open terminal (opens in a new tab)">
+              <div class="door-card-in" id="door-card-in">
+                <div class="door-card-top">
+                  <span class="door-idx" id="door-idx">01 / 05</span>
+                  <span class="door-spec" id="door-spec">MACRO CHECK &middot; ZERO LOGIN</span>
+                </div>
 
-            <div class="pf-cta">
-              <a href="#work" class="btn btn-primary pf-go">
-                Tour the studio
-                <svg class="pf-go-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/jeevan99" class="btn btn-ghost pf-li" target="_blank" rel="noopener noreferrer">
-                <svg class="li-ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-                Say hi on LinkedIn
-                <span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </div>
-          </div>
+                <!-- Bespoke Artwork Window (fixed height = 0px CLS across all 5 states) -->
+                <div class="door-art" id="door-art" aria-hidden="true">
+                  <!-- State 1: Ticker Terminal (static default for no-JS & first paint) -->
+                  <div class="art-plate art-tt" data-art="tt">
+                    <div class="art-tt-modes">
+                      <span>DEPLOY</span>
+                      <i>&middot;</i>
+                      <span>HOLD</span>
+                      <i>&middot;</i>
+                      <span>CASH</span>
+                    </div>
+                    <svg class="art-stroke" viewBox="0 0 320 56" fill="none" preserveAspectRatio="none">
+                      <path class="art-stroke-line" d="M6 34 H58 L74 16 L90 42 L106 24 L122 34 H174 L190 12 L206 38 L222 26 H314" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                      <circle cx="314" cy="26" r="4" fill="currentColor" />
+                    </svg>
+                    <div class="art-tt-foot">
+                      <span>4 PILLARS</span>
+                      <span>DETERMINISTIC</span>
+                      <span>5 SECONDS</span>
+                    </div>
+                  </div>
 
-          <!-- Things I believe: sticky notes. Every line is a principle already in the case studies. -->
-          <div class="pf-hero-right" aria-label="Things I believe">
-            <div class="pf-board">
-              <p class="pf-board-k">things I believe</p>
-              <div class="sticky sticky-yellow pf-note" style="--rot:-4deg">
-                <span class="sticky-pin" aria-hidden="true"></span>
-                Judgment &gt; content
-                <small>nobody needs another article</small>
-              </div>
-              <div class="sticky sticky-teal pf-note" style="--rot:3deg">
-                <span class="sticky-pin" aria-hidden="true"></span>
-                Pencil first
-                <small>every screen here started as a scribble</small>
-              </div>
-              <div class="sticky sticky-pink pf-note" style="--rot:-2deg">
-                <span class="sticky-pin" aria-hidden="true"></span>
-                Right beats big
-                <small>a trusted few over a thin many</small>
-              </div>
-              <div class="sticky sticky-purple pf-note" style="--rot:4deg">
-                <span class="sticky-pin" aria-hidden="true"></span>
-                AI types. I decide.
-                <small>taste, product calls and QA stay mine</small>
-              </div>
-              <span class="tape tape-1" aria-hidden="true"></span>
-            </div>
-          </div>
-        </div>
-      </section>
+                  <!-- State 2: FlickMango (punched amber cinema ticket) -->
+                  <div class="art-plate art-fm" data-art="fm" hidden>
+                    <div class="art-fm-stub">
+                      <span>ADMIT ONE</span>
+                      <span>ROW 04 &middot; SEAT 12</span>
+                      <span>FM-02</span>
+                    </div>
+                    <svg class="art-stroke" viewBox="0 0 320 26" fill="none" preserveAspectRatio="none">
+                      <line class="art-stroke-line" x1="8" y1="13" x2="312" y2="13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 8" />
+                    </svg>
+                    <div class="art-fm-langs">
+                      <span>Hindi</span><span>Telugu</span><span>Tamil</span><span>Malayalam</span><span>Kannada</span>
+                    </div>
+                  </div>
 
-      <!-- ============================================================ -->
-      <!-- THE IDEAS: each product as idea -> who it helps -> shipped     -->
-      <!-- ============================================================ -->
-      <section class="section pf-work" id="work" aria-labelledby="work-title">
-        <div class="section-head pf-head">
-          <span class="kicker">the studio wall</span>
-          <h2 class="section-title" id="work-title">Five ideas, built from first principles</h2>
-          <p class="section-lead">Each one started by cutting a noisy category down to a single honest decision.</p>
-        </div>
+                  <!-- State 3: Pulse (cloth-bound picture book spread) -->
+                  <div class="art-plate art-pulse" data-art="pulse" hidden>
+                    <div class="art-pulse-spread">
+                      <div class="art-pulse-plate">
+                        <img src="assets/pulse/how-starlink-works/cover.webp?v=20261208c" alt="" width="320" height="240" loading="eager" decoding="async" />
+                      </div>
+                      <div class="art-pulse-meta">
+                        <span class="art-pulse-k">THE SKETCH LIBRARY</span>
+                        <span class="art-pulse-s">Frontier &middot; AI &middot; Fintech &middot; Macro &middot; Money</span>
+                      </div>
+                    </div>
+                    <svg class="art-stroke" viewBox="0 0 320 20" fill="none" preserveAspectRatio="none">
+                      <path class="art-stroke-line" d="M6 10 H248 L256 17 L264 10 H314" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
 
-        <div class="pw-grid">
-          <!-- Ticker Terminal (Flagship) -->
-          <article class="pw-card pw-feature pw-tt" style="--pj:#0d7a5f" id="idea-ticker-terminal" aria-labelledby="pw-tt">
-            <span class="pw-tt-tab" aria-hidden="true">flagship &middot; live telemetry</span>
-            <a class="pw-shot" href="projects/ticker-terminal.html" tabindex="-1" aria-hidden="true">
-              <picture>
-                <source media="(max-width: 980px)" srcset="assets/projects/ticker-terminal-phone.png" />
-                <img src="assets/projects/ticker-terminal-desktop.png" alt="Ticker Terminal interface showing a Hold posture verdict, Market Health 51 of 100, exact Flip Triggers, and the Four Pillar Visual Radar." width="2400" height="1500" loading="eager" decoding="async" />
-              </picture>
-            </a>
-            <div class="pw-body">
-              <p class="pw-type"><span class="pj-badge pj-tt"><svg class="pj-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 12l4.5-3.5"/><path d="M12 4v2M20 12h-2M4 12h2"/></svg></span>Decision terminal &middot; web app</p>
-              <h3 class="pw-name" id="pw-tt"><a href="projects/ticker-terminal.html">Ticker Terminal</a></h3>
-              <p class="pw-idea"><span>What if macro &amp; technical noise collapsed into one honest 5-second posture verdict?</span></p>
-              <div class="demo-box demo-tt" data-demo="tt" data-regime="hold" aria-label="Try Ticker Terminal posture states">
-                <div class="demo-tt-top">
-                  <span class="demo-tt-k"><span class="demo-tt-led" aria-hidden="true"></span>Try posture</span>
-                  <div class="demo-tt-btns" role="group" aria-label="Select posture regime">
-                    <button type="button" class="demo-tt-btn is-d" data-tt-pick="deploy" aria-pressed="false">Deploy</button>
-                    <button type="button" class="demo-tt-btn is-h" data-tt-pick="hold" aria-pressed="true">Hold</button>
-                    <button type="button" class="demo-tt-btn is-c" data-tt-pick="cash" aria-pressed="false">Cash</button>
+                  <!-- State 4: Run It Back (mint notebook fraction bar) -->
+                  <div class="art-plate art-rib" data-art="rib" hidden>
+                    <div class="art-rib-bars">
+                      <span class="rib-q is-fill"></span>
+                      <span class="rib-q is-fill"></span>
+                      <span class="rib-q is-fill"></span>
+                      <span class="rib-q is-sketch">?</span>
+                    </div>
+                    <svg class="art-stroke" viewBox="0 0 320 26" fill="none" preserveAspectRatio="none">
+                      <path class="art-stroke-line" d="M10 14 Q160 7 310 14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+                    </svg>
+                    <div class="art-rib-foot">
+                      <span>3/4 + 1/4 = 1</span>
+                      <span>NO CLOCK &middot; HINTS WHEN ASKED</span>
+                    </div>
+                  </div>
+
+                  <!-- State 5: ProductSnap (violet daily judgment flashcard) -->
+                  <div class="art-plate art-ps" data-art="ps" hidden>
+                    <div class="art-ps-deck">
+                      <span class="art-ps-eyebrow">DAILY JUDGMENT REP</span>
+                      <span class="art-ps-q">Ship or wait?</span>
+                    </div>
+                    <svg class="art-stroke" viewBox="0 0 320 22" fill="none" preserveAspectRatio="none">
+                      <path class="art-stroke-line" d="M10 11 H268 M282 11 H310" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                    </svg>
+                    <div class="art-ps-foot">
+                      <span>iOS &amp; ANDROID</span>
+                      <span>SOLO AI BUILD</span>
+                    </div>
                   </div>
                 </div>
-                <p class="demo-tt-read" aria-live="polite"><b>Health 40&ndash;64</b> &middot; Core stocks + cash buffer. 4-pt hysteresis stops daily whipsaw.</p>
-              </div>
-              <div class="pw-tt-specs" aria-label="System highlights">
-                <div class="pw-tt-spec">
-                  <b>Engine</b>
-                  <span>4 pillars &middot; 4-pt hysteresis &middot; 17 feeds &middot; $0 API</span>
-                </div>
-                <div class="pw-tt-spec">
-                  <b>Glass-box 2007&ndash;2026</b>
-                  <span>2008 &minus;7.1% vs &minus;55.2% &middot; 2022 miss (&minus;28% vs &minus;24.5%) published</span>
-                </div>
-              </div>
-              <dl class="pw-rows">
-                <div><dt>Right now</dt><dd><span class="pw-live">Live</span> at ticker.productsnap.studio &mdash; zero login wall, zero runtime API dependency.</dd></div>
-              </dl>
-              <div class="pw-ns">
-                <p class="pw-ns-k"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 17l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z"/></svg>North Star <span>if this goes up, I&rsquo;m happy</span></p>
-                <p class="pw-ns-m">Morning checks that end in a clear posture in under 10 seconds</p>
-                <p class="pw-ns-s">Also peeking at: repeat opens on stress days &amp; calls that avoid whipsaw</p>
-              </div>
-              <p class="pw-links">
-                <a href="projects/ticker-terminal.html">The case study <span aria-hidden="true">&rarr;</span></a>
-                <a href="https://ticker.productsnap.studio/" target="_blank" rel="noopener noreferrer">ticker.productsnap.studio <span aria-hidden="true">&#8599;</span></a>
-              </p>
-              <p class="pw-tt-note">Deterministic macro research instrument. Informational only, not financial advice.</p>
-            </div>
-          </article>
 
-          <!-- ProductSnap -->
-          <article class="pw-card" style="--pj:#6c33c9" id="idea-productsnap" aria-labelledby="pw-ps">
-            <a class="pw-shot" href="projects/productsnap.html" tabindex="-1" aria-hidden="true">
-              <picture>
-                <img src="assets/projects/productsnap-screens.webp" alt="ProductSnap app on a phone, showing practice cards for product managers." width="1200" height="750" loading="lazy" decoding="async" />
-              </picture>
-            </a>
-            <div class="pw-body">
-              <p class="pw-type"><span class="pj-badge pj-ps"><svg class="pj-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20V19H4z"/><circle cx="12" cy="13.5" r="3.4"/></svg></span>Mobile app &middot; iOS + Android</p>
-              <h3 class="pw-name" id="pw-ps"><a href="projects/productsnap.html">ProductSnap</a></h3>
-              <p class="pw-idea"><span>What if product judgment could be trained like a muscle, one card at a time?</span></p>
-              <div class="demo-box demo-ps" data-demo="ps">
-                <button type="button" class="demo-ps-card" aria-pressed="false">
-                  <span class="demo-ps-top">
-                    <span class="demo-ps-k">Daily rep &middot; 1 card</span>
-                    <span class="demo-ps-cue" data-ps-cue>Tap to flip &#8635;</span>
+                <h1 class="door-title" id="door-title">Ticker Terminal</h1>
+                <p class="door-promise" id="door-promise">Deploy, hold or cash? A five-second macro check.</p>
+
+                <div class="door-action-row">
+                  <span class="door-cta" id="door-cta">
+                    <span id="door-cta-t">Open terminal</span>
+                    <svg class="door-arr door-arr-ext" id="door-arr-ext" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+                    <svg class="door-arr door-arr-in" id="door-arr-in" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg>
                   </span>
-                  <span class="demo-ps-face is-front" data-ps-front>
-                    Signups jumped 18% this week, but day-7 retention is flat. What do you check first?
-                  </span>
-                  <span class="demo-ps-face is-back" data-ps-back hidden>
-                    <span><b>What it is:</b> Vanity lift vs. cohort retention.</span>
-                    <span><b>Why it matters:</b> Check if new users return on day 7 before celebrating top-of-funnel spikes.</span>
-                  </span>
-                </button>
+                </div>
               </div>
-              <dl class="pw-rows">
-                <div><dt>Made for</dt><dd>PMs who&rsquo;d rather do a quick daily rep than read another article.</dd></div>
-                <div><dt>Right now</dt><dd><span class="pw-live">Live</span> on the App Store and Google Play. Free, no paywall.</dd></div>
-              </dl>
-              <div class="pw-ns">
-                <p class="pw-ns-k"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 17l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z"/></svg>North Star <span>if this goes up, I&rsquo;m happy</span></p>
-                <p class="pw-ns-m">Practice reps finished each week</p>
-                <p class="pw-ns-s">Also peeking at: days people come back</p>
-              </div>
-              <p class="pw-links">
-                <a href="projects/productsnap.html">The story <span aria-hidden="true">&rarr;</span></a>
-                <a href="https://apps.apple.com/us/app/productsnap-pm/id6767971547" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">&#8599;</span></a>
-                <a href="https://play.google.com/store/apps/details?id=com.productsnap" target="_blank" rel="noopener noreferrer">Google Play <span aria-hidden="true">&#8599;</span></a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Pulse -->
-          <article class="pw-card" style="--pj:#2c3e66" id="idea-pulse" aria-labelledby="pw-pulse">
-            <a class="pw-shot" href="pulse.html" tabindex="-1" aria-hidden="true">
-              <picture>
-                <source media="(min-width: 561px) and (max-width: 980px)" srcset="assets/projects/pulse-phone.webp" />
-                <img src="assets/projects/pulse-desktop.webp" alt="Pulse on a laptop, a shelf of hand-drawn picture-book explainers." width="1200" height="750" loading="lazy" decoding="async" />
-              </picture>
             </a>
-            <div class="pw-body">
-              <p class="pw-type"><span class="pj-badge pj-pulse"><svg class="pj-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12.5h4l2-5 3.2 10 2.2-6 1.3 1h6.3"/></svg></span>Picture books &middot; on this site</p>
-              <h3 class="pw-name" id="pw-pulse"><a href="pulse.html">Pulse</a></h3>
-              <p class="pw-idea"><span>What if big shifts in tech and money fit in a five-minute picture book?</span></p>
-              <div class="demo-box demo-pulse" data-demo="pulse" aria-label="Peek inside the five Pulse shelves">
-                <div class="demo-shelf" role="group" aria-label="Pull a book spine from each shelf">
-                  <button type="button" class="demo-spine" style="--sc:#7d5309" data-sp-title="How Starlink Works" data-sp-hook="The cell tower moves to the sky — and why low orbit changes the math." data-sp-href="pulse.html#book/how-starlink-works/1" data-sp-min="8 min" aria-pressed="false"><span>Frontier</span></button>
-                  <button type="button" class="demo-spine" style="--sc:#2c3e66" data-sp-title="AI Basics" data-sp-hook="Maths, not magic — how a chatbot turns prompts into next-word bets." data-sp-href="pulse.html#book/ai-basics/1" data-sp-min="5 min" aria-pressed="false"><span>AI</span></button>
-                  <button type="button" class="demo-spine" style="--sc:#683296" data-sp-title="Stablecoins" data-sp-hook="A $1 token that never sleeps — and where the real reserves sit." data-sp-href="pulse.html#book/stablecoins/1" data-sp-min="6 min" aria-pressed="false"><span>Fintech</span></button>
-                  <button type="button" class="demo-spine" style="--sc:#3a6e35" data-sp-title="Why Your Mortgage Moves" data-sp-hook="The bond market moves your home rate weeks before the Fed speaks." data-sp-href="pulse.html#book/mortgage-rates/1" data-sp-min="5 min" aria-pressed="false"><span>Macro</span></button>
-                  <button type="button" class="demo-spine is-pulled" style="--sc:#145256" data-sp-title="Same Price, Different Story" data-sp-hook="Same price tag, four times the profit. Why?" data-sp-href="pulse.html#book/same-price-different-story/1" data-sp-min="6 min" aria-pressed="true"><span>Money</span></button>
-                </div>
-                <div class="demo-plank" aria-hidden="true"></div>
-                <div class="demo-pulse-read" aria-live="polite">
-                  <div class="demo-pulse-copy">
-                    <b data-sp-out-title>Same Price, Different Story</b>
-                    <span data-sp-out-hook>Same price tag, four times the profit. Why?</span>
-                  </div>
-                  <a class="demo-pulse-go" data-sp-out-href href="pulse.html#book/same-price-different-story/1">Read <span data-sp-out-min>6 min</span> &rarr;</a>
-                </div>
-              </div>
-              <dl class="pw-rows">
-                <div><dt>Made for</dt><dd>Anyone curious about rockets, AI, stablecoins, or valuation &mdash; minus the jargon.</dd></div>
-                <div><dt>Right now</dt><dd><span class="pw-live">Live</span> right here: Frontier Tech, AI, Fintech, Macro and Money Talk shelves.</dd></div>
-              </dl>
-              <div class="pw-ns">
-                <p class="pw-ns-k"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 17l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z"/></svg>North Star <span>if this goes up, I&rsquo;m happy</span></p>
-                <p class="pw-ns-m">Books read to the last page</p>
-                <p class="pw-ns-s">Also peeking at: readers who grab a second book</p>
-              </div>
-              <p class="pw-links">
-                <a href="pulse.html">Open the shelf <span aria-hidden="true">&rarr;</span></a>
-                <a href="stories/where-the-money-goes/">Try Story Mode <span aria-hidden="true">&rarr;</span></a>
-              </p>
-            </div>
-          </article>
+          </div>
 
-          <!-- FlickMango -->
-          <article class="pw-card" style="--pj:#c9771a" id="idea-flickmango" aria-labelledby="pw-fm">
-            <a class="pw-shot" href="projects/flickmango.html" tabindex="-1" aria-hidden="true">
-              <picture>
-                <source media="(min-width: 561px) and (max-width: 980px)" srcset="assets/projects/flickmango-phone.webp" />
-                <img src="assets/projects/flickmango-desktop.webp" alt="FlickMango on a laptop, showing where to watch an Indian film." width="1200" height="750" loading="lazy" decoding="async" />
-              </picture>
+          <!-- Browse controls (outside the single feature link — zero confusion) -->
+          <div class="door-controls">
+            <div class="door-nav" role="group" aria-label="Browse studio products">
+              <button type="button" class="door-btn" id="door-prev" aria-label="Previous product">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+              </button>
+              <span class="door-count" id="door-count">1 of 5</span>
+              <div class="door-pips" aria-hidden="true">
+                <button type="button" class="door-pip is-on" data-pip="0" tabindex="-1" aria-label="Show Ticker Terminal"></button>
+                <button type="button" class="door-pip" data-pip="1" tabindex="-1" aria-label="Show FlickMango"></button>
+                <button type="button" class="door-pip" data-pip="2" tabindex="-1" aria-label="Show Pulse"></button>
+                <button type="button" class="door-pip" data-pip="3" tabindex="-1" aria-label="Show Run It Back"></button>
+                <button type="button" class="door-pip" data-pip="4" tabindex="-1" aria-label="Show ProductSnap"></button>
+              </div>
+              <button type="button" class="door-btn" id="door-next" aria-label="Next product">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+              </button>
+            </div>
+            <a class="door-story" id="door-story" href="projects/ticker-terminal.html">
+              <span id="door-story-t">Read the story</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg>
             </a>
-            <div class="pw-body">
-              <p class="pw-type"><span class="pj-badge pj-fm"><svg class="pj-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3.2a1.8 1.8 0 0 0 0 3.6V17H3v-3.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M9 7.5v9" stroke-dasharray="1.6 2.2"/></svg></span>Web app &middot; movie night</p>
-              <h3 class="pw-name" id="pw-fm"><a href="projects/flickmango.html">FlickMango</a></h3>
-              <p class="pw-idea"><span>What if &ldquo;where can I watch this?&rdquo; had one honest answer for Indian films?</span></p>
-              <div class="demo-box demo-fm" data-demo="fm" aria-label="Try a FlickMango movie-night mood">
-                <div class="demo-fm-chips" role="group" aria-label="Pick a movie mood">
-                  <button type="button" class="demo-fm-chip" data-fm-pick="telugu" aria-pressed="true">90s Telugu</button>
-                  <button type="button" class="demo-fm-chip" data-fm-pick="hindi" aria-pressed="false">Hindi Comedy</button>
-                  <button type="button" class="demo-fm-chip" data-fm-pick="malayalam" aria-pressed="false">Malayalam Thriller</button>
-                </div>
-                <div class="demo-fm-ticket" aria-live="polite">
-                  <div class="demo-fm-head">
-                    <b data-fm-title>Ninne Pelladata</b>
-                    <span class="demo-fm-meta" data-fm-meta>1996 &middot; Telugu original</span>
-                  </div>
-                  <p class="demo-fm-note" data-fm-note>Warm family romance, peak Nagarjuna &amp; Tabu. Original language labeled &mdash; no guessing.</p>
-                </div>
-              </div>
-              <dl class="pw-rows">
-                <div><dt>Made for</dt><dd>Fans who just want to hit play. Pick your language and your services. No login wall.</dd></div>
-                <div><dt>Right now</dt><dd><span class="pw-live">Live</span> in Hindi, Telugu, Tamil, Malayalam and Kannada.</dd></div>
-              </dl>
-              <div class="pw-ns">
-                <p class="pw-ns-k"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 17l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z"/></svg>North Star <span>if this goes up, I&rsquo;m happy</span></p>
-                <p class="pw-ns-m">Searches that end in &ldquo;press play&rdquo;</p>
-                <p class="pw-ns-s">Also peeking at: answers that were right the first time</p>
-              </div>
-              <p class="pw-links">
-                <a href="projects/flickmango.html">The story <span aria-hidden="true">&rarr;</span></a>
-                <a href="https://www.flickmango.com/" target="_blank" rel="noopener noreferrer">flickmango.com <span aria-hidden="true">&#8599;</span></a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Run It Back -->
-          <article class="pw-card" style="--pj:#15605a" id="idea-runitback" aria-labelledby="pw-rib">
-            <a class="pw-shot" href="projects/runitback.html" tabindex="-1" aria-hidden="true">
-              <picture>
-                <source media="(min-width: 561px) and (max-width: 980px)" srcset="assets/projects/runitback-phone.webp" />
-                <img src="assets/projects/runitback-desktop.webp" alt="Run It Back on a laptop, a calm grade 7 math practice page." width="1200" height="750" loading="lazy" decoding="async" />
-              </picture>
-            </a>
-            <div class="pw-body">
-              <p class="pw-type"><span class="pj-badge pj-rib"><svg class="pj-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v3.6h3.6"/><path d="M10.6 9.4v5.2l4.2-2.6z" fill="currentColor" stroke="none"/></svg></span>Web app &middot; seventh grade math</p>
-              <h3 class="pw-name" id="pw-rib"><a href="projects/runitback.html">Run It Back</a></h3>
-              <p class="pw-idea"><span>What if math homework felt less like a test and more like play?</span></p>
-              <div class="demo-box demo-rib" data-demo="rib" aria-label="Try a Run It Back step-by-step math hint">
-                <div class="demo-rib-top">
-                  <span class="demo-rib-k">Camp lap &middot; no timer</span>
-                  <span class="demo-rib-q" data-rib-q>47 &times; 6 = ?</span>
-                </div>
-                <p class="demo-rib-step" data-rib-step aria-live="polite">Try it in your head first &mdash; hints only open when you ask.</p>
-                <div class="demo-rib-actions">
-                  <button type="button" class="demo-rib-btn" data-rib-next>Show a friendly hint</button>
-                  <button type="button" class="demo-rib-swap" data-rib-swap aria-label="Switch sample math problem">Swap problem &#8635;</button>
-                </div>
-              </div>
-              <dl class="pw-rows">
-                <div><dt>The spark</dt><dd>My son came home one day tense about math tests, stuck on homework that wasn't fun. So I built a friendlier way in: pictures, plain words, hints only when he asks.</dd></div>
-                <div><dt>Made for</dt><dd>Any seventh grader who&rsquo;d rather try, miss and run it back than sit through a timer.</dd></div>
-                <div><dt>Right now</dt><dd><span class="pw-live">Live</span> with every grade 7 topic. No account needed.</dd></div>
-              </dl>
-              <div class="pw-ns">
-                <p class="pw-ns-k"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 17l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z"/></svg>North Star <span>if this goes up, I&rsquo;m happy</span></p>
-                <p class="pw-ns-m">Practice sessions finished without tears</p>
-                <p class="pw-ns-s">Also peeking at: second tries after a miss</p>
-              </div>
-              <p class="pw-links">
-                <a href="projects/runitback.html">The story <span aria-hidden="true">&rarr;</span></a>
-                <a href="https://runitback.me/" target="_blank" rel="noopener noreferrer">runitback.me <span aria-hidden="true">&#8599;</span></a>
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- HOW I WORK: privacy-safe, empathy-first product leadership    -->
-      <!-- ============================================================ -->
-      <section class="section pf-lens" id="operate" aria-labelledby="lens-title">
-        <div class="section-head pf-head">
-          <span class="kicker">how I think about product</span>
-          <h2 class="section-title" id="lens-title">Start in the user&rsquo;s shoes.</h2>
-          <p class="section-lead">Bold bets work best when they feel calm and obvious to the person holding the phone.</p>
-        </div>
-        <ol class="lens-grid">
-          <li class="lens-card">
-            <span class="lens-k">01 &middot; Empathy first</span>
-            <h3>Use it like a real person</h3>
-            <p>How does this feel at the end of a long day? The font, the wording, the back button, the scroll-to-top &mdash; every small detail matters.</p>
-          </li>
-          <li class="lens-card">
-            <span class="lens-k">02 &middot; First principles</span>
-            <h3>Strip to one honest answer</h3>
-            <p>Skip the category template. Turn 50 macro charts into one 5-second posture, or a reading list into one card that never scrolls.</p>
-          </li>
-          <li class="lens-card">
-            <span class="lens-k">03 &middot; Honest cuts</span>
-            <h3>Say no to keep it calm</h3>
-            <p>Every case study shares what I left out &mdash; and where a model misses. Saying no kindly is usually how a product stays usable.</p>
-          </li>
-          <li class="lens-card">
-            <span class="lens-k">04 &middot; AI + care</span>
-            <h3>AI types fast. Care stays human.</h3>
-            <p>AI brings speed and options. Empathy, taste, product calls, and testing every tap stay with me (with Atom napping nearby).</p>
-          </li>
-        </ol>
-        <p class="lens-foot">
-          <span>This studio is my public lab and sketchbook.</span>
-          <a href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">Day-job track record lives on LinkedIn <span aria-hidden="true">&#8599;</span></a>
-        </p>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- HOW I THINK: Pulse as the sketchbook                          -->
-      <!-- ============================================================ -->
-      <section class="section pf-think" id="pulse" aria-labelledby="think-title">
-        <div class="section-head pf-head">
-          <span class="kicker">my thinking, in public</span>
-          <h2 class="section-title" id="think-title">I draw things until they make sense.</h2>
-          <p class="section-lead">
-            Big news in AI, tech or money? I doodle it into a tiny book. Grab one:
-          </p>
-        </div>
-
-        <ul class="pf-books" aria-label="Start-here books">
-          <li><a href="pulse.html#book/how-starlink-works/1" style="--tc:#7d5309" data-hook="The cell tower moves to the sky — and why low orbit changes the math." data-min="8 min"><img src="assets/pulse/how-starlink-works/cover.webp?v=20261208c" alt="Cover of the Pulse book How Starlink Works." width="320" height="240" loading="lazy" decoding="async" /><span class="pb-topic">Frontier Tech</span><span class="pb-title">How Starlink Works</span></a></li>
-          <li><a href="pulse.html#book/ai-basics/1" style="--tc:#2c3e66" data-hook="Maths, not magic — how a chatbot turns your prompt into an answer." data-min="5 min"><img src="assets/pulse/ai-basics/cover.webp?v=20261208c" alt="Cover of the Pulse book AI Basics." width="320" height="240" loading="lazy" decoding="async" /><span class="pb-topic">AI</span><span class="pb-title">AI Basics</span></a></li>
-          <li><a href="pulse.html#book/stablecoins/1" style="--tc:#683296" data-hook="A $1 token that never sleeps — who backs it and where it breaks." data-min="6 min"><img src="assets/pulse/stablecoins/cover.webp?v=20261208c" alt="Cover of the Pulse book Stablecoins." width="320" height="240" loading="lazy" decoding="async" /><span class="pb-topic">Fintech</span><span class="pb-title">Stablecoins</span></a></li>
-          <li><a href="pulse.html#book/mortgage-rates/1" style="--tc:#3a6e35" data-hook="The bond market sets your home rate before the Fed even speaks." data-min="5 min"><img src="assets/pulse/mortgage-rates/cover.webp?v=20261208c" alt="Cover of the Pulse book Why Your Mortgage Moves." width="320" height="240" loading="lazy" decoding="async" /><span class="pb-topic">Macro</span><span class="pb-title">Why Your Mortgage Moves</span></a></li>
-          <li><a href="pulse.html#book/where-the-money-goes/1" style="--tc:#145256" data-hook="Follow a dollar from customer checkout to what the company keeps." data-min="6 min"><img src="assets/pulse/where-the-money-goes/cover.webp?v=20261208c" alt="Cover of the Pulse book Where the Money Goes." width="320" height="240" loading="lazy" decoding="async" /><span class="pb-topic">Money Talk</span><span class="pb-title">Where the Money Goes</span></a></li>
-        </ul>
-
-        <div class="pf-book-peek" id="pf-book-peek" aria-live="polite">
-          <div class="pbp-copy">
-            <span class="pbp-k">60-second hook &middot; <span id="pbp-title">How Starlink Works</span></span>
-            <p class="pbp-hook" id="pbp-hook">The cell tower moves to the sky &mdash; and why low orbit changes the math.</p>
+            <span class="sr-only" id="door-live" aria-live="polite"></span>
           </div>
-          <a href="pulse.html#book/how-starlink-works/1" class="pbp-go" id="pbp-go">Open book (<span id="pbp-min">8 min</span>) &rarr;</a>
         </div>
 
-        <div class="pf-think-foot">
-          <p class="pf-newest" id="home-pulse-live" aria-live="polite">
-            <span class="plc-eyebrow">fresh off the pencil</span>
-            <a href="pulse.html#book/where-the-money-goes/1" class="pf-newest-t" id="home-pulse-title">Where the Money Goes</a>
-            <span id="home-pulse-line" hidden></span>
-          </p>
-          <a href="pulse.html" class="btn btn-primary"><span>Browse the whole shelf</span> <span aria-hidden="true">&rarr;</span></a>
-          <a href="pulse.html#year" class="btn btn-link pf-yir" hidden>Best of 2026 shelf <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
-        </div>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- IDEA TO SHIPPED: the journey, as a dashed pencil path          -->
-      <!-- ============================================================ -->
-      <section class="section pf-build" id="process" aria-labelledby="build-title">
-        <div class="section-head pf-head">
-          <span class="kicker">how a scribble becomes a thing</span>
-          <h2 class="section-title" id="build-title">Scribble. Argue. Ship.</h2>
-        </div>
-        <ol class="pf-steps">
-          <li class="pf-step">
-            <a class="pf-step-shot" href="sketches.html" tabindex="-1" aria-hidden="true"><img src="assets/wires/01-homepage-flashcard-front.jpg" alt="Pencil wireframe of the ProductSnap flashcard home screen." width="1000" height="1180" loading="lazy" decoding="async" /></a>
-            <div>
-              <h3><span class="pf-n">1</span> Scribble it</h3>
-              <p>Boxes, arrows, margin notes. Pencil first, pixels later.</p>
-              <a href="sketches.html" class="pf-more">Flip through the sketchbook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </li>
-          <li class="pf-step">
-            <a class="pf-step-shot" href="app.html" tabindex="-1" aria-hidden="true"><img src="assets/screens/01-ProductSnap-Home-FlashCardAns.jpg" alt="A ProductSnap flashcard on a phone, from the argue-with-AI step of the build." width="540" height="1170" loading="lazy" decoding="async" /></a>
-            <div>
-              <h3><span class="pf-n">2</span> Argue with AI</h3>
-              <p>AI brings speed, options and code. I bring taste, the product calls and the &ldquo;nope, that feels wrong.&rdquo;</p>
-              <a href="app.html" class="pf-more">How ProductSnap came together <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </li>
-          <li class="pf-step">
-            <a class="pf-step-shot" href="notes.html" tabindex="-1" aria-hidden="true"><img src="assets/wires/pulse-dashboard-to-thinking.svg" alt="Sketch of Pulse before and after: a dense dashboard that became one question per page." width="880" height="1040" loading="lazy" decoding="async" /></a>
-            <div>
-              <h3><span class="pf-n">3</span> Ship it, keep the receipts</h3>
-              <p>Pulse started life as a Bloomberg-style dashboard. Now it&rsquo;s one question per page &mdash; and that dashboard obsession became Ticker Terminal, stripped down to one 5-second verdict.</p>
-              <a href="notes.html" class="pf-more">Read the messy notebook <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- ASK THE STUDIO: retrieval over this site's own lines           -->
-      <!-- ============================================================ -->
-      <section class="section pf-ask-sec" id="ask" aria-labelledby="ask-title">
-        <div class="ask-card">
-          <div class="ask-head">
-            <span class="kicker">ask the studio</span>
-            <h2 class="section-title-sm" id="ask-title">Skip the scroll. Just ask.</h2>
-            <p class="ask-note"><span class="ask-dot" aria-hidden="true"></span>Answers come from this site. No making stuff up.</p>
-          </div>
-          <form class="ask-form" id="ask-form" role="search">
-            <label class="sr-only" for="ask-in">Ask a question about Jeevan's work</label>
-            <span class="ask-prompt" aria-hidden="true">&gt;</span>
-            <input id="ask-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="How do you use AI?" />
-            <button type="submit" class="ask-go" aria-label="Ask"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          </form>
-          <div class="ask-sugs" aria-label="Try one">
-            <button type="button" data-q="About Ticker Terminal">Ticker Terminal</button>
-            <button type="button" data-q="What did you say no to?">What you said no to</button>
-            <button type="button" data-q="How do you operate?">How you operate</button>
-            <button type="button" data-q="How do you use AI?">How you use AI</button>
-            <button type="button" data-q="Your North Star?">Your North Star</button>
-          </div>
-          <div class="ask-out" id="ask-out" aria-live="polite" hidden></div>
-        </div>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- SAY HI                                                        -->
-      <!-- ============================================================ -->
-      <section class="section pf-contact" id="contact" aria-labelledby="contact-title">
-        <div class="pf-contact-card">
-          <div class="pf-contact-text">
-            <span class="kicker">the door's open</span>
-            <h2 class="section-title-sm" id="contact-title">Got a messy problem? I'm listening.</h2>
-            <p>
-              Big questions, simple answers, things people actually use. Got a &ldquo;what if&rdquo;? Bring it.
-            </p>
-            <div class="pf-cta pf-cta-solo">
-              <span class="pf-ask" aria-hidden="true">one tap, no forms
-                <svg class="pf-ask-arrow" viewBox="0 0 60 40" width="54" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c14-2 30 4 38 22"/><path d="M34 24l8 5 3-9"/></svg>
-              </span>
-              <a href="https://www.linkedin.com/in/jeevan99" class="btn btn-primary pf-li pf-li-big" target="_blank" rel="noopener noreferrer">
-                <svg class="li-ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-                Say hi on LinkedIn <span class="pf-wave" aria-hidden="true">&#128075;</span><span class="sr-only"> (opens in a new tab)</span>
+        <!-- Open directly: all 5 destinations in exact priority order, 1 tap straight in -->
+        <nav class="door-direct" aria-labelledby="door-direct-k">
+          <p class="door-direct-k" id="door-direct-k">Open directly</p>
+          <ul class="door-direct-list">
+            <li>
+              <a class="door-dl is-current" data-direct="tt" href="https://ticker.productsnap.studio/" target="_blank" rel="noopener noreferrer">
+                <span class="door-dl-dot" style="--dc:#0c745a;--dc-d:#52e8ac" aria-hidden="true"></span>
+                <span class="door-dl-name">Ticker Terminal</span>
+                <svg class="door-dl-arr" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+                <span class="sr-only"> (opens in a new tab)</span>
               </a>
-            </div>
-          </div>
-          <figure class="atom-doodle pf-atom" data-atom-interactive>
-            <button type="button" class="atom-tap" aria-label="Tap Atom for a handwritten build note">
-              <img src="assets/wires/atom.webp" decoding="async" loading="lazy" width="220" height="220"
-                   alt="Hand-drawn pencil sketch of Atom, a black Labrador, doing a curious head-tilt" />
-              <span class="atom-tap-cue" aria-hidden="true">tap Atom &#x1f43e;</span>
+            </li>
+            <li>
+              <a class="door-dl" data-direct="fm" href="https://www.flickmango.com/" target="_blank" rel="noopener noreferrer">
+                <span class="door-dl-dot" style="--dc:#c9771a;--dc-d:#ffc251" aria-hidden="true"></span>
+                <span class="door-dl-name">FlickMango</span>
+                <svg class="door-dl-arr" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a class="door-dl" data-direct="pulse" href="pulse.html">
+                <span class="door-dl-dot" style="--dc:#34316b;--dc-d:#9db3ea" aria-hidden="true"></span>
+                <span class="door-dl-name">Pulse</span>
+                <svg class="door-dl-arr" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="door-dl" data-direct="rib" href="https://runitback.me/" target="_blank" rel="noopener noreferrer">
+                <span class="door-dl-dot" style="--dc:#15605a;--dc-d:#a5ead5" aria-hidden="true"></span>
+                <span class="door-dl-name">Run It Back</span>
+                <svg class="door-dl-arr" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a class="door-dl" data-direct="ps" href="app.html">
+                <span class="door-dl-dot" style="--dc:#6231bb;--dc-d:#c0a6ff" aria-hidden="true"></span>
+                <span class="door-dl-name">ProductSnap</span>
+                <svg class="door-dl-arr" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Warm Payoff: Atom (panting in Day, sleeping in Late Night) + LinkedIn -->
+        <aside class="door-atom-card" id="contact" data-atom-interactive aria-label="Built by Jeevan, supervised by Atom">
+          <figure class="door-atom-fig">
+            <button type="button" class="atom-tap door-atom-btn" aria-label="Tap Atom for a handwritten build note">
+              <img class="door-atom-img door-atom-day" src="assets/wires/atom.webp?v=20261211a" width="140" height="140" decoding="async" loading="eager" alt="Hand-drawn pencil portrait of Atom, a happy black English Labrador panting with a warm smile" />
+              <img class="door-atom-img door-atom-night" src="assets/wires/atom-night.webp?v=20261211a" width="140" height="140" decoding="async" loading="lazy" alt="Hand-drawn chalk sketch of Atom, a black English Labrador peacefully curled up asleep" />
+              <span class="door-atom-cue" aria-hidden="true">tap Atom &#x1f43e;</span>
             </button>
-            <span class="atom-stamp" role="status" aria-live="polite" hidden></span>
-            <figcaption class="atom-note">Atom, chief morale officer.<br /><span class="atom-note-sub">Supervised most late-night builds. Mostly by sleeping through them.</span></figcaption>
           </figure>
-        </div>
+          <div class="door-atom-copy">
+            <p class="door-atom-h">Built by <b>Jeevan</b>. Supervised by <b>Atom</b>.</p>
+            <p class="door-atom-sub">Got a messy problem? I&rsquo;m listening.</p>
+            <span class="atom-stamp door-atom-stamp" role="status" aria-live="polite" hidden></span>
+            <a href="https://www.linkedin.com/in/jeevan99" class="door-li" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              <span>Say hi on LinkedIn</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </aside>
       </section>
     </main>
 
-    <footer class="footer home-footer">
+    <footer class="footer door-footer">
       <div class="foot-inner">
         <span class="foot-brand">
           <svg width="20" height="20" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -775,9 +506,14 @@
           </svg>
           ProductSnap Studio &middot; Jeevan
         </span>
-        <p class="foot-line">Made with AI, evenings, and a healthy amount of stubbornness.</p>
         <p class="foot-contact">
-          <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="contact.html">Contact</a> &middot; <a class="foot-li" href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a><span class="foot-paw" aria-hidden="true">🐾</span>
+          <a href="sketches.html">Sketches</a> &middot;
+          <a href="notes.html">Notes</a> &middot;
+          <a href="app.html">App</a> &middot;
+          <a href="about.html">About</a> &middot;
+          <a href="privacy.html">Privacy</a> &middot;
+          <a href="contact.html">Contact</a> &middot;
+          <a class="foot-li" href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a><span class="foot-paw" aria-hidden="true">&#x1f43e;</span>
         </p>
       </div>
     </footer>
@@ -786,7 +522,7 @@
     <script src="js/touches.js?v=20261207f" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/reveal.js?v=20261207b" defer></script>
-    <script src="js/main.js?v=20261209f" defer></script>
+    <script src="js/main.js?v=20261211a" defer></script>
     <script src="js/projects.js?v=20261207b" defer></script>
     <!-- Privacy-friendly analytics (Umami) — cookieless, deferred, no-op until configured. See README. -->
     <script src="js/analytics.js?v=20261208b" defer></script>

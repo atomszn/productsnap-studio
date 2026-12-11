@@ -303,58 +303,192 @@
       });
   }
 
-  /* ---------- Homepage Hero: clickable "What if…" typewriter-wipe reel ---------- */
-  function initWhatIfReel() {
-    const link = document.getElementById("pf-whatif-link");
-    const txt = document.getElementById("pf-whatif-t");
-    if (!link || !txt) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const items = [
-      { t: "a market check took 5 seconds?", href: "#idea-ticker-terminal", name: "Ticker Terminal", pj: "tt" },
-      { t: "big tech fit in a picture book?", href: "#idea-pulse", name: "Pulse", pj: "pulse" },
-      { t: "PM skill trained like a rep?", href: "#idea-productsnap", name: "ProductSnap", pj: "ps" },
-      { t: "movie night took one answer?", href: "#idea-flickmango", name: "FlickMango", pj: "fm" },
-      { t: "7th-grade math had no timers?", href: "#idea-runitback", name: "Run It Back", pj: "rib" },
-    ];
-    let idx = 0, chars = items[0].t.length, phase = "hold", paused = false, timer = 0;
-    const setItem = (i) => {
-      link.setAttribute("href", items[i].href);
-      link.setAttribute("data-pj", items[i].pj);
-      link.setAttribute("aria-label", "Jump to " + items[i].name + ": What if " + items[i].t);
-    };
-    const tick = () => {
-      if (paused || document.hidden) { timer = setTimeout(tick, 350); return; }
-      const cur = items[idx].t;
-      if (phase === "hold") {
-        phase = "wipe";
-        link.classList.add("is-moving");
-        timer = setTimeout(tick, 18);
-      } else if (phase === "wipe") {
-        chars--;
-        txt.textContent = cur.slice(0, Math.max(0, chars));
-        if (chars > 0) { timer = setTimeout(tick, 18); }
-        else {
-          idx = (idx + 1) % items.length;
-          setItem(idx);
-          phase = "type";
-          timer = setTimeout(tick, 240);
-        }
-      } else {
-        chars++;
-        txt.textContent = cur.slice(0, chars);
-        if (chars < cur.length) { timer = setTimeout(tick, 34); }
-        else {
-          phase = "hold";
-          link.classList.remove("is-moving");
-          timer = setTimeout(tick, 2450);
-        }
+  /* ---------- Front Door V2: One Product at a Time Spotlight Stage ---------- */
+  function initStudioDoor() {
+    const card = document.getElementById("door-card");
+    if (!card) return;
+    const prevBtn = document.getElementById("door-prev");
+    const nextBtn = document.getElementById("door-next");
+    const idxEl = document.getElementById("door-idx");
+    const specEl = document.getElementById("door-spec");
+    const titleEl = document.getElementById("door-title");
+    const promiseEl = document.getElementById("door-promise");
+    const ctaTextEl = document.getElementById("door-cta-t");
+    const arrExt = document.getElementById("door-arr-ext");
+    const arrIn = document.getElementById("door-arr-in");
+    const countEl = document.getElementById("door-count");
+    const storyEl = document.getElementById("door-story");
+    const storyTextEl = document.getElementById("door-story-t");
+    const liveEl = document.getElementById("door-live");
+    const artPlates = Array.from(document.querySelectorAll("[data-art]"));
+    const pips = Array.from(document.querySelectorAll("[data-pip]"));
+    const directs = Array.from(document.querySelectorAll("[data-direct]"));
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const STORE_KEY = "psnap-door-idx";
+
+    const ITEMS = [
+      {
+        id: "tt",
+        num: "01 / 05",
+        spec: "MACRO CHECK · ZERO LOGIN",
+        name: "Ticker Terminal",
+        promise: "Deploy, hold or cash? A five-second macro check.",
+        cta: "Open terminal",
+        href: "https://ticker.productsnap.studio/",
+        ext: true,
+        story: "projects/ticker-terminal.html",
+        storyLabel: "Read the story"
+      },
+      {
+        id: "fm",
+        num: "02 / 05",
+        spec: "MOVIE NIGHT · 5 LANGUAGES",
+        name: "FlickMango",
+        promise: "Five languages. One Indian film for tonight.",
+        cta: "Pick a film",
+        href: "https://www.flickmango.com/",
+        ext: true,
+        story: "projects/flickmango.html",
+        storyLabel: "Read the story"
+      },
+      {
+        id: "pulse",
+        num: "03 / 05",
+        spec: "29 PICTURE BOOKS · ~5 MIN",
+        name: "Pulse",
+        promise: "AI, tech and money in 29 picture books.",
+        cta: "Browse books",
+        href: "pulse.html",
+        ext: false,
+        story: "stories/where-the-money-goes/",
+        storyLabel: "Try Story Mode"
+      },
+      {
+        id: "rib",
+        num: "04 / 05",
+        spec: "GRADE 7 MATH · NO TIMER",
+        name: "Run It Back",
+        promise: "Grade 7 math, no timer. Built for my son.",
+        cta: "Try math",
+        href: "https://runitback.me/",
+        ext: true,
+        story: "projects/runitback.html",
+        storyLabel: "Read the story"
+      },
+      {
+        id: "ps",
+        num: "05 / 05",
+        spec: "iOS & ANDROID · SOLO AI BUILD",
+        name: "ProductSnap",
+        promise: "One product judgment call a day.",
+        cta: "See the app",
+        href: "app.html",
+        ext: false,
+        story: "projects/productsnap.html",
+        storyLabel: "Read the story"
       }
-    };
-    link.addEventListener("mouseenter", () => { paused = true; });
-    link.addEventListener("mouseleave", () => { paused = false; });
-    link.addEventListener("focus", () => { paused = true; });
-    link.addEventListener("blur", () => { paused = false; });
-    timer = setTimeout(tick, 2100);
+    ];
+
+    let cur = 0;
+    let swapTimer = 0;
+    try {
+      const saved = parseInt(sessionStorage.getItem(STORE_KEY), 10);
+      if (!Number.isNaN(saved) && saved >= 0 && saved < ITEMS.length) cur = saved;
+    } catch (e) {}
+
+    function applyState(i, announce) {
+      const item = ITEMS[i];
+      document.body.setAttribute("data-feature", item.id);
+      card.setAttribute("data-item", item.id);
+      card.setAttribute("href", item.href);
+      if (item.ext) {
+        card.setAttribute("target", "_blank");
+        card.setAttribute("rel", "noopener noreferrer");
+      } else {
+        card.removeAttribute("target");
+        card.removeAttribute("rel");
+      }
+      card.setAttribute(
+        "aria-label",
+        item.name + ": " + item.promise + " " + item.cta + (item.ext ? " (opens in a new tab)" : "")
+      );
+      if (idxEl) idxEl.textContent = item.num;
+      if (specEl) specEl.textContent = item.spec;
+      if (titleEl) titleEl.textContent = item.name;
+      if (promiseEl) promiseEl.textContent = item.promise;
+      if (ctaTextEl) ctaTextEl.textContent = item.cta;
+      if (arrExt) { if (item.ext) arrExt.removeAttribute("hidden"); else arrExt.setAttribute("hidden", ""); }
+      if (arrIn) { if (item.ext) arrIn.setAttribute("hidden", ""); else arrIn.removeAttribute("hidden"); }
+      if (countEl) countEl.textContent = (i + 1) + " of " + ITEMS.length;
+      if (storyEl) storyEl.setAttribute("href", item.story);
+      if (storyTextEl) storyTextEl.textContent = item.storyLabel;
+      artPlates.forEach((p) => { p.hidden = p.getAttribute("data-art") !== item.id; });
+      pips.forEach((p, k) => { p.classList.toggle("is-on", k === i); });
+      directs.forEach((d) => { d.classList.toggle("is-current", d.getAttribute("data-direct") === item.id); });
+      try { sessionStorage.setItem(STORE_KEY, String(i)); } catch (e) {}
+      if (announce && liveEl) liveEl.textContent = (i + 1) + " of " + ITEMS.length + ": " + item.name + ". " + item.promise;
+    }
+
+    function show(nextIdx, announce) {
+      const target = (nextIdx + ITEMS.length) % ITEMS.length;
+      if (target === cur && announce) return;
+      cur = target;
+      clearTimeout(swapTimer);
+      if (reduced || !announce) {
+        card.classList.remove("is-swapping");
+        applyState(cur, announce);
+        return;
+      }
+      card.classList.add("is-swapping");
+      swapTimer = setTimeout(() => {
+        applyState(cur, announce);
+        requestAnimationFrame(() => card.classList.remove("is-swapping"));
+      }, 115);
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", () => show(cur - 1, true));
+    if (nextBtn) nextBtn.addEventListener("click", () => show(cur + 1, true));
+    pips.forEach((p) => {
+      p.addEventListener("click", () => show(parseInt(p.getAttribute("data-pip"), 10) || 0, true));
+    });
+
+    /* Horizontal swipe on the spotlight card (optional delight on phones) */
+    let sx = 0, sy = 0, swiping = false;
+    card.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiping = true;
+    }, { passive: true });
+    card.addEventListener("touchend", (e) => {
+      if (!swiping) return;
+      swiping = false;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        show(dx < 0 ? cur + 1 : cur - 1, true);
+      }
+    }, { passive: true });
+
+    /* Keyboard arrow support when focused on browse controls */
+    const navWrap = document.querySelector(".door-nav");
+    if (navWrap) {
+      navWrap.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1, true); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1, true); }
+      });
+    }
+
+    /* Restore saved selection cleanly on back/forward bfcache */
+    window.addEventListener("pageshow", () => {
+      try {
+        const saved = parseInt(sessionStorage.getItem(STORE_KEY), 10);
+        if (!Number.isNaN(saved) && saved >= 0 && saved < ITEMS.length && saved !== cur) {
+          cur = saved;
+          applyState(cur, false);
+        }
+      } catch (e) {}
+    });
+
+    applyState(cur, false);
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -362,6 +496,6 @@
     initSticky();
     initSmoothScroll();
     initHomePulse();
-    initWhatIfReel();
+    initStudioDoor();
   });
 })();
