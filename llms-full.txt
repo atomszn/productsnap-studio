@@ -200,7 +200,7 @@
 - Explain it back: Someone asks: “Why is Big Tech suddenly signing nuclear power deals for AI?” — AI data centers run flat-out 24/7 and need huge, steady, carbon-free power. New small reactors are still years away, so tech firms are signing deals with existing plants and restarts while gas fills the gap.
 - Page takeaways:
   1. **Why does AI need a power plant?:** AI (artificial intelligence) needs huge, round-the-clock power: one planned Meta campus wants 5 GW (gigawatts), 1 GW could power about 810,000 US homes (our arithmetic), and data centers could use 9 to 17% of US electricity by 2030 (EPRI, Electric Power Research Institute).
-  2. **The 24/7 problem:** AI data centers need firm power every hour: in 2025, US nuclear plants generated about 91% of the electricity they could make at full power all year (capacity factor), vs. gas 59%, wind 34% and solar 24% (US EIA), while new plants waited ~5 years to connect.
+  2. **The 24/7 problem:** Nuclear plants produced about 91% of their maximum possible yearly output. That makes them useful for data centers that need electricity around the clock.
   3. **Inside a reactor: atoms boil water:** A pressurized water reactor splits uranium atoms (fission) to make heat, boils water into steam, spins a turbine and cools the steam back to water; control rods soak up neutrons to slow or stop the chain reaction.
   4. **Four walls of safety:** Four layers keep radioactive material in: ceramic pellets, sealed fuel rods, a steel vessel and a concrete dome; Three Mile Island Unit 2 partly melted down in 1979, while Unit 1 ran until 2019.
   5. **Why big plants got slow:** Vogtle 3 and 4 in Georgia were planned at $14 billion for 2016 and 2017 and finished in 2023 and 2024 at more than $30 billion, 15 years after work began (EIA).
@@ -210,7 +210,7 @@
   9. **Nuclear vs gas vs sun vs wind:** Cost per MWh (megawatt-hour) from Lazard 2026: new nuclear $175 to $255, gas $51 to $129, solar plus batteries $61 to $156 and onshore wind $37 to $99; nuclear is firm but slowest to build.
   10. **Guess first: how much waste?:** All US used nuclear fuel since the 1950s, about 90,000 tonnes, would cover one football field less than 10 yards deep (DOE); it sits in pools and casks with no permanent store.
   11. **The honest risks:** The honest risks: cost overruns, slipping timelines, gigawatt deals with no new power yet, and faster reviews that must not mean weaker safety checks (our read).
-  12. **Pip's verdict:** Restarts come from 2027, first small reactors about 2028 to 2030 and big-tech targets by 2035; data centres go up faster than reactors, so gas fills the gap (our read).
+  12. **Pip's verdict:** Restarts come from 2027, first small reactors about 2028 to 2030 and big-tech targets by 2035; data centers go up faster than reactors, so gas fills the gap (our read).
 - Primary sources: [US EIA – Capacity factor glossary definition](https://www.eia.gov/tools/glossary/index.php?id=Capacity_factor) · [US Energy Information Administration – Electric Power Monthly table 6.07.B, non-fossil capacity factors](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=table_6_07_b) · [Electric Power Research Institute – Powering Intelligence 2026, executive summary](https://powering-intelligence.epri.com/executive-summary.html) · [Lawrence Berkeley National Laboratory – Queued Up 2026 edition, grid connection queues](https://emp.lbl.gov/queues/) · [US Energy Information Administration – Plant Vogtle Unit 4 begins commercial operation](https://www.eia.gov/todayinenergy/detail.php?id=61963) · [Nuclear Regulatory Commission – Backgrounder on the Three Mile Island accident](https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/3mile-isle.html)
 
 ## AI (Models & everyday use)
@@ -221,23 +221,23 @@
 - Length: 9 illustrated pages · 5 min read
 - Hook: Math, not magic.
 - Summary:
-  - A chatbot runs on an LLM (large language model) that learned by guessing missing words.
-  - It answers one word at a time, so it can sound sure and be wrong.
+  - A chatbot runs on an LLM (large language model) trained by guessing missing tokens (words or word pieces).
+  - It answers one token at a time, so it can sound confident and still be wrong.
   - Give it details, keep secrets out, and check what matters.
 - Key terms:
   - **Large Language Model (LLM):** A giant pattern-guessing machine trained on huge libraries of text to predict what word comes next.
   - **Token:** A bite-sized chunk of a word — chatbots read and write one piece at a time, like building a sentence with Lego bricks.
   - **Training vs. prompting:** Training is years of studying in school (expensive, done once); prompting is the question you ask it at lunch today.
   - **Parameters (weights):** Millions or billions of tiny tuning dials adjusted during training that store the language patterns the model learned.
-- Explain it back: Your cousin asks: “How does a chatbot actually know the answer — is it looking up facts in a brain?” — No, it’s math, not magic: it learned language patterns by guessing missing words over and over, so it predicts likely next words one by one — which is why it can sound totally sure and still be wrong.
+- Explain it back: Your cousin asks: “How does a chatbot actually know the answer — is it looking up facts in a brain?” — It is not looking up a stored answer. It was trained by guessing missing tokens (words or word pieces) across huge piles of text, and now it builds a reply one token at a time — which is why it sounds smooth even when it is wrong.
 - Page takeaways:
-  1. **What are we talking about?:** A chatbot is the app you type into; behind it sits an LLM (large language model), a file of learned numbers trained to guess the next word.
+  1. **What are we talking about?:** A chatbot is the app you type into; behind it sits an LLM (large language model), a file of learned numbers trained to predict the next token (a word or word piece).
   2. **The words inside the machine:** Chatbots break your prompt into small pieces called tokens (often part of a word), run them through tuned weights in a data center, and write the reply back.
   3. **Leo asks for dinner ideas:** Chatbots include a bit of randomness, so asking twice can give different replies — clearer details (“no oven, 30 minutes”) give better answers.
-  4. **Fill in the blank, millions of times:** A chatbot learns by guessing missing words millions of times and nudging its numbers each time; it keeps patterns, not copies of what it read.
-  5. **One word at a time:** The model predicts a small piece of text (a token — often part of a word), adds it, and repeats. That's why it can sound sure and still be wrong.
+  4. **Fill in the blank, millions of times:** A chatbot learns by guessing missing tokens millions of times and nudging its numbers each time; it keeps patterns, not copies of what it read.
+  5. **One word at a time:** The model predicts the next token (a word or piece of a word), adds it to the reply, and repeats. That is why it can sound confident and still be wrong.
   6. **Who taught it?:** Models learn from public web pages, partner collections, and human trainers who rate and write sample replies so answers are safer and more helpful.
-  7. **Running the kitchen:** Every reply costs chips and electricity in a data centre — if a chatbot is free, ask who pays, and check settings if you want to opt out of training.
+  7. **Running the kitchen:** Every reply costs chips and electricity in a data center — if a chatbot is free, ask who pays, and check settings if you want to opt out of training.
   8. **Same question, different rules:** AI rules vary by country: the EU requires chatbots to disclose they are AI, India requires labels on realistic AI media, and the US relies on existing consumer law.
   9. **Use it like a smart friend, not an oracle:** Treat a chatbot like a smart friend: give it details, keep secrets out, and check anything that matters.
 - Primary sources: [OpenAI Help — How ChatGPT and our foundation models are developed](https://help.openai.com/en/articles/7842364-how-chatgpt-and-our-foundation-models-are-developed) · [OpenAI — Why language models hallucinate](https://openai.com/index/why-language-models-hallucinate/) · [EU AI Act — Article 50 Transparency Obligations](https://artificialintelligenceact.eu/article/50/) · [UK Parliament Research Briefing CBP-10003 — AI Regulation](https://commonslibrary.parliament.uk/research-briefings/cbp-10003/) · [US FTC — Artificial Intelligence Consumer Guidance](https://www.ftc.gov/industry/technology/artificial-intelligence)
@@ -427,10 +427,10 @@
   3. **Same request, two helpers:** A chatbot hands you a list; an agent does the booking. The difference is who does the work, and who you trust with your card.
   4. **What Zara lets it touch:** Give an agent only the access the job needs (calendar and booking app, never messages or banking), and make it ask before touching your card.
   5. **Who pays for the agent?:** You pay for the AI either with a subscription or by seeing ads. On ad plans, a business has paid to sit next to your answer, so check what is marked Sponsored.
-  6. **Whose side is it on?:** Even when ads are labelled, an agent that books automatically can hide the choices — ask it to show 3 options and flag any ads before booking.
+  6. **Whose side is it on?:** Even when ads are labeled, an agent that books automatically can hide the choices — ask it to show 3 options and flag any ads before booking.
   7. **The mix-up:** If an agent makes a booking mistake, the business on your receipt (like the restaurant) is still your first stop for fixes or refunds.
   8. **Ask first, keep proof:** Requiring an explicit “OK” and keeping a screenshot of the booking makes it much easier for the merchant or your card bank to fix a bad charge.
-  9. **What the referees say:** Consumer rules vary: the UK holds businesses accountable for their own booking bots, and India requires paid listings to be clearly labelled from 2027.
+  9. **What the referees say:** Consumer rules vary: the UK holds businesses accountable for their own booking bots, and India requires paid listings to be clearly labeled from 2027.
   10. **Give it a valet key:** Treat an agent like a valet: give it one key, a small spending cap, an ask-first rule and an off switch.
 - Primary sources: [OpenAI — Agentic Commerce & Buying in ChatGPT](https://openai.com/) · [OpenAI Help — Ads & Pricing in ChatGPT](https://chatgpt.com/pricing) · [UK CMA — Consumer Law Guidance for AI Agents](https://www.gov.uk/government/organisations/competition-and-markets-authority) · [US FTC — Consumer Protection & Chargeback Guidance](https://consumer.ftc.gov/)
 
@@ -465,10 +465,10 @@
 - URL: https://productsnap.studio/books/open-closed.html
 - Interactive reader: https://productsnap.studio/pulse#book/open-closed/1
 - Length: 10 illustrated pages · 4 min read
-- Hook: Read the licence; know where your data goes.
+- Hook: Read the license; know where your data goes.
 - Summary:
   - Open-weight models can be downloaded and run yourself; closed ones are used via an app or API.
-  - Read the licence before you build on a model.
+  - Read the license before you build on a model.
   - Know where your data goes.
 - Key terms:
   - **Open-weight model:** Like buying the recipe book and cooking in your own kitchen — you can download the model and keep your data on your own hardware.
@@ -478,15 +478,15 @@
 - Explain it back: A bakery owner asks: “What’s the difference between open and closed AI for my shop?” — Closed AI is rented through an app — easy to start, but your data goes to the provider. Open-weight models can be downloaded and run privately, as long as you read the license and handle the setup.
 - Page takeaways:
   1. **Open vs closed AI:** Open-weight models can be downloaded and run on your own machine, while closed models run on the provider's servers through an app or API.
-  2. **Parts list:** Four key words: weights (learned settings), licence (allowed uses), open source (weights plus code and training details), and self-hosting.
+  2. **Parts list:** Four key words: weights (learned settings), license (allowed uses), open source (weights plus code and training details), and self-hosting.
   3. **Same job, two choices:** A small shop handling 50 emails a day faces a practical choice: run a downloadable open-weight model locally, or pay per use on a closed API.
   4. **Sealed box or flat-pack?:** Choosing open vs closed trades off hardware vs pay-per-use cost, where customer emails travel, and who controls updates and safety filters.
-  5. **What the makers say:** Mistral says Mistral Small 3 uses the Apache 2.0 licence; Anthropic says it doesn't train on API data by default (as of Oct 21, 2026).
+  5. **What the makers say:** Mistral says Mistral Small 3 uses the Apache 2.0 license; Anthropic says it doesn't train on API data by default (as of Oct 21, 2026).
   6. **Is "open" really open?:** Open-weight is not the same as open source (OSI wants code and data details too).
   7. **Laptop or server room?:** You don't always need a server room: compact open-weight models like Mistral Small can run on a single strong PC or well-equipped laptop.
   8. **Some assembly required:** Running an open-weight model privately on your own hardware avoids per-token fees and keeps prompts in-house — though an open license alone does not say who hosts a service or what it charges.
   9. **Who sets the rules:** EU gives truly open-source models lighter paperwork since 2 Aug 2025.
-  10. **Pick the right box:** Read the licence before building on any model, check where your data travels, and consider starting closed while testing open when ready.
+  10. **Pick the right box:** Read the license before building on any model, check where your data travels, and consider starting closed while testing open when ready.
 - Primary sources: [Open Source Initiative — Open Source AI Definition 1.0](https://opensource.org/ai/open-source-ai-definition) · [Mistral AI — Mistral Small 3 Model Card (Hugging Face)](https://huggingface.co/mistralai) · [Anthropic — Privacy Center (API Data Usage)](https://privacy.anthropic.com/) · [European Commission — AI Act General-Purpose AI Guidance](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
 
 ### How AI Compute Works

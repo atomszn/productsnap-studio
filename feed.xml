@@ -35,7 +35,7 @@
     <published>2026-10-21T12:00:00Z</published>
     <updated>2026-12-11T12:00:00Z</updated>
     <category term="AI" />
-    <summary>Math, not magic. (9 pages, 5 min) A chatbot runs on an LLM (large language model) that learned by guessing missing words. It answers one word at a time, so it can sound sure and be wrong. Give it details, keep secrets out, and check what matters.</summary>
+    <summary>Math, not magic. (9 pages, 5 min) A chatbot runs on an LLM (large language model) trained by guessing missing tokens (words or word pieces). It answers one token at a time, so it can sound confident and still be wrong. Give it details, keep secrets out, and check what matters.</summary>
   </entry>
   <entry>
     <title>How AI Compute Works</title>
@@ -188,7 +188,7 @@
     <published>2026-10-21T12:00:00Z</published>
     <updated>2026-12-11T12:00:00Z</updated>
     <category term="AI" />
-    <summary>Read the licence; know where your data goes. (10 pages, 4 min) Open-weight models can be downloaded and run yourself; closed ones are used via an app or API. Read the licence before you build on a model. Know where your data goes.</summary>
+    <summary>Read the license; know where your data goes. (10 pages, 4 min) Open-weight models can be downloaded and run yourself; closed ones are used via an app or API. Read the license before you build on a model. Know where your data goes.</summary>
   </entry>
   <entry>
     <title>Priced Before Profit</title>

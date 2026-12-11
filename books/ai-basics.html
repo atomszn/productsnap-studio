@@ -17,14 +17,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f6efe1" />
     <title>AI Basics — Plain-English Explainer · Pulse | ProductSnap Studio</title>
-    <meta name="description" content="Math, not magic. A chatbot runs on an LLM (large language model) that learned by guessing missing words." />
+    <meta name="description" content="Math, not magic. A chatbot runs on an LLM (large language model) trained by guessing missing tokens (words or word pieces)." />
     <link rel="canonical" href="https://productsnap.studio/books/ai-basics.html" />
     <link rel="alternate" type="application/atom+xml" title="Pulse — Picture-Book Explainers" href="https://productsnap.studio/feed.xml" />
     <link rel="alternate" type="text/markdown" title="Full Pulse Markdown Catalog" href="https://productsnap.studio/llms-full.txt" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="ProductSnap Studio" />
     <meta property="og:title" content="AI Basics — Pulse" />
-    <meta property="og:description" content="Math, not magic. A chatbot runs on an LLM (large language model) that learned by guessing missing words." />
+    <meta property="og:description" content="Math, not magic. A chatbot runs on an LLM (large language model) trained by guessing missing tokens (words or word pieces)." />
     <meta property="og:url" content="https://productsnap.studio/books/ai-basics.html" />
     <meta property="og:image" content="https://productsnap.studio/assets/pulse/og/ai-basics.png" />
     <meta property="og:image:width" content="1200" />
@@ -32,7 +32,7 @@
     <meta property="og:image:alt" content="Cover artwork for AI Basics: Math, not magic." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AI Basics — Pulse" />
-    <meta name="twitter:description" content="Math, not magic. A chatbot runs on an LLM (large language model) that learned by guessing missing words." />
+    <meta name="twitter:description" content="Math, not magic. A chatbot runs on an LLM (large language model) trained by guessing missing tokens (words or word pieces)." />
     <meta name="twitter:image" content="https://productsnap.studio/assets/pulse/og/ai-basics.png" />
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
     <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -50,7 +50,7 @@
       "@id": "https://productsnap.studio/books/ai-basics.html#book",
       "name": "AI Basics",
       "headline": "Math, not magic.",
-      "description": "Math, not magic. A chatbot runs on an LLM (large language model) that learned by guessing missing words.",
+      "description": "Math, not magic. A chatbot runs on an LLM (large language model) trained by guessing missing tokens (words or word pieces).",
       "url": "https://productsnap.studio/books/ai-basics.html",
       "image": "https://productsnap.studio/assets/pulse/og/ai-basics.png",
       "inLanguage": "en-US",
@@ -105,7 +105,7 @@
           "name": "Your cousin asks: “How does a chatbot actually know the answer — is it looking up facts in a brain?”",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, it’s math, not magic: it learned language patterns by guessing missing words over and over, so it predicts likely next words one by one — which is why it can sound totally sure and still be wrong."
+            "text": "It is not looking up a stored answer. It was trained by guessing missing tokens (words or word pieces) across huge piles of text, and now it builds a reply one token at a time — which is why it sounds smooth even when it is wrong."
           }
         },
         {
@@ -227,8 +227,8 @@
         <h2 id="h-gist">The 60-second version</h2>
         <div class="bk-card">
           <ol class="bk-gist">
-            <li><strong>A chatbot runs on an LLM</strong> (large language model) that learned by guessing missing words.</li>
-            <li><strong>It answers one word at a time</strong>, so it can sound sure and be wrong.</li>
+            <li><strong>A chatbot runs on an LLM</strong> (large language model) trained by guessing missing tokens (words or word pieces).</li>
+            <li>It answers one token at a time, so it can sound confident and still be wrong.</li>
             <li><strong>Give it details, keep secrets out</strong>, and check what matters.</li>
           </ol>
         </div>
@@ -246,19 +246,19 @@
         <h2 id="h-qa">Explain it back</h2>
         <div class="bk-qa">
           <p class="bk-qa-q">Your cousin asks: “How does a chatbot actually know the answer — is it looking up facts in a brain?”</p>
-          <p class="bk-qa-a">No, it’s math, not magic: it learned language patterns by guessing missing words over and over, so it predicts likely next words one by one — which is why it can sound totally sure and still be wrong.</p>
+          <p class="bk-qa-a">It is not looking up a stored answer. It was trained by guessing missing tokens (words or word pieces) across huge piles of text, and now it builds a reply one token at a time — which is why it sounds smooth even when it is wrong.</p>
         </div>
       </section>
       <section class="bk-sec" aria-labelledby="h-pages">
         <h2 id="h-pages">Inside the 9 sketch pages</h2>
         <ol class="bk-pages">
-          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 1</span>What are we talking about?</span><p class="bk-pg-t">A chatbot is the app you type into; behind it sits an LLM (large language model), a file of learned numbers trained to guess the next word.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 1</span>What are we talking about?</span><p class="bk-pg-t">A chatbot is the app you type into; behind it sits an LLM (large language model), a file of learned numbers trained to predict the next token (a word or word piece).</p></li>
           <li><span class="bk-pg-h"><span class="bk-pg-n">Page 2</span>The words inside the machine</span><p class="bk-pg-t">Chatbots break your prompt into small pieces called tokens (often part of a word), run them through tuned weights in a data center, and write the reply back.</p></li>
           <li><span class="bk-pg-h"><span class="bk-pg-n">Page 3</span>Leo asks for dinner ideas</span><p class="bk-pg-t">Chatbots include a bit of randomness, so asking twice can give different replies — clearer details (“no oven, 30 minutes”) give better answers.</p></li>
-          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 4</span>Fill in the blank, millions of times</span><p class="bk-pg-t">A chatbot learns by guessing missing words millions of times and nudging its numbers each time; it keeps patterns, not copies of what it read.</p></li>
-          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 5</span>One word at a time</span><p class="bk-pg-t">The model predicts a small piece of text (a token — often part of a word), adds it, and repeats. That's why it can sound sure and still be wrong.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 4</span>Fill in the blank, millions of times</span><p class="bk-pg-t">A chatbot learns by guessing missing tokens millions of times and nudging its numbers each time; it keeps patterns, not copies of what it read.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 5</span>One word at a time</span><p class="bk-pg-t">The model predicts the next token (a word or piece of a word), adds it to the reply, and repeats. That is why it can sound confident and still be wrong.</p></li>
           <li><span class="bk-pg-h"><span class="bk-pg-n">Page 6</span>Who taught it?</span><p class="bk-pg-t">Models learn from public web pages, partner collections, and human trainers who rate and write sample replies so answers are safer and more helpful.</p></li>
-          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 7</span>Running the kitchen</span><p class="bk-pg-t">Every reply costs chips and electricity in a data centre — if a chatbot is free, ask who pays, and check settings if you want to opt out of training.</p></li>
+          <li><span class="bk-pg-h"><span class="bk-pg-n">Page 7</span>Running the kitchen</span><p class="bk-pg-t">Every reply costs chips and electricity in a data center — if a chatbot is free, ask who pays, and check settings if you want to opt out of training.</p></li>
           <li><span class="bk-pg-h"><span class="bk-pg-n">Page 8</span>Same question, different rules</span><p class="bk-pg-t">AI rules vary by country: the EU requires chatbots to disclose they are AI, India requires labels on realistic AI media, and the US relies on existing consumer law.</p></li>
           <li><span class="bk-pg-h"><span class="bk-pg-n">Page 9</span>Use it like a smart friend, not an oracle</span><p class="bk-pg-t">Treat a chatbot like a smart friend: give it details, keep secrets out, and check anything that matters.</p></li>
         </ol>

@@ -23,6 +23,11 @@
       "feynman": {
         "q": "Your friend on a rural farm asks: “Does Starlink skip the normal internet completely?”",
         "a": "Not quite — Starlink replaces the missing last-mile cable to your roof. Your data hops from the roof dish to a passing satellite and drops right back down to a ground station wired into normal fiber."
+      },
+      "after_clause": "how satellites stay connected",
+      "discover_clause": "how low-orbit satellites beam fast internet to a backyard dish",
+      "next_bridge": {
+        "spacex-rockets": "Now that you know how satellites stay connected, discover how they get into space."
       }
     },
     "spacex-rockets": {
@@ -47,6 +52,11 @@
       "feynman": {
         "q": "Someone asks: “Why does landing a rocket actually cut the price so much?”",
         "a": "Because fuel is less than 1% of a $74 million Falcon 9 launch — almost the whole bill is the rocket hardware itself. Reusing the booster is the difference between refueling an airliner and scrapping it after one trip."
+      },
+      "after_clause": "how reusable rockets slashed the cost of reaching orbit",
+      "discover_clause": "how landing and reusing rockets changed spaceflight economics",
+      "next_bridge": {
+        "boring-company": "Now that you know how engineers rethink the sky, discover why digging tunnels underground is still slower than a snail."
       }
     },
     "boring-company": {
@@ -71,6 +81,11 @@
       "feynman": {
         "q": "A friend says: “If Boring digs tunnels so cheaply, why don’t we replace every subway with car tunnels?”",
         "a": "Shrinking the tunnel to 12 feet cuts digging costs, but single cars carry far fewer people per hour than trains (about 4,400 audited vs. up to 36,000 on a subway), so it works best for short loops, not rush-hour mega-cities."
+      },
+      "after_clause": "why digging tunnels is so slow and expensive",
+      "discover_clause": "why underground tunnels still crawl — and how engineers try to speed them up",
+      "next_bridge": {
+        "how-neuralink-works": "Now that you know how machines tunnel through rock, discover how tiny threads listen to signals inside the brain."
       }
     },
     "how-neuralink-works": {
@@ -95,6 +110,11 @@
       "feynman": {
         "q": "Someone asks at dinner: “Can Neuralink read your private thoughts?”",
         "a": "No — it listens to specific movement signals in the motor cortex so a paralyzed person can move a cursor or type. It’s in early human trials (21 people enrolled as of Jan 2026) and isn’t approved for sale yet."
+      },
+      "after_clause": "how brain implants translate movement signals into cursor clicks",
+      "discover_clause": "how wireless brain implants turn nerve signals into digital control",
+      "next_bridge": {
+        "how-electric-cars-work": "Now that you know how implants turn tiny signals into motion, discover how electric cars turn wall electricity into 400 miles of driving."
       }
     },
     "how-electric-cars-work": {
@@ -119,6 +139,11 @@
       "feynman": {
         "q": "Your neighbor asks: “Why are electric cars suddenly everywhere when they flopped 15 years ago?”",
         "a": "Battery packs got 93% cheaper, fast chargers made road trips realistic, and electric motors turn about 90% of their energy into motion versus ~30% for gas."
+      },
+      "after_clause": "why electric cars waste far less energy than gas engines",
+      "discover_clause": "how batteries and electric motors turn nearly 90% of their energy into motion",
+      "next_bridge": {
+        "how-humanoid-robots-work": "Now that you know how electric motors power cars, discover why putting them inside a walking robot that folds laundry is so much harder."
       }
     },
     "how-humanoid-robots-work": {
@@ -143,6 +168,11 @@
       "feynman": {
         "q": "A friend sees a slick humanoid robot video and asks: “Are these doing our dishes next year?”",
         "a": "Probably not soon — walking, fussy fingers, and battery life are still hard. Only about 13,000–18,000 shipped globally in 2025, mostly for shows, schools, labs, and early factory trials — not messy homes."
+      },
+      "after_clause": "why walking and folding laundry are harder for robots than chess",
+      "discover_clause": "why humanoid robots can balance on two legs yet still struggle with simple chores",
+      "next_bridge": {
+        "nuclear-for-ai": "Now that you know what physical AI demands, discover why data centers are turning back to nuclear power."
       }
     },
     "nuclear-for-ai": {
@@ -167,6 +197,11 @@
       "feynman": {
         "q": "Someone asks: “Why is Big Tech suddenly signing nuclear power deals for AI?”",
         "a": "AI data centers run flat-out 24/7 and need huge, steady, carbon-free power. New small reactors are still years away, so tech firms are signing deals with existing plants and restarts while gas fills the gap."
+      },
+      "after_clause": "why AI data centers are racing to lock in round-the-clock nuclear power",
+      "discover_clause": "how nuclear plants deliver steady 24/7 electricity — and why building new ones takes years",
+      "next_bridge": {
+        "ai-basics": "Now that you know what powers the AI boom, step over to the AI shelf and discover how a chatbot actually builds an answer."
       }
     },
     "ai-basics": {
@@ -190,7 +225,12 @@
       ],
       "feynman": {
         "q": "Your cousin asks: “How does a chatbot actually know the answer — is it looking up facts in a brain?”",
-        "a": "No, it’s math, not magic: it learned language patterns by guessing missing words over and over, so it predicts likely next words one by one — which is why it can sound totally sure and still be wrong."
+        "a": "It is not looking up a stored answer. It was trained by guessing missing tokens (words or word pieces) across huge piles of text, and now it builds a reply one token at a time — which is why it sounds smooth even when it is wrong."
+      },
+      "after_clause": "how AI creates an answer",
+      "discover_clause": "how a chatbot actually builds replies one token at a time",
+      "next_bridge": {
+        "ai-wrong": "Now that you know how AI creates an answer, discover why it sometimes gets things wrong."
       }
     },
     "ai-wrong": {
@@ -215,6 +255,11 @@
       "feynman": {
         "q": "Someone says: “It wrote such a detailed answer with a book title — surely it wouldn’t just make that up?”",
         "a": "It absolutely can. Chatbots predict plausible-sounding words, not verified truth — confident isn’t correct, so always open the real source on anything important."
+      },
+      "after_clause": "why AI sometimes invents confident mistakes",
+      "discover_clause": "why chatbots sometimes sound completely sure while getting facts wrong",
+      "next_bridge": {
+        "searching-ai": "Now that you know why AI can get things wrong, discover how AI summaries are changing the way we search."
       }
     },
     "searching-ai": {
@@ -239,6 +284,11 @@
       "feynman": {
         "q": "A friend asks: “Why bother clicking links if the AI summary at the top already answered me?”",
         "a": "Because the summary is a starting card, not the official rule. It can mash together outdated pages — for rules like airline batteries or fees, click through to the primary source."
+      },
+      "after_clause": "how AI summaries reshape web search",
+      "discover_clause": "how AI summaries change who clicks through to real websites",
+      "next_bridge": {
+        "jobs-school": "Now that you know how AI changes finding answers, discover how it is reshaping jobs and classrooms."
       }
     },
     "jobs-school": {
@@ -263,6 +313,11 @@
       "feynman": {
         "q": "A teenager asks: “If AI can write my essay in 10 seconds, why do I still need to learn how?”",
         "a": "Because employers and teachers hire people who can think clearly and defend their judgment — use AI to test and sharpen your ideas, not to skip the thinking."
+      },
+      "after_clause": "how AI changes tasks at work and school",
+      "discover_clause": "which jobs AI is reshaping — and which human skills stay essential",
+      "next_bridge": {
+        "deepfakes": "Now that you know how AI changes everyday work, discover how synthetic voices and faces try to fool people."
       }
     },
     "deepfakes": {
@@ -287,6 +342,11 @@
       "feynman": {
         "q": "Your parents ask: “How do we spot if a video or phone call from family is an AI fake?”",
         "a": "Don’t trust your eyes or ears alone — checking beats spotting. Hang up, call them back on a number you already know, and agree on a simple family safe word."
+      },
+      "after_clause": "how to spot synthetic voices and videos",
+      "discover_clause": "how fake voices and videos are made — and how to stay safe from them",
+      "next_bridge": {
+        "privacy": "Now that you know how AI can imitate people, discover who owns what you share and create with it."
       }
     },
     "privacy": {
@@ -311,6 +371,11 @@
       "feynman": {
         "q": "An artist friend asks: “If I generate a picture with AI, do I automatically own the copyright?”",
         "a": "Usually not from a prompt alone — copyright protects human creative expression, not raw machine output. Also check your AI app’s privacy settings so your own work isn’t quietly used to train future models."
+      },
+      "after_clause": "how privacy and copyright work with AI",
+      "discover_clause": "what happens to your prompts and who owns AI-assisted work",
+      "next_bridge": {
+        "health": "Now that you know what to keep private from chatbots, discover what happens when people ask them medical questions."
       }
     },
     "health": {
@@ -335,6 +400,11 @@
       "feynman": {
         "q": "A friend asks: “Can I just ask a chatbot to diagnose my nagging cough?”",
         "a": "Use it to prepare questions and understand terms, not to diagnose you. Chatbots can’t examine you — and in one study, people with chatbots made health decisions no better than people without."
+      },
+      "after_clause": "where medical chatbots help and where they stumble",
+      "discover_clause": "why chatbots ace medical exams yet struggle when real patients ask for help",
+      "next_bridge": {
+        "ai-agents": "Now that you know the limits of chatbots that only talk, discover what happens when AI starts taking action."
       }
     },
     "ai-agents": {
@@ -359,6 +429,11 @@
       "feynman": {
         "q": "Someone asks: “What’s the real difference between a chatbot and an AI agent?”",
         "a": "A chatbot gives you advice; an agent takes actions on your behalf — booking, buying, or emailing. That’s why you keep it on a valet key and check whose incentives it’s serving."
+      },
+      "after_clause": "how AI agents turn a goal into steps and tool calls",
+      "discover_clause": "how AI moves from answering questions to actually doing tasks",
+      "next_bridge": {
+        "agent-built": "Now that you know what an AI agent is, discover how to keep one safe with permissions and guardrails."
       }
     },
     "agent-built": {
@@ -383,6 +458,11 @@
       "feynman": {
         "q": "A small-business owner asks: “What makes an AI agent safe enough for my shop?”",
         "a": "Keep it a short recipe with a human taster: narrow permissions for just one task, clear rules, a log of what it did, and a human approval step whenever money moves."
+      },
+      "after_clause": "how permissions and human approvals keep AI agents safe",
+      "discover_clause": "what goes on inside a working AI agent — and where humans still step in",
+      "next_bridge": {
+        "open-closed": "Now that you know how an agent works under the hood, discover the choice between closed cloud AI and open models you can run yourself."
       }
     },
     "open-closed": {
@@ -407,6 +487,11 @@
       "feynman": {
         "q": "A bakery owner asks: “What’s the difference between open and closed AI for my shop?”",
         "a": "Closed AI is rented through an app — easy to start, but your data goes to the provider. Open-weight models can be downloaded and run privately, as long as you read the license and handle the setup."
+      },
+      "after_clause": "the tradeoff between open-weight and closed AI models",
+      "discover_clause": "why some AI models run only in giant clouds while others fit on a laptop",
+      "next_bridge": {
+        "ai-compute": "Now that you know the difference between big cloud models and small local ones, discover the chips, power, and cooling that run them."
       }
     },
     "ai-compute": {
@@ -431,6 +516,11 @@
       "feynman": {
         "q": "A friend asks: “Why do people keep talking about power plants when the topic is AI software?”",
         "a": "Think of AI as a giant kitchen: GPUs are the stoves, HBM memory is the counter space, and electricity is the gas line. You can’t keep adding hotter stoves without upgrading the power and cooling."
+      },
+      "after_clause": "the chips, power, and cooling behind every AI reply",
+      "discover_clause": "what actually happens inside the data centers powering AI",
+      "next_bridge": {
+        "fintech-rails": "Now that you know the infrastructure behind AI, step over to Fintech and discover the hidden roads that move your money."
       }
     },
     "tokenization": {
@@ -455,6 +545,11 @@
       "feynman": {
         "q": "A friend sees a “tokenized Treasury fund” in an app and asks: “Is this a brand-new kind of crypto?”",
         "a": "No — it’s the same fund with a new digital receipt. It changes how ownership is recorded and moved, not what the fund holds, so still ask who keeps the record and who can fix mistakes."
+      },
+      "after_clause": "how real-world funds are turned into digital tokens",
+      "discover_clause": "how traditional funds are starting to move onto blockchain rails",
+      "next_bridge": {
+        "fintech-rails": "Now that you know how tokenized funds work, discover the five everyday payment roads that move a single purchase."
       }
     },
     "fintech-rails": {
@@ -479,6 +574,11 @@
       "feynman": {
         "q": "Someone asks: “If my card approves in 2 seconds, why does the shop pay a fee and wait days for the money?”",
         "a": "Because card networks give you instant approval plus dispute protection, while settling cash in batches later. Instant rails move cash immediately for less, but usually have no undo button."
+      },
+      "after_clause": "how cards, wires, and instant transfers move money",
+      "discover_clause": "the five hidden payment roads behind a single $600 purchase",
+      "next_bridge": {
+        "stablecoins": "Now that you know why traditional payment rails close on weekends, discover the $1 digital ticket that never sleeps."
       }
     },
     "stablecoins": {
@@ -503,6 +603,11 @@
       "feynman": {
         "q": "A friend asks: “Should I keep my savings in a stablecoin instead of a bank?”",
         "a": "Think of stablecoins as handy 24/7 plumbing for moving dollars, not a savings account. What you get back depends on venue, fees, and direct redemption terms; the issuer keeps the interest on the backing T-bills, and there’s no bank deposit insurance."
+      },
+      "after_clause": "how stablecoins aim to stay worth $1 around the clock",
+      "discover_clause": "how $1 digital tokens work, who earns the interest, and where the risks sit",
+      "next_bridge": {
+        "mortgage-rates": "Now that you know how digital dollars move, step over to Macro and discover what actually moves your mortgage rate."
       }
     },
     "mortgage-rates": {
@@ -532,6 +637,11 @@
         "type": "mortgage-slider",
         "title": "Play with Diego’s $300,000 loan",
         "sub": "Slide the 30-year fixed rate to see how a 1% move changes the monthly bill."
+      },
+      "after_clause": "why mortgage rates follow bond investors, not just the Fed",
+      "discover_clause": "why a Federal Reserve rate cut does not always lower your mortgage",
+      "next_bridge": {
+        "debt-loop": "Now that you know how bond yields set borrowing costs, discover how interest rates and government debt feed into each other."
       }
     },
     "debt-loop": {
@@ -556,6 +666,11 @@
       "feynman": {
         "q": "Someone asks: “Why do economists worry about national debt if governments can just keep borrowing?”",
         "a": "When interest gets big enough that you’re borrowing just to pay interest (about half of new US borrowing in 2026), the debt feeds itself — leaving less room when markets get nervous."
+      },
+      "after_clause": "how interest rates and government borrowing interact",
+      "discover_clause": "how rising interest payments can squeeze both governments and savers",
+      "next_bridge": {
+        "dollar-gold-yen": "Now that you know how rates shape debt at home, discover how they push currencies and gold around the world."
       }
     },
     "dollar-gold-yen": {
@@ -580,6 +695,11 @@
       "feynman": {
         "q": "A friend heading to Tokyo asks: “If the dollar is ‘strong’ in Japan, why do my groceries at home feel so expensive?”",
         "a": "Those are two different rulers: a strong dollar against the yen comes from higher US interest rates, while domestic inflation measures what a dollar buys at your own supermarket."
+      },
+      "after_clause": "why the dollar, gold, and yen rise and fall against each other",
+      "discover_clause": "what makes a currency strong or weak — and who wins when it shifts",
+      "next_bridge": {
+        "two-schools-economics": "Now that you know how global money moves, meet the two thinkers who shaped every modern debate about fixing an economy."
       }
     },
     "two-schools-economics": {
@@ -604,6 +724,11 @@
       "feynman": {
         "q": "Someone asks: “Why do smart economists look at the same recession and recommend opposite fixes?”",
         "a": "Keynesians focus on stopping a spending freeze right now, while Austrians warn that cheap-money rescues plant the seeds of the next bust. Real economies usually end up mixing both."
+      },
+      "after_clause": "how Keynes and Hayek argued over fixing a downturn",
+      "discover_clause": "the century-old debate between spending more and letting markets clear",
+      "next_bridge": {
+        "inflation": "Now that you know the big economic playbooks, discover why your grocery receipt keeps climbing even when inflation cools."
       }
     },
     "inflation": {
@@ -633,6 +758,11 @@
         "type": "grocery-cart",
         "title": "Scrub Sam’s Saturday grocery cart",
         "sub": "Slide the year (2000–2026) to watch the same cart’s receipt grow."
+      },
+      "after_clause": "why prices stay high even after inflation slows down",
+      "discover_clause": "why your grocery bill feels steeper than the headline inflation rate",
+      "next_bridge": {
+        "where-the-money-goes": "Now that you know why everyday prices rise, step over to Money Talk and see where every dollar of an Uber fare actually goes."
       }
     },
     "where-the-money-goes": {
@@ -662,6 +792,11 @@
         "type": "ride-split",
         "title": "Play with Arlo’s ride receipt",
         "sub": "Drag the fare to see how much goes to the driver, Uber’s costs, and Uber’s profit."
+      },
+      "after_clause": "how a $14 average Uber trip turns into 41 cents of operating profit",
+      "discover_clause": "where every dollar goes between what customers pay and what a company keeps",
+      "next_bridge": {
+        "priced-before-profit": "Now that you know how to read a profitable business’s receipt, discover why investors still value fast-growing companies before they turn a profit."
       }
     },
     "priced-before-profit": {
@@ -686,6 +821,11 @@
       "feynman": {
         "q": "Someone asks: “How can a startup losing hundreds of millions a month be valued in the hundreds of billions?”",
         "a": "Investors aren’t pricing last year’s profit — they’re pricing how fast sales are climbing (run rate/ARR) and what the profits could look like later. Just always check the cash runway too, because valuations like WeWork’s can collapse."
+      },
+      "after_clause": "how startups are priced on growth and runway before turning a profit",
+      "discover_clause": "how cash burn, runway, and dilution shape billion-dollar startup price tags",
+      "next_bridge": {
+        "same-price-different-story": "Now that you know how private startups earn huge valuations, discover why two public companies with the exact same market value can tell totally different stories."
       }
     },
     "same-price-different-story": {
@@ -715,6 +855,11 @@
         "type": "pe-compare",
         "title": "Watch a high P/E shrink with growth",
         "sub": "Slide Palantir’s yearly profit growth (0%–50%) assuming a flat share price."
+      },
+      "after_clause": "why two companies with the same market value can earn wildly different profits",
+      "discover_clause": "what a P/E ratio really tells you when comparing a steady giant with a fast grower",
+      "next_bridge": {
+        "how-starlink-works": "Now that you can read how markets price a business, jump to Frontier Tech and discover how Starlink beams internet from orbit."
       }
     }
   }

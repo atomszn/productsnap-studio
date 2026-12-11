@@ -8,8 +8,8 @@
       "topic": "AI",
       "blurb": "Follow Leo as he asks a chatbot what to cook for 4 friends, and see how AI learns, how it answers, who is behind it and what the rules are around the world.",
       "gist": [
-        "A chatbot runs on an LLM (large language model) that learned by guessing missing words.",
-        "It answers one word at a time, so it can sound sure and be wrong.",
+        "A chatbot runs on an LLM (large language model) trained by guessing missing tokens (words or word pieces).",
+        "It answers one token at a time, so it can sound confident and still be wrong.",
         "Give it details, keep secrets out, and check what matters."
       ],
       "added": "2026-10-21",
@@ -22,7 +22,7 @@
           "w": 1600,
           "h": 2400,
           "kw": "picture map talking tii leos question cook friends rice eggs tomatoes artificial intelligence computer programs things used think needed human brain like answering leo model trained file lots numbers turn leo's answer llm large language huge amounts text guess next word chatbot app types chatgpt gemini grok sits behind meee eee source openal help foundation models developed dinner illustration card 1of picturemap intelliqence tots ananswer developed.leoandhisdinnerare anillustration card1of9 atom",
-          "takeaway": "A chatbot is the app you type into; behind it sits an LLM (large language model), a file of learned numbers trained to guess the next word."
+          "takeaway": "A chatbot is the app you type into; behind it sits an LLM (large language model), a file of learned numbers trained to predict the next token (a word or word piece)."
         },
         {
           "file": "assets/pulse/ai-basics/p02.webp",
@@ -49,7 +49,7 @@
           "w": 1600,
           "h": 2400,
           "kw": "learned fill blank millions times saas jana baco gee eee lan cadmas aame training shows model sentences word missing instead turning left turned first random early guesses nonsense miss nudges dials little later patterns knows fried rice often comes egg kept keeps adjusted numbers copies pages read source openal help chatgpt foundation models developed fill-in-the-blank example openal's card ton howitlearned fimes qame aword atfirst copy itkeeps thepages thefill-in-the-blankexampleisopenal's card4of9 atom",
-          "takeaway": "A chatbot learns by guessing missing words millions of times and nudging its numbers each time; it keeps patterns, not copies of what it read."
+          "takeaway": "A chatbot learns by guessing missing tokens millions of times and nudging its numbers each time; it keeps patterns, not copies of what it read."
         },
         {
           "file": "assets/pulse/ai-basics/p05.webp",
@@ -58,7 +58,7 @@
           "w": 1600,
           "h": 2400,
           "kw": "answers one word time chin hom cedars ead sss guess add repeat nou fry rice egg scores high shoe low adds best guesses lookin plain chatbot predicts patterns isn't reading recipe site unless has search tool switched wrona contidentl give cooking sounds right maths magic good guesser coonagar source openal help chatgpt foundation models developed language hallucinate card cor howitanswers fime addrepeat scoreshigh scoreslow.itadds looking unlessithasasearchtoolswitchedon wrong confidentty giveacooking timethat maqic courread know-it-all whylanguagemodelshallucinate card5of9 atom",
-          "takeaway": "The model predicts a small piece of text (a token — often part of a word), adds it, and repeats. That's why it can sound sure and still be wrong."
+          "takeaway": "The model predicts the next token (a word or piece of a word), adds it to the reply, and repeats. That is why it can sound confident and still be wrong."
         },
         {
           "file": "assets/pulse/ai-basics/p06.webp",
@@ -76,7 +76,7 @@
           "w": 1600,
           "h": 2400,
           "kw": "company's side running kitchen ants a's whe ale atta chips power every answer runs data centre costs money electricity sate rules company trains model avoid harmful answers filters learns leos chats used improve models users opt settings ask chatbot free someone paying source openal help chatgpt foundation developed privacy policy opting training card atom theai company'sside chipsandpower safetyrules leo schats askwhatitcosts ourread chips.ask outof card7of9",
-          "takeaway": "Every reply costs chips and electricity in a data centre — if a chatbot is free, ask who pays, and check settings if you want to opt out of training."
+          "takeaway": "Every reply costs chips and electricity in a data center — if a chatbot is free, ask who pays, and check settings if you want to opt out of training."
         },
         {
           "file": "assets/pulse/ai-basics/p08.webp",
@@ -98,7 +98,7 @@
         }
       ],
       "recap": [
-        "Training = fill in the blank; answering = guess the next word.",
+        "Training = fill in missing tokens; answering = predict the next token (a word or piece of a word).",
         "People and data are behind every answer.",
         "Smart friend, not an oracle."
       ],
@@ -328,7 +328,16 @@
           "w": 1600,
           "h": 2400,
           "kw": "big reveal click through sie moat tee eed vel abl cdl aos picture clicks site stops summary ai page common guess first answer below upside 3nouuuztm azewwns sztsta yutt ftnsert ppaeyyootto etdoeg tilt head read source pew research center google users likely links appears jul us march data card ncaacraereemema thebigreveal people without link visits result clicked atom",
-          "takeaway": "With an AI summary on the page, people clicked fewer links (Pew)."
+          "takeaway": "With an AI summary on the page, people clicked fewer links (Pew).",
+          "quiz": {
+            "prompt": "With an AI summary on the page, which is more common?",
+            "choices": [
+              "Picture A: Clicks through to a site",
+              "Picture B: Stops at the summary"
+            ],
+            "answer": "Picture B. People clicked a result link on 8% of visits with an AI summary, versus 15% without one.",
+            "note": "Pew Research Center (March 2025 US browsing data, published July 2025)."
+          }
         },
         {
           "file": "assets/pulse/searching-ai/p07.webp",
@@ -468,7 +477,16 @@
           "w": 1600,
           "h": 2400,
           "kw": "big reveal ai take jobs gored gua lea sie pox picture robot sweeps everyone people split tasks matches evidence guess first answer below upside paesodxa ysoww sgofl jodi49 sdinjo widy bddj dau upyi sgof bhunyd ajay suow oc7 aunyoid 1yyhiy tilt head read source ilo wp140 nask poland's national research institute news release card sss s888 thebigreveal replace office clerical exposed right likely change wp14o atom",
-          "takeaway": "The ILO finds AI is more likely to change jobs than replace them."
+          "takeaway": "The ILO finds AI is more likely to change jobs than replace them.",
+          "quiz": {
+            "prompt": "Will AI take most jobs? Which picture matches the evidence?",
+            "choices": [
+              "Picture A: A robot sweeps everyone out",
+              "Picture B: People and AI split the tasks"
+            ],
+            "answer": "Picture B. The ILO finds AI is much more likely to reshape jobs than wipe them out — with clerical and office roles most exposed.",
+            "note": "ILO Working Paper 140 (with NASK), May 2025."
+          }
         },
         {
           "file": "assets/pulse/jobs-school/p08.webp",
@@ -729,7 +747,16 @@
           "w": 1600,
           "h": 2400,
           "kw": "big reveal fox noor w's tae made noor's typed painted brush stroke prompt one gets copyright guess first answer below printed upside 0.1d ued jubwaasuee dai e919 pue ipa sjued apew-uuewnh sou 39u noa ayhew usdop auuoje jdwojd suida xo4 using helper fine human parts still count example pictures rule us office's view source office artificial intelligence part copyrightability jan made-up card 6of bigreveal theanswerbelow protected author human-made edits creative arrangement typing alone doesn't make 6of9 atom",
-          "takeaway": "Typing a prompt alone doesn't make you the author; your human work does."
+          "takeaway": "Typing a prompt alone doesn't make you the author; your human work does.",
+          "quiz": {
+            "prompt": "Which fox can Noor own under US copyright law?",
+            "choices": [
+              "Fox A: AI-generated from a prompt",
+              "Fox B: Noor painted it herself"
+            ],
+            "answer": "Fox B. In the US, typing a prompt alone does not make you the copyright author. Human-made parts, edits, and creative arrangement can be protected.",
+            "note": "Using AI as a helper is fine — the human-authored parts still count (US Copyright Office, Jan 2025)."
+          }
         },
         {
           "file": "assets/pulse/privacy/p07.webp",
@@ -862,9 +889,13 @@
           "kw": "big reveal chatbot help alone people chatbots score highly real used medical tests decide better guess first answer below upside suoijipuod qissod bulwbpu 3s40m 342m pub uawbbhpnfi umo jays yoibas qam buisn ajdoad upy 13449q pip puduwiluod dud lds ajdoed apnjs piojxo duo gap conversation didn't know needed hear source bean reliability llms assistants general public nature medicine feb university oxford news release card thebigreveal didpeople witha chatbotdecide belowis possible conditions judgment worse naming command using web search one study gpt-4o llama neededto card6of atom people using popular chatbots did no better",
           "takeaway": "In a randomized Oxford study (1,298 UK participants; Bean et al., Nature Medicine, Feb 2026), people using chatbots decided no better than people using web search or their own judgment, and were worse at naming possible conditions.",
           "quiz": {
-            "prompt": "Did people with a chatbot decide better?",
-            "answer": "No. In a randomized Oxford study (1,298 UK participants; Bean et al., Nature Medicine, Feb 2026), people using popular chatbots decided no better than people using web search or their own judgment, and were worse at naming possible conditions.",
-            "note": "The gap was in the conversation: people often didn’t know what context to tell the chatbot. Use AI to prepare questions — decide with a clinician."
+            "prompt": "Did people with a chatbot decide better than people using web search or their own judgment?",
+            "choices": [
+              "Yes, chatbot users decided better",
+              "No, they did no better"
+            ],
+            "answer": "No. In a randomized Oxford study (1,298 UK participants), people using popular chatbots decided no better than people using web search or their own judgment, and were worse at naming possible conditions.",
+            "note": "The gap was in the conversation: people did not always know which symptoms the chatbot needed to hear (Bean et al., Nature Medicine, Feb 2026)."
           }
         },
         {
@@ -1005,7 +1036,7 @@
           "w": 1600,
           "h": 2400,
           "kw": "company's side whose ante ore ves pas irise cas oral eee pil wes ton cae hal hth hon law tae pile nats sea sal worr agent paid restaurants pick one best table zara openal says ads labelled kept separate don't change chatgpt's answers catch books never see list sponsored tag zaras fix show options tell book source help chatgpt influence read card atom ai worry openai zara's",
-          "takeaway": "Even when ads are labelled, an agent that books automatically can hide the choices — ask it to show 3 options and flag any ads before booking."
+          "takeaway": "Even when ads are labeled, an agent that books automatically can hide the choices — ask it to show 3 options and flag any ads before booking."
         },
         {
           "file": "assets/pulse/ai-agents/p07.webp",
@@ -1032,7 +1063,7 @@
           "w": 1600,
           "h": 2400,
           "kw": "countries referees say porm yee roma femmes ai abt dat aut thy ette bobot teted tet uli sfaztns lve heh uk restaurant uses booking bot still answers eu european union chatbot must tell zara she's talking ludia online shops clearly label paid-for listings auctralia government review found shopper law already mostly covers us credit-card rules let challenge wrong charge io ere source cma mar act transparency aug india consumer protection e-commerce amendment jan australian treasury oct fair credit billing card atom othercoontries australia what the if its own bot, for it. from 2027, listings. our read zara's takeaway differ by country, so she checks who runs and",
-          "takeaway": "Consumer rules vary: the UK holds businesses accountable for their own booking bots, and India requires paid listings to be clearly labelled from 2027."
+          "takeaway": "Consumer rules vary: the UK holds businesses accountable for their own booking bots, and India requires paid listings to be clearly labeled from 2027."
         },
         {
           "file": "assets/pulse/ai-agents/p10.webp",
@@ -1141,7 +1172,16 @@
           "w": 1600,
           "h": 2400,
           "kw": "pererbrebreree ree rrr big reveal pay winnh qrs picture agent sends refund asks omar first itself maker's guide suggest guess answer below upside tilt head read source openal practical building agents human intervention high-risk actions card thebigreveal outonitsown frst payments suggests ok refunds interventionforhigh-risk card6of9 atom",
-          "takeaway": "For big refunds and payments, OpenAI suggests a human OK at first."
+          "takeaway": "For big refunds and payments, OpenAI suggests a human OK at first.",
+          "quiz": {
+            "prompt": "Should an AI agent send a big refund on its own? Which does the maker’s guide suggest at first?",
+            "choices": [
+              "Picture A: Sends the refund itself",
+              "Picture B: Asks Omar first"
+            ],
+            "answer": "Picture B. OpenAI’s agent guide recommends keeping a human approval step for high-risk actions like big refunds and payments.",
+            "note": "Start with a human in the loop; only widen permissions once the agent earns trust."
+          }
         },
         {
           "file": "assets/pulse/agent-built/p07.webp",
@@ -1210,7 +1250,7 @@
       "blurb": "Rosa wants AI to help answer her bakery's emails. Should she download an open model or pay for a closed one? Compare cost, privacy, control and the rules.",
       "gist": [
         "Open-weight models can be downloaded and run yourself; closed ones are used via an app or API.",
-        "Read the licence before you build on a model.",
+        "Read the license before you build on a model.",
         "Know where your data goes."
       ],
       "added": "2026-10-21",
@@ -1232,7 +1272,7 @@
           "w": 1600,
           "h": 2400,
           "kw": "key words parts list ai weights licence numbers model learned rules settings cfo dr-as open source self-hosting plus training code running computers data details control eee initiative definition mistral small card hugging face keywords partslist opensource 1.o small3model onhuggingface atom",
-          "takeaway": "Four key words: weights (learned settings), licence (allowed uses), open source (weights plus code and training details), and self-hosting."
+          "takeaway": "Four key words: weights (learned settings), license (allowed uses), open source (weights plus code and training details), and self-hosting."
         },
         {
           "file": "assets/pulse/open-closed/p03.webp",
@@ -1259,7 +1299,7 @@
           "w": 1600,
           "h": 2400,
           "kw": "makers side say aig ssiaaicey pet eee essere sss ame hall ead ere abn tah ese zeb mistral says small uses apache licence allows business use changes runs locally shrunk fits one strong well-equipped laptop anthropic default train models api inputs outputs source oct ai model card hugging face privacy center themakers'side whatthe makerssay mistralal asofoct21 2026.mistralai mistralsmall3modelcardon atom",
-          "takeaway": "Mistral says Mistral Small 3 uses the Apache 2.0 licence; Anthropic says it doesn't train on API data by default (as of Oct 21, 2026)."
+          "takeaway": "Mistral says Mistral Small 3 uses the Apache 2.0 license; Anthropic says it doesn't train on API data by default (as of Oct 21, 2026)."
         },
         {
           "file": "assets/pulse/open-closed/p06.webp",
@@ -1277,7 +1317,16 @@
           "w": 1600,
           "h": 2400,
           "kw": "big reveal laptop server room otz wens rie neni picture counter servers small open model like rosa's run without guess first answer below upside tilt head read card thebigreveal laptoporserverroom picturea pictureb withoutaserverroom guessfirst belowis computer a.mistral says mistral one strong source ai hugging face card7of atom",
-          "takeaway": "You don't always need a server room: compact open-weight models like Mistral Small can run on a single strong PC or well-equipped laptop."
+          "takeaway": "You don't always need a server room: compact open-weight models like Mistral Small can run on a single strong PC or well-equipped laptop.",
+          "quiz": {
+            "prompt": "Can a small open model like Rosa’s run without a server room?",
+            "choices": [
+              "Picture A: Yes, on a strong laptop",
+              "Picture B: No, needs a server room"
+            ],
+            "answer": "Yes — Picture A. Mistral says Mistral Small can run locally on a single strong computer.",
+            "note": "Smaller open models trade away some raw power for privacy, lower cost, and local control."
+          }
         },
         {
           "file": "assets/pulse/open-closed/p08.webp",
@@ -1304,7 +1353,7 @@
           "w": 1600,
           "h": 2400,
           "kw": "means pick right box cow cea read licence build model ask data see skip don't assume open free use way tip start closed test ready source mistral ai small card hugging face anthropic privacy center initiative definition rosa bakery made whatitmeansforyou picktherightbox anthropicprivacycenter opensourceinitiative sourceai 1.0.rosa atom",
-          "takeaway": "Read the licence before building on any model, check where your data travels, and consider starting closed while testing open when ready."
+          "takeaway": "Read the license before building on any model, check where your data travels, and consider starting closed while testing open when ready."
         }
       ],
       "recap": [
@@ -1314,7 +1363,7 @@
         "Pick closed for quick convenience, or self-hosted open weights when control and privacy outweigh setup work."
       ],
       "recap_pages": 10,
-      "tagline": "Read the licence; know where your data goes.",
+      "tagline": "Read the license; know where your data goes.",
       "gist_lead": [
         "Open-weight models can be downloaded",
         "Read the licence",
@@ -1422,7 +1471,16 @@
           "w": 1600,
           "h": 2400,
           "kw": "can a token be undone? picture carved in stone: no undo. b pencil and eraser: fixable. tokens go to the wrong person. which fits amara's fund? guess, then flip. b. fund's filing says its record-keeper fix errors limit transfers. our read: referee stays charge. source: franklin onchain fund prospectus. amara is made up.",
-          "takeaway": "Unlike raw crypto, a regulated tokenized fund's record-keeper can still fix mistakes and restrict transfers — a referee stays in charge."
+          "takeaway": "Unlike raw crypto, a regulated tokenized fund's record-keeper can still fix mistakes and restrict transfers — a referee stays in charge.",
+          "quiz": {
+            "prompt": "Tokens go to the wrong person. Which fits Amara’s tokenized fund?",
+            "choices": [
+              "Picture A: Carved in stone (no undo)",
+              "Picture B: Pencil and eraser (fixable)"
+            ],
+            "answer": "Picture B. The fund’s filing states its record-keeper can correct errors and restrict transfers.",
+            "note": "Regulated tokenized funds still keep an official referee in charge, unlike open crypto wallets."
+          }
         },
         {
           "file": "assets/pulse/tokenization/p09.webp",
@@ -1577,7 +1635,16 @@
           "w": 1600,
           "h": 2400,
           "kw": "the fed cuts. now what? picture a mortgage rate sinks. b rises. cuts its rate. which came next? guess, then flip. b. in late 2024 cut rate, yet rates went up over next few months. long follow investors, not just fed. source: federal reserve, sep 18, statement; freddie mac pmms (30-year fixed average).",
-          "takeaway": "In late 2024 the Fed cut its overnight rate yet 30-year mortgage rates climbed — proof that long-term rates follow bond investors, not just the Fed."
+          "takeaway": "In late 2024 the Fed cut its overnight rate yet 30-year mortgage rates climbed — proof that long-term rates follow bond investors, not just the Fed.",
+          "quiz": {
+            "prompt": "The Fed cuts its interest rate. Which picture came next in late 2024?",
+            "choices": [
+              "Picture A: Mortgage rates sink",
+              "Picture B: Mortgage rates rise"
+            ],
+            "answer": "Picture B. After the Fed cut rates in late 2024, 30-year mortgage rates actually rose over the following months.",
+            "note": "Long-term mortgage rates track bond-market investors and 10-year Treasury yields, not just the Fed’s overnight rate."
+          }
         },
         {
           "file": "assets/pulse/mortgage-rates/p09.webp",
@@ -1738,7 +1805,16 @@
           "w": 1600,
           "h": 2400,
           "kw": "what it means for priya she has saved $1,040 a year of $20 week. guess first: richer or poorer? her bank pays 2% year. prices rise 3%. poorer! the adds $21; take $31. watch: central news fed, rbi england sets rates. before any loan check interest rate. detective mode: on. got back to tutoring. source: priya's savings are made up (our math).",
-          "takeaway": "If prices rise faster than your savings earn, your savings shrink, so compare the two once a year."
+          "takeaway": "If prices rise faster than your savings earn, your savings shrink, so compare the two once a year.",
+          "quiz": {
+            "prompt": "Priya’s bank pays 2% interest a year, while prices rise 3%. After a year, is she richer or poorer in buying power?",
+            "choices": [
+              "Richer",
+              "Poorer"
+            ],
+            "answer": "Poorer! On $1,040 saved, the bank adds about $21 in interest while 3% inflation takes away about $31 in buying power.",
+            "note": "What matters for savers is the real rate: interest earned minus inflation."
+          }
         }
       ],
       "recap": [
@@ -1863,7 +1939,16 @@
           "w": 1600,
           "h": 2400,
           "kw": "strong yen or weak yen? picture a yen: $1 buys few yen. b pile. which does lucia want? guess, then flip. b. each dollar more, so her trip costs less. but imports cost more for people in japan. source: federal reserve h.10 (yen per dollar); our explanation. and fund are made up.",
-          "takeaway": "A weaker yen stretches a US traveler's dollars in Japan, while making imported goods more expensive for people living there."
+          "takeaway": "A weaker yen stretches a US traveler's dollars in Japan, while making imported goods more expensive for people living there.",
+          "quiz": {
+            "prompt": "Lucia is saving in US dollars for a trip to Japan. Which yen makes her trip cheaper?",
+            "choices": [
+              "Picture A: Strong yen ($1 buys few yen)",
+              "Picture B: Weak yen ($1 buys a pile)"
+            ],
+            "answer": "Picture B: a weak yen. Each US dollar buys more yen, so hotels and meals in Japan cost Lucia less.",
+            "note": "The flip side: a weak yen makes imported fuel and food more expensive for people living in Japan."
+          }
         },
         {
           "file": "assets/pulse/dollar-gold-yen/p09.webp",
@@ -2010,7 +2095,16 @@
           "w": 1600,
           "h": 2400,
           "kw": "rivals on the roof picture a keynes and hayek argue. b keep watch. in world war ii, where could you find them at night? guess, then flip. b. as story goes, cambridge college roof, watching for fire bombs. had helped rooms there. source: university of cambridge, cam magazine, city refuge; king's archive.",
-          "takeaway": "Famous rivals John Maynard Keynes and Friedrich Hayek weren't enemies — during WWII they even shared rooftop fire-watch duty at Cambridge."
+          "takeaway": "Famous rivals John Maynard Keynes and Friedrich Hayek weren't enemies — during WWII they even shared rooftop fire-watch duty at Cambridge.",
+          "quiz": {
+            "prompt": "In World War II, where could you find rivals Keynes and Hayek at night?",
+            "choices": [
+              "Picture A: Arguing in an office",
+              "Picture B: Keeping watch on a roof"
+            ],
+            "answer": "Picture B. As the story goes, they stood side by side on a Cambridge college roof watching for fire bombs.",
+            "note": "Keynes had even helped Hayek find rooms at King’s College Cambridge during the war."
+          }
         },
         {
           "file": "assets/pulse/two-schools-economics/p09.webp",
@@ -2159,7 +2253,16 @@
           "w": 1600,
           "h": 2400,
           "kw": "which road has an undo? picture a credit card charge. b instant bank transfer. the bike never shows up. payment can felix dispute? guess, then flip. a. buyers dispute in writing within 60 days of bill. transfers are final. our read: speed and safety pull opposite directions. source: cfpb; clearing house. is made",
-          "takeaway": "Credit card charges can be disputed; instant transfers are final."
+          "takeaway": "Credit card charges can be disputed; instant transfers are final.",
+          "quiz": {
+            "prompt": "Felix’s $600 bike never shows up. Which payment rail lets him dispute the charge?",
+            "choices": [
+              "Picture A: Credit card charge",
+              "Picture B: Instant bank transfer"
+            ],
+            "answer": "Picture A: the credit card. US credit card buyers can dispute billing errors in writing within 60 days; instant bank transfers are usually final.",
+            "note": "Speed and buyer protection pull in opposite directions."
+          }
         },
         {
           "file": "assets/pulse/fintech-rails/p09.webp",
@@ -2275,7 +2378,17 @@
           "w": 1600,
           "h": 2400,
           "kw": "earns ana's example vault interest t-bills pay year guess first much ana get issuer keeps us law bans holding gets split circle usdc's maker pays cents partners like coinbase costs dime profit read slice apps push stablecoins hard next writes rules source quarterly filing 10-q genius act card",
-          "takeaway": "The interest on the backing goes to the issuer and its partners, not to you; that is the business model."
+          "takeaway": "The interest on the backing goes to the issuer and its partners, not to you; that is the business model.",
+          "quiz": {
+            "prompt": "Ana’s $100 sits in Treasury bills earning about $3.50 a year. How much interest does Ana get?",
+            "choices": [
+              "$0",
+              "$1.75",
+              "$3.50"
+            ],
+            "answer": "$0! The stablecoin issuer keeps the interest. US law (the GENIUS Act) bars payment stablecoin issuers from paying interest just for holding.",
+            "note": "Circle splits roughly 60 cents of every dollar it earns with distribution partners like Coinbase and operating costs."
+          }
         },
         {
           "file": "assets/pulse/stablecoins/p04.webp",
@@ -2417,7 +2530,17 @@
           "w": 1600,
           "h": 2400,
           "kw": "26 years of receipts guess first: what got cheaper since 2000? sam's tv, gas or eggs? the tv! about 98% less for same quality. glow-up and price drop. 2000 bread doubled, eggs more than prices overall roughly doubled. gas, rent college tripled. beat overall. uk too nearly milk petrol source: bls ons (uk office national statistics) average prices, our math.",
-          "takeaway": "Most everyday things roughly doubled since 2000, but tech got cheaper."
+          "takeaway": "Most everyday things roughly doubled since 2000, but tech got cheaper.",
+          "quiz": {
+            "prompt": "What actually got cheaper since 2000: Sam’s TV, gas, or eggs?",
+            "choices": [
+              "Sam’s TV",
+              "Gas",
+              "Eggs"
+            ],
+            "answer": "Sam’s TV! Quality-adjusted TV prices fell roughly 98% since 2000 — screens got bigger, sharper, and far cheaper.",
+            "note": "Meanwhile bread, eggs, gas, rent, and college all doubled or more over the same stretch."
+          }
         },
         {
           "file": "assets/pulse/inflation/p03.webp",
@@ -2571,7 +2694,17 @@
           "w": 1600,
           "h": 3264,
           "kw": "ila's dish catching moving satellite never sits still next now leaving switches one satellites move left right shown post clarity hands off parked laps earth every minutes guess first long sky answer upside handoff beam old slips away open trees roof edge block needs clear view data lands card sources apnic labs pass times starlink space safety height support obstructions orbit time arithmetic ila made",
-          "takeaway": "Each satellite laps Earth about every 94 minutes and crosses Ila's sky in a few minutes, so her dish keeps handing off; trees or roofs can block the beam."
+          "takeaway": "Each satellite laps Earth about every 94 minutes and crosses Ila's sky in a few minutes, so her dish keeps handing off; trees or roofs can block the beam.",
+          "quiz": {
+            "prompt": "How long is one Starlink satellite overhead in Ila’s sky?",
+            "choices": [
+              "A few minutes",
+              "About an hour",
+              "All day"
+            ],
+            "answer": "Only a few minutes! Each low-orbit satellite zips across Ila’s sky at ~17,000 mph, so her dish smoothly hands off to the next one before it slips away.",
+            "note": "Because the satellite moves so fast, the dish needs a clear view of open sky."
+          }
         },
         {
           "file": "assets/pulse/how-starlink-works/p05.webp",
@@ -2736,7 +2869,17 @@
           "w": 1600,
           "h": 2352,
           "kw": "problem rockets cost much start raw materials price tag million falcon launch propellant fuel plus oxygen musk's test priced metals carbon fiber inside share answer flip phone building rocket thrown away wow next flew source spacex capabilities services musk cnbc transcript elon interview wired's chris anderson arithmetic card",
-          "takeaway": "A Falcon 9 launch lists at $74 million and propellant (fuel plus oxygen) is under 1% of that; Musk found the raw materials were about 2% of a rocket's price."
+          "takeaway": "A Falcon 9 launch lists at $74 million and propellant (fuel plus oxygen) is under 1% of that; Musk found the raw materials were about 2% of a rocket's price.",
+          "quiz": {
+            "prompt": "Elon Musk priced the raw metals and carbon fiber inside a Falcon 9 rocket. What share of the launch price were they?",
+            "choices": [
+              "2%",
+              "20%",
+              "50%"
+            ],
+            "answer": "About 2%. Almost all the cost comes from manufacturing the rocket — and traditional rockets throw the whole vehicle away after one flight.",
+            "note": "That raw-materials gap is why SpaceX bet everything on landing and reusing boosters."
+          }
         },
         {
           "file": "assets/pulse/spacex-rockets/p03.webp",
@@ -2937,7 +3080,17 @@
           "w": 1600,
           "h": 2636,
           "kw": "sheet problem guess first snail machine faster garden tbm tunnel boring tie answer flip phone times says company standard digs one mile weeks slow stops every feet build lining muck dug-out dirt rides back wren made timed porch won i'm leaving report next inside source faq archived comparison company's wren's race card",
-          "takeaway": "A garden snail is about 14 times faster than a standard TBM (tunnel boring machine), says the Boring Company: a TBM digs one mile in 8 to 12 weeks because it stops to build lining."
+          "takeaway": "A garden snail is about 14 times faster than a standard TBM (tunnel boring machine), says the Boring Company: a TBM digs one mile in 8 to 12 weeks because it stops to build lining.",
+          "quiz": {
+            "prompt": "Which moves faster: a garden snail or a standard tunnel boring machine (TBM)?",
+            "choices": [
+              "Garden snail",
+              "Tunnel boring machine",
+              "About a tie"
+            ],
+            "answer": "The garden snail — by roughly 14 times, by the Boring Company’s own comparison. A standard TBM digs one mile in 8 to 12 weeks.",
+            "note": "A TBM has to stop every few feet to install concrete tunnel lining and haul all the excavated dirt back out."
+          }
         },
         {
           "file": "assets/pulse/boring-company/p04.webp",
@@ -3165,7 +3318,17 @@
           "w": 1600,
           "h": 2374,
           "kw": "plate works guess first fast thought cursor speed neuralink's grid test bps bits second bit one choice engineers mouse score best implant answer flip phone record count session it's scored correct clicks earn wrong cancel divide time next beyond source neuralink prime update pretraining oct bar participant card",
-          "takeaway": "On Neuralink's grid test, scored in BPS (bits per second), the first session hit 4.6, engineers with a mouse score about 10, and the 2026 record is 11.32 by Neuralink's count."
+          "takeaway": "On Neuralink's grid test, scored in BPS (bits per second), the first session hit 4.6, engineers with a mouse score about 10, and the 2026 record is 11.32 by Neuralink's count.",
+          "quiz": {
+            "prompt": "Engineers using a mouse score about 10 BPS on Neuralink’s grid test. What was the top score with a brain implant?",
+            "choices": [
+              "About 2 BPS",
+              "About 6 BPS",
+              "About 11 BPS"
+            ],
+            "answer": "About 11 BPS — a record 11.32 bits per second (2026), by Neuralink’s count.",
+            "note": "The first participant started at 4.6 BPS in 2024; training and decoder updates pushed peak speed past a typical mouse."
+          }
         },
         {
           "file": "assets/pulse/how-neuralink-works/p07.webp",
@@ -3357,7 +3520,17 @@
           "w": 1600,
           "h": 2456,
           "kw": "mile works guess first energy remy's miles two ways ev uses kwh gas car mpg gallon burns answer flip phone gallons leaves heat electric wall fuel turns motion next evs efficient made one people wanted source environmental protection agency epa economy range testing automotive trends report feb doe fact week regen arithmetic card",
-          "takeaway": "A gas car at 27.2 mpg (miles per gallon) burns about 495 kWh of fuel for Remy's trip vs 96 kWh for the EV (our arithmetic): EVs are 87 to 91% efficient, gas cars about 30%."
+          "takeaway": "A gas car at 27.2 mpg (miles per gallon) burns about 495 kWh of fuel for Remy's trip vs 96 kWh for the EV (our arithmetic): EVs are 87 to 91% efficient, gas cars about 30%.",
+          "quiz": {
+            "prompt": "Remy’s EV uses 96 kWh to go 400 miles. How much energy does a 27.2 mpg gas car burn for the same trip?",
+            "choices": [
+              "About 100 kWh",
+              "About 250 kWh",
+              "About 500 kWh"
+            ],
+            "answer": "About 500 kWh (roughly 495 kWh — 14.7 gallons at 33.7 kWh per gallon). Most of a gas car’s energy leaves as waste heat.",
+            "note": "An EV turns 87% to 91% of its wall energy into motion (with regenerative braking), versus about 30% for a gas car."
+          }
         },
         {
           "file": "assets/pulse/how-electric-cars-work/p06.webp",
@@ -3567,7 +3740,17 @@
           "w": 1600,
           "h": 2162,
           "kw": "step hard parts guess first chess laundry harder robot beating world champion folding mo's t-shirt answer flip phone computer beat skills feel easy us took millions years evolve moravec's paradox hans moravec thinking tests computers toddler's seeing moving cloth changes shape every time two folds start read next ai artificial intelligence brains built stuff source ibm deep blue wikipedia card",
-          "takeaway": "Moravec's paradox: a computer beat the chess champion in 1997, but folding a T-shirt is still hard because seeing and moving took millions of years to evolve."
+          "takeaway": "Moravec's paradox: a computer beat the chess champion in 1997, but folding a T-shirt is still hard because seeing and moving took millions of years to evolve.",
+          "quiz": {
+            "prompt": "Which is harder for a robot: beating the world chess champion, or folding Mo’s T-shirt?",
+            "choices": [
+              "Chess",
+              "Laundry",
+              "About the same"
+            ],
+            "answer": "Laundry! A computer beat the world chess champion in 1997, yet folding floppy cloth is still hard for robots today.",
+            "note": "Moravec’s paradox: abstract thinking tests are easy for computers, while toddler-level seeing and moving took millions of years to evolve."
+          }
         },
         {
           "file": "assets/pulse/how-humanoid-robots-work/p07.webp",
@@ -3732,7 +3915,7 @@
           "w": 1600,
           "h": 2894,
           "kw": "card problem data centres hum night sun nuclear gas wind solar share full output kind really made us firm power count hour even still dark ai campuses want waiting line new plants waited years grid connection next reactor runs nonstop source eia electric monthly tables 6.07.a 6.07.b capacity factors lawrence berkeley national laboratory lbnl queued 61-month median art generic sketch",
-          "takeaway": "AI data centers need firm power every hour: in 2025, US nuclear plants generated about 91% of the electricity they could make at full power all year (capacity factor), vs. gas 59%, wind 34% and solar 24% (US EIA), while new plants waited ~5 years to connect."
+          "takeaway": "Nuclear plants produced about 91% of their maximum possible yearly output. That makes them useful for data centers that need electricity around the clock."
         },
         {
           "file": "assets/pulse/nuclear-for-ai/p03.webp",
@@ -3804,7 +3987,17 @@
           "w": 1600,
           "h": 2434,
           "kw": "card risks guess first much waste every used fuel rod since 1950s piled us nuclear size city stadium mountain answer flip phone football field yards deep tonnes heavy big sits cooling pools steel-and-concrete casks reactor sites still has permanent underground store next one risk rest source doe fast facts spent nei happens government accountability office gao disposal art generic sketch",
-          "takeaway": "All US used nuclear fuel since the 1950s, about 90,000 tonnes, would cover one football field less than 10 yards deep (DOE); it sits in pools and casks with no permanent store."
+          "takeaway": "All US used nuclear fuel since the 1950s, about 90,000 tonnes, would cover one football field less than 10 yards deep (DOE); it sits in pools and casks with no permanent store.",
+          "quiz": {
+            "prompt": "Piled up together, all US used nuclear fuel since the 1950s would be about the size of…",
+            "choices": [
+              "A city",
+              "A stadium",
+              "A mountain"
+            ],
+            "answer": "One football field stacked less than 10 yards deep! About 90,000 metric tons — very heavy and strictly stored, yet surprisingly compact.",
+            "note": "It currently sits in cooling pools and steel-and-concrete casks at reactor sites; the US still has no permanent underground repository."
+          }
         },
         {
           "file": "assets/pulse/nuclear-for-ai/p11.webp",
@@ -3822,7 +4015,7 @@
           "w": 1600,
           "h": 2860,
           "kw": "card it's heading pip's verdict nuclear powering chatbot road restarts first small reactors big-tech targets timing gap data centres years new take gas fills read big question factory-built get cheap ai finds power elsewhere pip made runs old today maybe ones neutron says warm laptop plant source company cards white house executive order dates plans",
-          "takeaway": "Restarts come from 2027, first small reactors about 2028 to 2030 and big-tech targets by 2035; data centres go up faster than reactors, so gas fills the gap (our read)."
+          "takeaway": "Restarts come from 2027, first small reactors about 2028 to 2030 and big-tech targets by 2035; data centers go up faster than reactors, so gas fills the gap (our read)."
         }
       ],
       "recap": [
@@ -3982,7 +4175,17 @@
           "w": 1600,
           "h": 2870,
           "kw": "building runs hot heat air fans vents liquid pipes chip kitchen word rack fridge-sized shelf computers guess first one ai uses power many normal racks average almost kilowatts uptime nvidia gb200 nvl72 math water every watt becomes move direct-to-chip cooling cool through plate carries outside microsoft claim closed loop says fairwater sites fill homes use year reuse years next put source institute global data center survey hpe supermicro datasheets blog nov card",
-          "takeaway": "An AI rack uses about 132 kW vs almost 9 kW for an average rack, about 15x (our arithmetic), so direct-to-chip liquid cooling carries the heat out; Microsoft says its closed loops reuse one fill for 6+ years."
+          "takeaway": "An AI rack uses about 132 kW vs almost 9 kW for an average rack, about 15x (our arithmetic), so direct-to-chip liquid cooling carries the heat out; Microsoft says its closed loops reuse one fill for 6+ years.",
+          "quiz": {
+            "prompt": "One modern AI server rack uses roughly the electricity of how many normal data-center racks?",
+            "choices": [
+              "About 3",
+              "About 15",
+              "About 50"
+            ],
+            "answer": "About 15 normal racks. An average rack draws nearly 9 kW, while an Nvidia GB200 NVL72 rack draws about 132 kW (132 ÷ 9 ≈ 15).",
+            "note": "That heat density is why modern AI clusters switch from fans to direct-to-chip liquid cooling."
+          }
         },
         {
           "file": "assets/pulse/ai-compute/p08.webp",
@@ -4145,7 +4348,17 @@
           "w": 1600,
           "h": 2400,
           "kw": "money goes fare isn't uber's revenue 193b people paid through uber much answer below upside 52b gross bookings everything customers pay part company gets count 193.5b 52.0b math rest mostly drivers couriers restaurants arlo made next spend source full year results card",
-          "takeaway": "Gross bookings are everything customers pay; revenue is the part the company counts as its own. In 2025 Uber's gross bookings were $193.5B and its revenue was $52.0B (26.9%, our math)."
+          "takeaway": "Gross bookings are everything customers pay; revenue is the part the company counts as its own. In 2025 Uber's gross bookings were $193.5B and its revenue was $52.0B (26.9%, our math).",
+          "quiz": {
+            "prompt": "Of the $193.5 billion people paid through Uber in 2025, how much was Uber’s own revenue?",
+            "choices": [
+              "About $52B (27%)",
+              "About $120B (62%)",
+              "All $193.5B"
+            ],
+            "answer": "About $52 billion (26.9%). Roughly three-quarters went straight to drivers, couriers, and restaurants before Uber counted a dollar of revenue.",
+            "note": "Gross bookings are total customer payments; revenue is the slice the platform keeps to run its business."
+          }
         },
         {
           "file": "assets/pulse/where-the-money-goes/p03.webp",
@@ -4387,7 +4600,18 @@
           "w": 1600,
           "h": 2400,
           "kw": "money talk priced profit guess first long runway months until cash runs monthly burn 3.1b dec 474m month many anthropic have left kept burning pace year years answer turn phone upside math ignoring new funding two later raised 3.5b series next happens hourglass card source 424b4 3.141b post mar ignores",
-          "takeaway": "Runway = cash ÷ monthly burn. Using Dec 31, 2024 cash ($3.12B unrounded) and ~$474M monthly burn, Anthropic had ~6.6 months of runway (our math, ignoring new funding) before raising $3.5B in Mar 2025; its IPO came later in Nov 2026."
+          "takeaway": "Runway = cash ÷ monthly burn. Using Dec 31, 2024 cash ($3.12B unrounded) and ~$474M monthly burn, Anthropic had ~6.6 months of runway (our math, ignoring new funding) before raising $3.5B in Mar 2025; its IPO came later in Nov 2026.",
+          "quiz": {
+            "prompt": "At $3.1B cash and ~$474M monthly burn in 2024, how many months of runway did Anthropic have left without new funding?",
+            "choices": [
+              "3 months",
+              "7 months",
+              "1 year",
+              "2 years"
+            ],
+            "answer": "About 6.6 months ($3.14B ÷ $474M a month, ignoring new funding). Two months later, Anthropic raised $3.5B in Series E.",
+            "note": "Fast-growing AI labs often raise fresh capital long before their hourglass empties."
+          }
         },
         {
           "file": "assets/pulse/priced-before-profit/p06.webp",
@@ -4565,7 +4789,16 @@
           "w": 1600,
           "h": 2400,
           "kw": "money talk price different story twins nothing common guess first almost tag company earned profit last months sales minus costs billion coca-cola market value 419b sells fizzy drinks palantir 415b ai artificial intelligence data software answer turn phone upside 14.6b 3.7b much 51.1b 7.3b bea made must earn right next come nov close source stock analysis global statistics card",
-          "takeaway": "Almost the same price tag ($419B Coca-Cola vs $415B Palantir, Nov 27, 2026), yet Coca-Cola earned about 4× as much profit ($14.6B vs $3.7B)."
+          "takeaway": "Almost the same price tag ($419B Coca-Cola vs $415B Palantir, Nov 27, 2026), yet Coca-Cola earned about 4× as much profit ($14.6B vs $3.7B).",
+          "quiz": {
+            "prompt": "Coca-Cola ($419B) and Palantir ($415B) had almost the same market value. Which company earned more profit in the last 12 months?",
+            "choices": [
+              "Coca-Cola",
+              "Palantir"
+            ],
+            "answer": "Coca-Cola — about 4× more profit ($14.6B vs. $3.7B) on 7× more sales ($51.1B vs. $7.3B).",
+            "note": "As of Nov 27, 2026 close. The rest of the book unpacks why investors still gave both companies nearly the same price tag."
+          }
         },
         {
           "file": "assets/pulse/same-price-different-story/p02.webp",
