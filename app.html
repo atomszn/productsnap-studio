@@ -106,6 +106,15 @@
     </script>
       <link rel="stylesheet" href="css/portfolio.css?v=20261207e" />
     <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+    <style>
+      #fc-review{background:#a72161;color:#fff}
+      .roadmap-list li.is-tentative{opacity:1}
+      .timeline-stop .ts-date,#next-list .is-tentative :is(.rm-tag,.rm-note){color:var(--ink);opacity:1}
+      .wire-card:focus-visible{outline:3px solid var(--teal);outline-offset:-4px}
+      #deepdive-dots .dd-dot{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center}
+      .dd-dot:after{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--teal)}
+      .dd-dot.is-active:after{background:var(--teal)}
+    </style>
   </head>
   <body class="page-app">
     <!-- Paper texture background (matches index) -->
@@ -281,7 +290,7 @@
         </div>
 
         <div class="module-grid-wrap">
-          <div class="module-grid" id="module-grid"><!-- populated by js/app.js --></div>
+          <div class="module-grid" id="module-grid" tabindex="0" role="group" aria-label="App modules"><!-- populated by js/app.js --></div>
           <div class="module-dots" id="module-dots" aria-hidden="true"></div>
         </div>
 
@@ -385,7 +394,7 @@
         </div>
 
         <div class="deepdive" aria-label="ProductSnap deep-dive screens">
-          <div class="deepdive-track" id="deepdive-track" role="list">
+          <div class="deepdive-track" id="deepdive-track" tabindex="0" role="list">
             <figure class="deepdive-shot" role="listitem">
               <div class="dd-frame">
                 <img src="assets/screens/08-ProductSnap-StoriesDetails.jpg" alt="Product Stories — detail view of a single story" loading="lazy" decoding="async" width="540" height="1170" />
@@ -414,7 +423,7 @@
               </figcaption>
             </figure>
           </div>
-          <div class="deepdive-dots" id="deepdive-dots" role="tablist" aria-label="Screen indicator">
+          <div class="deepdive-dots" id="deepdive-dots" role="group" aria-label="Choose an app screen">
             <button class="dd-dot is-active" type="button" data-dd-index="0" aria-label="Screen 1"></button>
             <button class="dd-dot" type="button" data-dd-index="1" aria-label="Screen 2"></button>
             <button class="dd-dot" type="button" data-dd-index="2" aria-label="Screen 3"></button>
@@ -456,7 +465,7 @@
           </div>
         </div>
 
-        <div class="builds-strip" id="builds-strip" aria-label="Build iteration history"><!-- populated by JS --></div>
+        <div class="builds-strip" id="builds-strip" tabindex="0" aria-label="Build iteration history"><!-- populated by JS --></div>
 
         <p class="builds-caption pencil-note">
           <span class="caret">↳</span> A few of the visible milestones.
@@ -646,7 +655,7 @@
     <script src="js/touches.js?v=20261207f" defer></script>
     <script src="js/theme.js"></script>
     <script src="js/reveal.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/app.js?v=20261212e"></script>
     <!-- Privacy-friendly analytics (Umami) — cookieless, deferred, no-op until configured. See README. -->
     <script src="js/analytics.js?v=20261208b" defer></script>
   </body>

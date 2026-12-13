@@ -166,7 +166,7 @@
     const dotsRoot = $("#wire-dots");
     if (!root || !wires) return;
     root.innerHTML = wires.map((w, i) => (
-      '<figure class="wire-card" role="listitem" data-wire-index="' + i + '">' +
+      '<figure class="wire-card" role="button" tabindex="0" aria-haspopup="dialog" data-wire-index="' + i + '">' +
         '<img src="' + escapeHTML(w.src) + '" alt="Wireframe: ' + escapeHTML(w.caption) + '" loading="lazy" />' +
         '<figcaption>' + escapeHTML(w.caption) + '</figcaption>' +
       '</figure>'
@@ -183,18 +183,30 @@
     const lbImg = $("#wl-img");
     const lbCap = $("#wl-caption");
 
+    let opener;
+    root.setAttribute("role", "group");
+    root.setAttribute("aria-label", "Wireframes");
+    root.addEventListener("keydown", e => {
+      if (e.target.matches(".wire-card") && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        e.target.click();
+      }
+    });
     function openWire(i) {
       const w = wires[i];
       if (!w) return;
       lbImg.src = w.src;
       lbImg.alt = "Wireframe: " + w.caption;
       lbCap.textContent = w.caption;
+      opener = root.querySelector('[data-wire-index="' + i + '"]');
       lb.hidden = false;
+      lb.querySelector("button").focus();
       document.body.style.overflow = "hidden";
     }
     function closeWire() {
       lb.hidden = true;
-      lbImg.src = "";
+      lbImg.removeAttribute("src");
+      opener?.focus({preventScroll:true});
       document.body.style.overflow = "";
     }
 
@@ -210,7 +222,8 @@
       });
     }
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !lb.hidden) closeWire();
+      if (lb && !lb.hidden && e.key === "Tab") { e.preventDefault(); lb.querySelector("button").focus(); }
+      if (lb && e.key === "Escape" && !lb.hidden) closeWire();
     });
   }
 
@@ -225,11 +238,12 @@
 
     // dot click → scroll to item
     dots.forEach((dot) => {
+      dot.setAttribute("aria-pressed", String(dot.classList.contains("is-active")));
       dot.addEventListener("click", () => {
         const i = parseInt(dot.dataset.ddIndex, 10);
         const target = items[i];
         if (!target) return;
-        track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: "smooth" });
+        track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       });
     });
 
@@ -246,7 +260,10 @@
       if (!best) return;
       const idx = items.indexOf(best);
       if (idx < 0) return;
-      dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+      dots.forEach((d, i) => {
+        d.classList.toggle("is-active", i === idx);
+        d.setAttribute("aria-pressed", String(i === idx));
+      });
     }, { root: track, threshold: [0.5, 0.75, 1.0] });
     items.forEach((it) => io.observe(it));
   }
