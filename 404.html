@@ -1,12 +1,10 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <base href="/">
     <meta charset="utf-8" />
     <script>
-      /* works on the custom domain (/) and on a GitHub Pages sub-path (/repo/) */
       (function () {
-        var seg = location.pathname.split("/")[1], base = /github\.io$/.test(location.hostname) && seg ? "/" + seg + "/" : "/";
-        document.write('<base href="' + base + '">');
         try {
           var t = localStorage.getItem("psnap-theme");
           if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -32,6 +30,7 @@
       .nf-go a:first-child{background:var(--teal);border-color:var(--teal);color:#fff}
       .nf-go a:hover{transform:translateY(-1px)}
       @media (max-width:420px){.nf-go{grid-template-columns:1fr}}
+    :root[data-theme="dark"] .nf-go a:first-child{color:#17211e}
     </style>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
   </head>
@@ -46,7 +45,7 @@
         <p>Even the paper plane got lost. Here&rsquo;s the way back:</p>
         <nav class="nf-go" aria-label="Ways back">
           <a href="./">Back to the studio</a>
-          <a href="./#work">See the five products</a>
+          <a href="./about.html">About the studio</a>
           <a href="pulse.html">Open the Pulse shelf</a>
           <a href="projects/ticker-terminal.html">Ticker Terminal</a>
         </nav>

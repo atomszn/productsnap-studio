@@ -3,15 +3,15 @@
   "type": "personal-studio",
   "name": "ProductSnap Studio",
   "url": "https://productsnap.studio",
-  "tagline": "I turn “what if?” into “it’s live.”",
-  "summary": "The creative studio of Jeevan, a product leader and first-principles builder. Five live products: Ticker Terminal, ProductSnap, Pulse, FlickMango and Run It Back. He owns the product calls, architecture, design and QA. AI is the build crew.",
+  "tagline": "I love building things. I usually start with a question.",
+  "summary": "Jeevan builds tools around everyday questions. The five projects are Ticker Terminal, FlickMango, Pulse, Run It Back and ProductSnap.",
   "is_commercial": false,
   "is_financial_advice": false,
   "person": {
     "name": "Jeevan",
     "alternateName": "Jeevan",
-    "role": "Product leader",
-    "bio": "Jeevan is a product leader and first-principles builder. He turns “what if?” into “it’s live.” Day-job track record and career history live on LinkedIn.",
+    "role": "Builder",
+    "bio": "Jeevan loves building things and usually starts with a question.",
     "url": "https://productsnap.studio",
     "sameAs": [
       "https://www.linkedin.com/in/jeevan99"
