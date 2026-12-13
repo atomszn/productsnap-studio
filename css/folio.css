@@ -112,3 +112,5 @@
 }
 :root[data-theme="dark"] .film{--stock:#edb365}
 :root[data-theme="dark"] .math{--stock:#9ed6c5}
+
+#builds{scroll-margin-top:82px}

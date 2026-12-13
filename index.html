@@ -164,7 +164,7 @@
     <link rel="stylesheet" href="css/season.css?v=20261208d" />
     <script src="js/season.js?v=20261208d"></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
-    <link rel="stylesheet" href="css/folio.css?v=20261212e" />
+    <link rel="stylesheet" href="css/folio.css?v=20261212f" />
   </head>
   <body class="page-door">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -305,14 +305,21 @@
             </svg>
           </a>
         </nav>
-        <details class="stories">
+        <details class="stories" id="builds">
           <summary>How I made these</summary>
           <a href="projects/ticker-terminal.html">Ticker Terminal · The signals</a>
           <a href="projects/flickmango.html">FlickMango · Movie night</a>
-          <a href="stories/where-the-money-goes/">Pulse · Try Story Mode</a>
+          <a href="projects/pulse.html">Pulse · Inside a picture book</a>
           <a href="projects/runitback.html">Run It Back · Math at home</a>
           <a href="projects/productsnap.html">ProductSnap · The first card</a>
         </details>
+        <script>
+          function showBuilds() {
+            if (location.hash === '#builds') document.getElementById('builds').open = true;
+          }
+          showBuilds();
+          window.addEventListener('hashchange', showBuilds);
+        </script>
 
         <!-- Frameless Atom Closing: sits naturally on the studio paper (no enclosing box!) -->
         <aside class="door-atom-band" id="contact" data-atom-interactive aria-label="Built by Jeevan, supervised by Atom">
