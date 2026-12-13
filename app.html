@@ -48,11 +48,11 @@
     <meta property="og:site_name" content="ProductSnap Studio" />
     <meta property="og:url" content="https://productsnap.studio/app" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:image" content="https://productsnap.studio/assets/og-default.png" />
+    <meta property="og:image" content="https://productsnap.studio/assets/og-home-v2.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="The ProductSnap app — a mobile learning app for product managers, built solo with AI" />
-    <meta name="twitter:image" content="https://productsnap.studio/assets/og-default.png" />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/og-home-v2.png" />
     <meta name="twitter:title" content="The ProductSnap app — ProductSnap Studio" />
     <meta
       name="twitter:description"
@@ -62,15 +62,13 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="canonical" href="https://productsnap.studio/app" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap"
-    />
+    <link rel="preload" href="assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
 
-    <link rel="stylesheet" href="css/style.css?v=20261207f" />
-    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/style.css?v=20261212a" />
+    <link rel="stylesheet" href="css/app.css?v=20261212a" />
     <script type="application/ld+json">
 {
       "@context": "https://schema.org",
@@ -104,7 +102,7 @@
       ]
 }
     </script>
-      <link rel="stylesheet" href="css/portfolio.css?v=20261207e" />
+      <link rel="stylesheet" href="css/portfolio.css?v=20261212a" />
     <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
     <style>
       #fc-review{background:#a72161;color:#fff}
@@ -117,6 +115,7 @@
     </style>
   </head>
   <body class="page-app">
+    <a class="skip-link" href="#app-page">Skip to content</a>
     <!-- Paper texture background (matches index) -->
     <div class="paper" aria-hidden="true"></div>
     <div class="paper-dots" aria-hidden="true"></div>
@@ -147,7 +146,7 @@
 
       <!-- Desktop nav (>760px) -->
       <nav class="nav-links" aria-label="Studio pages">
-        <a href="index.html#work" class="is-active" aria-current="page">Work</a>
+        <a href="index.html#work" class="is-active">Work</a>
         <a href="sketches.html">Sketches</a>
         <a href="notes.html">Notes</a>
         <a href="about.html">About</a>
@@ -186,7 +185,7 @@
           <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
           <span class="tt-label">Late Night Mode</span>
         </button>
-        <a href="index.html#work" class="is-active" aria-current="page">Work</a>
+        <a href="index.html#work" class="is-active">Work</a>
         <a href="sketches.html">Sketches</a>
         <a href="notes.html">Notes</a>
         <a href="about.html">About</a>
@@ -483,14 +482,6 @@
             repeated until the AI got it right.
           </p>
 
-          <!--
-            These three prompt cards are paraphrased–yet–close-to-verbatim
-            snippets from real Perplexity Computer conversations Jeevan had
-            while building ProductSnap. They preserve the natural conversational
-            tone (run-on sentences, "I mean" tics, hedges). Pulled from session
-            turns 0133, 0220, 0270. Jeevan to confirm/replace with exact
-            verbatim before publish.
-          -->
           <div class="prompt-cards">
             <article class="prompt-card prompt-yellow">
               <span class="prompt-pin" aria-hidden="true"></span>
@@ -634,7 +625,7 @@
           </svg>
           ProductSnap Studio
         </span>
-        <span class="foot-meta"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+        <span class="foot-meta"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
         <span class="foot-hand">Made by Jeevan</span>
       </div>
     </footer>
@@ -649,11 +640,11 @@
       </div>
     </div>
 
-    <script src="js/nav.js"></script>
-    <script src="js/touches.js?v=20261207f" defer></script>
-    <script src="js/theme.js"></script>
-    <script src="js/reveal.js"></script>
-    <script src="js/app.js?v=20261212e"></script>
+    <script src="js/nav.js?v=20261208b" defer></script>
+    <script src="js/touches.js?v=20261212a" defer></script>
+    <script src="js/theme.js?v=20261208b" defer></script>
+    <script src="js/reveal.js?v=20261207b" defer></script>
+    <script src="js/app.js?v=20261212e" defer></script>
     <!-- Privacy-friendly analytics (Umami) — cookieless, deferred, no-op until configured. See README. -->
     <script src="js/analytics.js?v=20261208b" defer></script>
   </body>

@@ -103,7 +103,7 @@
 .next-build a:active{transform:translateY(1px)}
 
 /* Unified studio footer links on build & companion pages */
-.studio-foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:0}
+.studio-foot-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 16px;margin:0}
 .studio-foot-links a{display:inline-flex;align-items:center;min-height:44px;font:550 .9rem/1.2 var(--body);color:var(--ink-soft);text-decoration:none;border-bottom:2px solid transparent;transition:color .16s ease,border-color .16s ease}
 .studio-foot-links a:hover,.studio-foot-links a:focus-visible{color:var(--ink);border-bottom-color:var(--teal)}
 
@@ -132,10 +132,15 @@ body:has(.lightbox[open]){overflow:hidden}
   .build[data-book="ticker"] .screen img{aspect-ratio:1000/1760}
   .gallery{max-width:390px;margin-inline:auto}
   .lightbox{width:min(97vw,485px)}
+  .next-build:has(a:nth-child(3)){display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+  .next-build:has(a:nth-child(3)) a:nth-child(1){justify-self:start}
+  .next-build:has(a:nth-child(3)) a:nth-child(2){grid-column:1/-1;justify-self:center;order:3}
+  .next-build:has(a:nth-child(3)) a:nth-child(3){justify-self:end;order:2}
 }
 @media(min-width:641px){.screen{padding:10px}.opening{gap:28px}.build .cs-head{max-width:55ch}}
 @media(min-width:940px){
   .opening{grid-template-columns:minmax(0,.88fr) minmax(0,1.52fr);gap:clamp(26px,3.5vw,54px)}
+  .craft-chips{display:grid;grid-template-columns:repeat(2,max-content);gap:8px}
   .build .cs-title{font-size:clamp(2.5rem,4.4vw,3.6rem)}
   .build .cs-head{padding-bottom:16px}
   .build .cs-sub{font-size:1.12rem;line-height:1.52;margin-bottom:20px}

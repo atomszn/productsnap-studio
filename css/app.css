@@ -36,6 +36,11 @@ html,
   transform: rotate(-2deg);
   margin-bottom: 18px;
 }
+:root[data-theme="dark"] .app-icon {
+  background: var(--card);
+  border-color: var(--ink);
+  color: var(--ink);
+}
 
 .app-h1 {
   font-family: var(--body);
@@ -204,16 +209,13 @@ html,
   border-radius: 14px;
   padding: 18px 18px 14px;
   box-shadow: 3px 3px 0 var(--ink);
-  transform: rotate(var(--mc-rot, -0.4deg));
   display: flex;
   flex-direction: column;
   gap: 10px;
   transition: transform 0.18s ease;
 }
-.module-card:nth-child(even) { --mc-rot: 0.5deg; }
-.module-card:nth-child(3n) { --mc-rot: -0.7deg; }
 .module-card:hover {
-  transform: rotate(var(--mc-rot, -0.4deg)) translateY(-2px);
+  transform: translateY(-2px);
 }
 .mc-head {
   display: flex;
@@ -499,15 +501,12 @@ html,
   border-radius: 16px;
   padding: 12px;
   box-shadow: 3px 3px 0 var(--ink), 0 16px 30px -22px rgba(40,30,10,0.35);
-  transform: rotate(var(--ddf-rot, -0.6deg));
   display: block;
   /* keep cards a sensible size on the wide desktop grid */
   max-width: 320px;
   margin: 0 auto;
   width: 100%;
 }
-.deepdive-shot:nth-child(2) .dd-frame { --ddf-rot: 0.7deg; }
-.deepdive-shot:nth-child(3) .dd-frame { --ddf-rot: -0.8deg; }
 .dd-frame img {
   display: block;
   width: 100%;
@@ -818,13 +817,11 @@ html,
   border-radius: 14px;
   padding: 12px;
   box-shadow: 3px 3px 0 var(--ink);
-  transform: rotate(var(--w-rot, -0.5deg));
   cursor: zoom-in;
   transition: transform 0.18s ease;
 }
-.wire-card:nth-child(even) { --w-rot: 0.7deg; }
 .wire-card:hover {
-  transform: rotate(var(--w-rot, -0.5deg)) scale(1.02);
+  transform: translateY(-2px);
 }
 .wire-card img {
   width: 100%;
@@ -886,11 +883,15 @@ html,
 }
 .wl-close {
   position: absolute;
-  top: -16px; right: -16px;
-  width: 36px; height: 36px;
+  top: 8px; right: 8px;
+  width: 44px; height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
   border: 1.5px solid var(--ink);
-  background: #fff;
+  background: var(--card);
+  color: var(--ink);
   font-size: 22px;
   line-height: 1;
   cursor: pointer;
@@ -1020,7 +1021,7 @@ html,
 }
 .launch-foot {
   font-size: 14.5px;
-  color: var(--ink-faded);
+  color: var(--ink-soft);
 }
 
 /* ============================================================ */
@@ -1030,7 +1031,7 @@ html,
 
 @media (max-width: 720px) {
   /* ---------- universal touch / target rules ---------- */
-  .btn, .fc-btn, .dd-dot, .md-dot, .wd-dot,
+  .btn, .fc-btn, .dd-dot,
   .store-pill, .wl-close {
     min-height: 44px;
   }
@@ -1075,7 +1076,9 @@ html,
     order: 2;
     font-size: 14.5px;
     background: transparent;
+    border: 0;
     box-shadow: none;
+    justify-content: center;
     text-decoration: underline;
     text-underline-offset: 4px;
     padding: 8px 12px;
@@ -1121,9 +1124,9 @@ html,
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
     gap: 14px;
-    padding: 6px 24px 18px;
-    margin: 0 -24px;
-    scroll-padding-left: 24px;
+    padding: 6px var(--pad) 18px;
+    margin: 0 calc(-1 * var(--pad));
+    scroll-padding-left: var(--pad);
     scrollbar-width: none;
   }
   .module-grid::-webkit-scrollbar { display: none; }
@@ -1231,8 +1234,8 @@ html,
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
     gap: 14px;
-    padding: 4px 24px 16px;
-    margin: 0 -24px;
+    padding: 4px var(--pad) 16px;
+    margin: 0 calc(-1 * var(--pad));
     scrollbar-width: none;
   }
   .deepdive-track::-webkit-scrollbar { display: none; }
@@ -1277,8 +1280,8 @@ html,
   .qa-card { transform: none; }
 
   .builds-strip {
-    margin: 28px -24px 0;
-    padding: 14px 24px 16px;
+    margin: 28px calc(-1 * var(--pad)) 0;
+    padding: 14px var(--pad) 16px;
   }
   .build-marker {
     max-width: 260px;
@@ -1292,8 +1295,8 @@ html,
   /* ---------- 6.6 Wireframe gallery — single-screen swipe ---------- */
   .wire-gallery {
     gap: 14px;
-    padding: 8px 24px 18px;
-    margin: 0 -24px;
+    padding: 8px var(--pad) 18px;
+    margin: 0 calc(-1 * var(--pad));
   }
   .wire-card {
     flex: 0 0 calc(100vw - 72px);
@@ -1328,8 +1331,8 @@ html,
 
 /* ---------- desktop-only ornamental cleanups ---------- */
 @media (hover: none) {
-  .module-card:hover { transform: rotate(var(--mc-rot, -0.4deg)); }
-  .wire-card:hover { transform: rotate(var(--w-rot, -0.5deg)); }
+  .module-card:hover { transform: none; }
+  .wire-card:hover { transform: none; }
 }
 
 

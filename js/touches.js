@@ -33,11 +33,12 @@
 
     /* ---------- reading progress (case studies only, tinted to project accent) ---------- */
     var bar = null;
-    var csMain = document.querySelector("main.cs");
-    if (document.querySelector(".cs-sec")) {
+    var csMain = document.querySelector("main.build, main.cs");
+    if (document.querySelector(".build-notes section, .cs-sec")) {
       bar = document.createElement("div"); bar.className = "read-bar"; bar.setAttribute("aria-hidden", "true");
       if (csMain) {
-        var pjColor = getComputedStyle(csMain).getPropertyValue("--pj").trim();
+        var csStyle = getComputedStyle(csMain);
+        var pjColor = csStyle.getPropertyValue("--tone").trim() || csStyle.getPropertyValue("--pj").trim();
         if (pjColor) bar.style.setProperty("--read-c", pjColor);
       }
       document.body.appendChild(bar);

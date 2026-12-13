@@ -374,7 +374,7 @@ html{scroll-padding-top:84px}
   @keyframes totop-fly{0%{transform:none}45%{transform:translate(26px,-40px) rotate(-14deg);opacity:0}55%{transform:translate(-20px,24px);opacity:0}100%{transform:none;opacity:1}}
 }
 @media (prefers-reduced-motion:reduce){.ps-totop{transition:none}}
-@media (max-width:600px){.ps-totop{width:42px;height:42px;right:10px;bottom:max(12px,env(safe-area-inset-bottom))}.ps-totop svg{width:18px;height:18px}.ps-totop-l{font-size:.72rem}.ask-form{padding:5px 5px 5px 10px;gap:6px}.ask-form input{font-size:16px}}
+@media (max-width:600px){.ps-totop{width:44px;height:44px;right:10px;bottom:max(12px,env(safe-area-inset-bottom))}.ps-totop svg{width:18px;height:18px}.ps-totop-l{font-size:.72rem}.ask-form{padding:5px 5px 5px 10px;gap:6px}.ask-form input{font-size:16px}}
 body.reading .ps-totop{display:none}
 /* reading progress on case studies: bound to each project's signature color */
 .read-bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:70;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--read-c,var(--teal)),color-mix(in srgb,var(--read-c,var(--teal-2)) 75%,#fff));pointer-events:none}
@@ -659,8 +659,8 @@ body.page-door main{position:relative;z-index:1}
 /* Clean Topbar safety at 320px and 200% enlarged text */
 .door-topbar .topnav{gap:8px}
 @media (max-width:360px){
-  .door-topbar .brand-word-2{display:none}
-  .door-topbar .brand-word-1{font-size:.95rem}
+  .door-topbar .brand-word-1{font-size:.92rem}
+  .door-topbar .brand-word-2{font-size:1.15rem}
 }
 
 /* Spread Layout: phone-first (~1.2 screens), centered 1080px editorial poster on desktop */

@@ -57,7 +57,7 @@
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
 
-    <link rel="stylesheet" href="css/style.css?v=20261207f" />
+    <link rel="stylesheet" href="css/style.css?v=20261212a" />
     <script type="application/ld+json">
 {
       "@context": "https://schema.org",
@@ -81,10 +81,11 @@
       ]
 }
     </script>
-      <link rel="stylesheet" href="css/portfolio.css?v=20261207e" />
+      <link rel="stylesheet" href="css/portfolio.css?v=20261212a" />
     <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
   </head>
   <body class="page-notes">
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Paper texture background -->
     <div class="paper" aria-hidden="true"></div>
     <div class="paper-dots" aria-hidden="true"></div>
@@ -162,7 +163,7 @@
     </div>
     </header>
 
-    <main class="notes-page">
+    <main class="notes-page" id="main">
       <!-- ===== Intro: short, sets the mood, then gets out of the way ===== -->
       <section class="section notes-intro">
         <div class="notes-intro-inner">
@@ -273,7 +274,7 @@
             <div class="iteration-loop">
               <p class="assumption struck">people will read both sides of the flashcard</p>
               <span class="loop-arrow" aria-hidden="true">↻</span>
-              <p class="assumption-fix">turns out they won't. so: no scrolling, no second side, no filler.</p>
+              <p class="assumption-fix">turns out they won't. so: no scrolling, no fourth box, no filler.</p>
             </div>
 
             <p class="ink-note ink-2">if I have to explain it three times, the design is wrong</p>
@@ -316,6 +317,42 @@
                 <span class="pin-go">read the case study →</span>
               </a>
 
+              <a class="pin-card" href="projects/flickmango.html">
+                <span class="sticky-pin"></span>
+                <h3 class="pin-title">FlickMango</h3>
+                <ul class="pin-scrawl">
+                  <li>5 Indian languages</li>
+                  <li>filtered to your services</li>
+                  <li>country-aware streaming</li>
+                </ul>
+                <span class="pin-aside">(ends the 40-min sofa scroll)</span>
+                <span class="pin-go">read the build story →</span>
+              </a>
+
+              <a class="pin-card" href="pulse.html">
+                <span class="sticky-pin"></span>
+                <h3 class="pin-title">Pulse</h3>
+                <ul class="pin-scrawl">
+                  <li>29 picture books</li>
+                  <li>plain English + analogies</li>
+                  <li>verified primary sources</li>
+                </ul>
+                <span class="pin-aside">(4–11 min reads, zero jargon tax)</span>
+                <span class="pin-go">browse the shelf →</span>
+              </a>
+
+              <a class="pin-card" href="projects/runitback.html">
+                <span class="sticky-pin"></span>
+                <h3 class="pin-title">Run It Back</h3>
+                <ul class="pin-scrawl">
+                  <li>Grade 7 &amp; Math 7 Advanced</li>
+                  <li>40 skills, zero countdown timer</li>
+                  <li>Atom’s soccer field math</li>
+                </ul>
+                <span class="pin-aside">(built for my son, open to any kid)</span>
+                <span class="pin-go">read the build story →</span>
+              </a>
+
               <a class="pin-card" href="app.html">
                 <span class="sticky-pin"></span>
                 <h3 class="pin-title">ProductSnap App</h3>
@@ -326,27 +363,6 @@
                 </ul>
                 <span class="pin-aside">(this one took 9 builds)</span>
                 <span class="pin-go">live on App Store &amp; Google Play →</span>
-              </a>
-
-              <a class="pin-card" href="pulse.html">
-                <span class="sticky-pin"></span>
-                <h3 class="pin-title">Pulse</h3>
-                <ul class="pin-scrawl">
-                  <li>signals → interpretation</li>
-                  <li>→ one product question</li>
-                </ul>
-                <span class="pin-aside">(not financial advice. on purpose.)</span>
-                <span class="pin-go">see the latest read →</span>
-              </a>
-
-              <a class="pin-card" href="sketches.html">
-                <span class="sticky-pin"></span>
-                <h3 class="pin-title">Sketches</h3>
-                <ul class="pin-scrawl">
-                  <li>rough drawings</li>
-                  <li>→ clearer ideas</li>
-                </ul>
-                <span class="pin-go">flip through them →</span>
               </a>
 
               <div class="pin-card pin-card-flat">
@@ -369,7 +385,7 @@
             <ul class="park-list">
               <li class="park-tag" style="--rot:-1.5deg;">fully autonomous Pulse publishing</li>
               <li class="park-tag" style="--rot:1.2deg;">an AI product coach inside the app</li>
-              <li class="park-tag" style="--rot:-0.8deg;">agent-readable portfolios</li>
+              <li class="park-tag" style="--rot:-0.8deg;">voice-guided Pulse listening mode</li>
             </ul>
             <p class="ink-note ink-3">parked, not forgotten.</p>
           </div>
@@ -402,14 +418,14 @@
           </svg>
           ProductSnap Studio
         </span>
-        <span class="foot-meta"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+        <span class="foot-meta"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
         <span class="foot-hand">Made by Jeevan</span>
       </div>
     </footer>
 
-    <script src="js/nav.js" defer></script>
-    <script src="js/touches.js?v=20261207f" defer></script>
-    <script src="js/theme.js" defer></script>
+    <script src="js/nav.js?v=20261208b" defer></script>
+    <script src="js/touches.js?v=20261212a" defer></script>
+    <script src="js/theme.js?v=20261208b" defer></script>
     <script src="js/reveal.js?v=20261207b" defer></script>
     <!-- Privacy-friendly analytics (Umami) — cookieless, deferred, no-op until configured. See README. -->
     <script src="js/analytics.js?v=20261208b" defer></script>

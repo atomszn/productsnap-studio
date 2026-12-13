@@ -55,8 +55,9 @@
 .folio .door-atom-band{grid-area:auto;align-self:start;flex-direction:row;align-items:center;gap:12px}
 .folio .door-atom-img{max-width:clamp(74px,21vw,118px)}
 .folio .door-atom-night{filter:brightness(1.28);mask-image:radial-gradient(ellipse at center,#000 48%,transparent 72%)}
-.door-footer .foot-contact{display:flex;flex-wrap:wrap;gap:0 16px;font-size:0}
-.door-footer .foot-contact a{display:inline-flex;min-height:44px;min-width:44px;align-items:center;font-size:.9rem;color:var(--door-soft)}
+.door-footer .foot-contact{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;font-size:0}
+.door-footer .foot-contact a{display:inline-flex;min-height:44px;padding-inline:2px;align-items:center;font-size:.9rem;color:var(--door-soft);text-decoration:none;border-bottom:2px solid transparent;transition:color .16s ease,border-color .16s ease}
+.door-footer .foot-contact a:hover,.door-footer .foot-contact a:focus-visible{color:var(--door-ink);border-bottom-color:var(--teal)}
 .page-door .nav-li-m,.page-door .nav-toggle{min-width:44px}
 .page-door .nav-li{min-height:44px}
 .page-door .ps-totop{width:44px;height:44px}
@@ -123,7 +124,8 @@
   .piece strong{font-size:min(14cqi,1.45rem)}
 }
 @media(max-width:559px){
-  .door-footer .foot-contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;overflow-wrap:anywhere}
+  .door-footer .foot-inner{flex-direction:column;align-items:center;text-align:center;gap:4px}
+  .door-footer .foot-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;width:100%}
   .folio .door-atom-h{font-size:1rem}
   .door-footer .foot-contact a{font-size:.9rem}
 }
