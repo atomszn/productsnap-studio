@@ -165,8 +165,9 @@
     <link rel="stylesheet" href="css/season.css?v=20261208d" />
     <script src="js/season.js?v=20261208d"></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+    <link rel="stylesheet" href="css/folio.css?v=20261212c" />
   </head>
-  <body class="page-door" data-feature="tt">
+  <body class="page-door">
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="paper" aria-hidden="true"></div>
     <div class="paper-dots" aria-hidden="true"></div>
@@ -242,222 +243,77 @@
     <a id="top"></a>
 
     <main id="main">
-      <!-- Ambient desk light — shifts gently with the selected product -->
-      <div class="door-ambient" aria-hidden="true"></div>
-
-      <section class="door-shell" id="work" aria-labelledby="door-greeting">
-        <!-- Editorial Intro -->
-        <header class="door-intro">
-          <p class="door-hi" id="door-greeting">Hi, I&rsquo;m <b>Jeevan</b>. Come on in.</p>
-          <p class="door-role">Product leader and first-principles builder.</p>
+      <section class="folio" id="work" aria-labelledby="hello">
+        <header class="hello">
+          <h1 id="hello">Hi, I’m <span>Jeevan.<svg aria-hidden="true" viewBox="0 0 170 14"><path d="M3 11Q74 -2 165 6Q125 6 95 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
+          <p>I’m a product leader. Each of these five projects started with a question.</p>
         </header>
-
-        <!-- Centerpiece Spotlight: FIVE bespoke miniature worlds, ONE clickable doorway -->
-        <div class="door-main">
-          <div class="door-stage-wrap">
-            <a class="door-card" id="door-card" data-item="tt" href="https://ticker.productsnap.studio/" target="_blank" rel="noopener noreferrer" aria-label="Ticker Terminal: A clear market posture in five seconds. Open terminal (opens in a new tab)">
-              <div class="door-card-glow" aria-hidden="true"></div>
-              <div class="door-card-in" id="door-card-in">
-                <!-- Bespoke World Stage (fixed height = 0px CLS across all 5 worlds) -->
-                <div class="door-world" id="door-world" aria-hidden="true">
-
-                  <!-- WORLD 01: TICKER TERMINAL — Precision financial chart & deterministic instrument -->
-                  <div class="world-scene world-tt" data-art="tt">
-                    <svg class="tt-chart" viewBox="0 0 360 116" fill="none">
-                      <defs>
-                        <linearGradient id="ttFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#52E8AC" stop-opacity="0.28" />
-                          <stop offset="100%" stop-color="#52E8AC" stop-opacity="0" />
-                        </linearGradient>
-                      </defs>
-                      <!-- Subtle financial grid & threshold reference lines -->
-                      <line x1="10" y1="22" x2="320" y2="22" stroke="#52E8AC" stroke-opacity="0.14" stroke-dasharray="2 5" />
-                      <line x1="10" y1="54" x2="320" y2="54" stroke="#52E8AC" stroke-opacity="0.18" stroke-dasharray="3 4" />
-                      <line x1="10" y1="86" x2="320" y2="86" stroke="#52E8AC" stroke-opacity="0.12" />
-                      <!-- Instrument scale markings -->
-                      <text x="328" y="25" fill="#52E8AC" fill-opacity="0.62" font-family="ui-monospace,monospace" font-size="9">64</text>
-                      <text x="328" y="57" fill="#52E8AC" fill-opacity="0.52" font-family="ui-monospace,monospace" font-size="9">40</text>
-                      <text x="328" y="89" fill="#52E8AC" fill-opacity="0.38" font-family="ui-monospace,monospace" font-size="9">0</text>
-                      <!-- Authentic market trend curve with subtle area fill -->
-                      <path d="M12 78 C36 74, 52 66, 74 68 C96 70, 112 52, 136 48 C158 44, 174 58, 196 50 C220 42, 240 28, 266 31 C286 33, 300 24, 316 20 L316 94 L12 94 Z" fill="url(#ttFill)" />
-                      <path d="M12 78 C36 74, 52 66, 74 68 C96 70, 112 52, 136 48 C158 44, 174 58, 196 50 C220 42, 240 28, 266 31 C286 33, 300 24, 316 20" stroke="#52E8AC" stroke-width="2.4" stroke-linecap="round" />
-                      <circle cx="316" cy="20" r="4" fill="#52E8AC" />
-                      <circle cx="316" cy="20" r="8" fill="#52E8AC" fill-opacity="0.22" />
-                    </svg>
-                    <div class="tt-states">
-                      <span class="tt-pill">Deploy</span>
-                      <span class="tt-pill">Hold</span>
-                      <span class="tt-pill">Cash</span>
-                    </div>
-                  </div>
-
-                  <!-- WORLD 02: FLICKMANGO — Vintage Indian cinema ticket with bespoke mango-cinema emblem -->
-                  <div class="world-scene world-fm" data-art="fm" hidden>
-                    <div class="fm-ticket-frame">
-                      <div class="fm-emblem-row">
-                        <svg class="fm-mango" viewBox="0 0 88 76" fill="none">
-                          <!-- Warm cinema projector beam -->
-                          <path d="M48 30 L86 14 L86 58 L48 44 Z" fill="#48230B" fill-opacity="0.09" />
-                          <!-- Sprocket halo -->
-                          <circle cx="34" cy="40" r="27" stroke="#48230B" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 4" />
-                          <!-- Bespoke mango-cinema silhouette -->
-                          <path d="M35 16 C48 16, 56 27, 54 41 C52 55, 39 64, 27 61 C18 59, 15 50, 19 38 C22 27, 26 16, 35 16 Z" fill="#D97706" stroke="#48230B" stroke-width="2.2" />
-                          <path d="M34 16 C37 9, 43 7, 48 9" stroke="#48230B" stroke-width="2.2" stroke-linecap="round" />
-                          <path d="M38 14 C44 10, 50 13, 47 18 C43 18, 40 16, 38 14 Z" fill="#48230B" />
-                          <!-- Tiny vintage cinema reel holes inside the mango -->
-                          <circle cx="35" cy="37" r="4" fill="#FFC251" stroke="#48230B" stroke-width="1.6" />
-                          <circle cx="29" cy="48" r="2.6" fill="#FFC251" />
-                          <circle cx="42" cy="47" r="2.6" fill="#FFC251" />
-                          <circle cx="36" cy="27" r="2.4" fill="#FFC251" />
-                        </svg>
-                        <div class="fm-copy-stub">
-                          <span class="fm-admit">INDIAN CINEMA &middot; ADMIT ONE</span>
-                          <span class="fm-seat">Row 04 &middot; Seat 12</span>
-                          <span class="fm-langs">Hindi &middot; Telugu &middot; Tamil &middot; Malayalam &middot; Kannada</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- WORLD 03: PULSE — Cozy open picture-book spread with real art, golden bookmark & page curl -->
-                  <div class="world-scene world-pulse" data-art="pulse" hidden>
-                    <div class="pulse-book">
-                      <div class="pulse-pg pulse-pg-l">
-                        <img src="assets/pulse/how-starlink-works/cover.webp?v=20261208c" alt="" width="320" height="240" loading="eager" decoding="async" />
-                      </div>
-                      <div class="pulse-gutter" aria-hidden="true"></div>
-                      <div class="pulse-pg pulse-pg-r">
-                        <span class="pulse-ch">Book 01</span>
-                        <span class="pulse-cap">The cell tower moves to the sky.</span>
-                        <span class="pulse-lines"><i></i><i></i><i></i></span>
-                        <span class="pulse-curl"></span>
-                      </div>
-                      <span class="pulse-ribbon"></span>
-                    </div>
-                  </div>
-
-                  <!-- WORLD 04: RUN IT BACK — Hand-drawn chocolate fraction bar settling into place on graph paper -->
-                  <div class="world-scene world-rib" data-art="rib" hidden>
-                    <svg class="rib-sketch" viewBox="0 0 340 124" fill="none">
-                      <!-- Three hand-drawn shaded chocolate squares -->
-                      <rect x="20" y="34" width="58" height="50" rx="7" fill="#103D38" fill-opacity="0.9" stroke="#103D38" stroke-width="2.2" />
-                      <rect x="28" y="42" width="42" height="34" rx="3" stroke="#A5EAD5" stroke-opacity="0.38" stroke-width="1.4" />
-                      <rect x="86" y="34" width="58" height="50" rx="7" fill="#103D38" fill-opacity="0.9" stroke="#103D38" stroke-width="2.2" />
-                      <rect x="94" y="42" width="42" height="34" rx="3" stroke="#A5EAD5" stroke-opacity="0.38" stroke-width="1.4" />
-                      <rect x="152" y="34" width="58" height="50" rx="7" fill="#103D38" fill-opacity="0.9" stroke="#103D38" stroke-width="2.2" />
-                      <rect x="160" y="42" width="42" height="34" rx="3" stroke="#A5EAD5" stroke-opacity="0.38" stroke-width="1.4" />
-                      <!-- Target outline for the 4th piece -->
-                      <rect x="218" y="34" width="58" height="50" rx="7" stroke="#103D38" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 4" />
-                      <!-- Missing 4th piece settling playfully into place -->
-                      <g class="rib-piece" transform="translate(226 16) rotate(-7)">
-                        <rect x="0" y="0" width="56" height="48" rx="7" fill="#EBFDF7" stroke="#103D38" stroke-width="2.2" />
-                        <text x="28" y="31" text-anchor="middle" fill="#103D38" font-family="Caveat,cursive" font-size="22" font-weight="700">1/4</text>
-                      </g>
-                      <!-- Gentle curved arrow + hand-drawn checkmark -->
-                      <path d="M294 26 C306 34, 306 50, 292 58" stroke="#103D38" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4" />
-                      <path d="M298 80 L306 89 L322 68" stroke="#103D38" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-                      <!-- Handwritten fraction note -->
-                      <text x="22" y="109" fill="#103D38" font-family="Caveat,cursive" font-size="20" font-weight="700">3/4 + 1/4 = one whole</text>
-                    </svg>
-                  </div>
-
-                  <!-- WORLD 05: PRODUCTSNAP — Physical layered stack of judgment cards showing a real PM call -->
-                  <div class="world-scene world-ps" data-art="ps" hidden>
-                    <div class="ps-stack">
-                      <div class="ps-card-back"></div>
-                      <div class="ps-card-front">
-                        <span class="ps-card-k">iOS &amp; Android</span>
-                        <p class="ps-card-q">Signups are up 18%. Retention hasn&rsquo;t moved. <b>What would you investigate first?</b></p>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-
-                <!-- SIGNATURE INTERACTION: One continuous pencil line that physically morphs across all 5 products -->
-                <div class="door-morph-wrap" aria-hidden="true">
-                  <svg class="door-morph-svg" viewBox="0 0 360 22" fill="none" preserveAspectRatio="none">
-                    <path id="door-morph-path" d="M4 17 L40 15 L76 13 L112 14 L148 9 L184 11 L220 7 L256 9 L292 5 L328 6 L356 3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </div>
-
-                <h1 class="door-title" id="door-title">Ticker Terminal</h1>
-                <p class="door-promise" id="door-promise">A clear market posture in five seconds.</p>
-
-                <div class="door-action-row">
-                  <span class="door-cta" id="door-cta">
-                    <span id="door-cta-t">Open terminal</span>
-                    <svg class="door-arr door-arr-ext" id="door-arr-ext" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
-                    <svg class="door-arr door-arr-in" id="door-arr-in" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg>
-                  </span>
-                </div>
-              </div>
-            </a>
-          </div>
-
-          <!-- Single Clean Progress System (outside the card link) -->
-          <div class="door-controls">
-            <div class="door-nav" role="group" aria-label="Browse studio products">
-              <button type="button" class="door-btn" id="door-prev" aria-label="Previous product">
-                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
-              </button>
-              <span class="door-count" id="door-count">1 of 5</span>
-              <button type="button" class="door-btn" id="door-next" aria-label="Next product">
-                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
-              </button>
-            </div>
-            <a class="door-story" id="door-story" href="projects/ticker-terminal.html">
-              <span id="door-story-t">Read the story</span>
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg>
-            </a>
-            <span class="sr-only" id="door-live" aria-live="polite"></span>
-          </div>
-        </div>
-
-        <!-- Editorial Product Index: balanced on every screen (320px to 1440px), 1 tap straight in -->
-        <nav class="door-direct" aria-labelledby="door-direct-k">
-          <p class="door-direct-k" id="door-direct-k">Open directly</p>
-          <ul class="door-direct-list">
-            <li>
-              <a class="door-dl is-current" data-direct="tt" href="https://ticker.productsnap.studio/" target="_blank" rel="noopener noreferrer">
-                <span class="door-dl-dot" style="--dc:#0c745a;--dc-d:#52e8ac" aria-hidden="true"></span>
-                <span class="door-dl-name">Ticker Terminal</span>
-                <svg class="door-dl-arr" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="door-dl" data-direct="fm" href="https://www.flickmango.com/" target="_blank" rel="noopener noreferrer">
-                <span class="door-dl-dot" style="--dc:#c9771a;--dc-d:#ffc251" aria-hidden="true"></span>
-                <span class="door-dl-name">FlickMango</span>
-                <svg class="door-dl-arr" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="door-dl" data-direct="pulse" href="pulse.html">
-                <span class="door-dl-dot" style="--dc:#34316b;--dc-d:#9db3ea" aria-hidden="true"></span>
-                <span class="door-dl-name">Pulse</span>
-                <svg class="door-dl-arr" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg>
-              </a>
-            </li>
-            <li>
-              <a class="door-dl" data-direct="rib" href="https://runitback.me/" target="_blank" rel="noopener noreferrer">
-                <span class="door-dl-dot" style="--dc:#15605a;--dc-d:#a5ead5" aria-hidden="true"></span>
-                <span class="door-dl-name">Run It Back</span>
-                <svg class="door-dl-arr" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a class="door-dl" data-direct="ps" href="app.html">
-                <span class="door-dl-dot" style="--dc:#6231bb;--dc-d:#c0a6ff" aria-hidden="true"></span>
-                <span class="door-dl-name">ProductSnap</span>
-                <svg class="door-dl-arr" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg>
-              </a>
-            </li>
-          </ul>
+        <nav class="collection" aria-label="Five products">
+          <a class="piece markets" href="https://ticker.productsnap.studio/" target="_blank" rel="noopener noreferrer" data-direct="tt">
+            <span><strong>Ticker Terminal</strong>What’s the market saying?</span>
+            <svg class="drawing" aria-hidden="true" viewBox="0 0 112 90">
+              <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#42ffc0" stop-opacity=".5"/><stop offset="1" stop-color="#42ffc0" stop-opacity="0"/></linearGradient></defs>
+              <path fill="url(#wash)" d="M2 65 19 59 27 45 40 51 53 35 65 41 81 22 94 27 105 16V80H2Z"/>
+              <path class="inkline" d="M2 65 19 59 27 45 40 51 53 35 65 41 81 22 94 27 105 16"/>
+              <circle cx="105" cy="16" r="7" fill="currentColor" opacity=".22"/><circle cx="105" cy="16" r="3.5" fill="currentColor"/>
+            </svg>
+            <span class="sr-only">Opens in a new tab</span>
+          </a>
+          <a class="piece film" href="https://www.flickmango.com/" target="_blank" rel="noopener noreferrer" data-direct="fm">
+            <span><strong>FlickMango</strong>Where can I stream Indian films?</span>
+            <svg class="drawing" aria-hidden="true" viewBox="0 0 112 90">
+              <g transform="rotate(12 56 45)" stroke="currentColor" stroke-width="2">
+                <path fill="#ffe4a4" d="M49 17Q81 12 84 42Q85 69 58 75Q25 82 23 60Q21 47 34 36Z"/>
+                <path class="inkline" d="M49 17Q53 9 66 8M52 14Q39 2 26 12Q37 23 52 14Z"/>
+                <g fill="#a33909" stroke="none"><circle cx="50" cy="35" r="6"/><circle cx="68" cy="44" r="6"/><circle cx="57" cy="61" r="6"/><circle cx="39" cy="54" r="6"/></g>
+                <path class="inkline" d="M53 46h1M58 75Q72 71 88 77T108 72"/>
+              </g>
+            </svg>
+            <span class="sr-only">Opens in a new tab</span>
+          </a>
+          <a class="piece books" href="pulse.html" data-direct="pulse">
+            <span><strong>Pulse</strong>How do tech and money work?<small>29 picture books</small></span>
+            <svg class="drawing" viewBox="0 0 112 90" aria-hidden="true">
+              <path fill="#d5aa63" d="M2 20H110V77Q80 70 56 80Q30 70 2 77Z"/>
+              <path fill="#fff8e6" d="M4 15Q34 9 56 20Q80 9 108 15V72Q83 66 56 76Q25 66 4 72Z"/>
+              <image href="assets/pulse/how-starlink-works/cover.webp?v=20261211c" x="7" y="21" width="46" height="43" preserveAspectRatio="xMidYMid meet"/>
+              <path stroke="#b7a487" d="M56 20V75M65 35H98M65 42H94M65 49H99M65 56H86"/>
+              <path fill="#b6441b" d="M86 12H96V30L91 25L86 30Z"/>
+              <path class="inkline" d="M4 72Q25 66 56 76Q83 66 108 72"/>
+            </svg>
+          </a>
+          <a class="piece math" href="https://runitback.me/" target="_blank" rel="noopener noreferrer" data-direct="rib">
+            <span><strong>Run It Back</strong>Can my son practice Grade&nbsp;7 math without a timer?</span>
+            <svg class="drawing" viewBox="0 0 112 90" aria-hidden="true">
+              <g stroke="currentColor" stroke-width="2" fill="#25685e">
+                <rect x="8" y="11" width="31" height="31" rx="4"/><rect x="8" y="46" width="31" height="31" rx="4"/><rect x="43" y="46" width="31" height="31" rx="4"/>
+                <rect x="43" y="11" width="31" height="31" rx="4" stroke-dasharray="4 4" fill="none"/>
+                <g class="quarter"><rect x="43" y="11" width="31" height="31" rx="4" fill="#fffbea"/><text x="58" y="33" text-anchor="middle" stroke="none" fill="currentColor" font-size="20">¼</text></g>
+              </g>
+              <path class="inkline" d="M82 65l6 7 18-23"/>
+            </svg>
+            <span class="sr-only">Opens in a new tab</span>
+          </a>
+          <a class="piece gym" href="app.html" data-direct="ps">
+            <span><strong>ProductSnap</strong>Which feature should I build first?<small>Daily practice · iOS &amp; Android</small></span>
+            <svg class="drawing" viewBox="0 0 112 90" aria-hidden="true">
+              <rect x="36" y="13" width="54" height="69" rx="7" transform="rotate(16 63 48)" fill="#b59dfc"/>
+              <rect x="27" y="10" width="54" height="69" rx="7" fill="#ded3ff"/>
+              <g class="flash" transform="rotate(-12 48 43)">
+                <rect x="19" y="7" width="54" height="69" rx="7" fill="#fffaf2"/>
+                <path class="inkline" stroke="#6431c4" d="M46 63V47Q46 39 34 34V22M28 28L34 21L40 28M46 48Q47 38 58 34V22M52 28L58 21L64 28"/>
+              </g>
+            </svg>
+          </a>
         </nav>
+        <details class="stories">
+          <summary>Behind the builds</summary>
+          <a href="projects/ticker-terminal.html">Ticker Terminal · The signals</a>
+          <a href="projects/flickmango.html">FlickMango · Movie night</a>
+          <a href="stories/where-the-money-goes/">Pulse · Try Story Mode</a>
+          <a href="projects/runitback.html">Run It Back · Math at home</a>
+          <a href="projects/productsnap.html">ProductSnap · The first card</a>
+        </details>
 
         <!-- Frameless Atom Closing: sits naturally on the studio paper (no enclosing box!) -->
         <aside class="door-atom-band" id="contact" data-atom-interactive aria-label="Built by Jeevan, supervised by Atom">
@@ -495,11 +351,11 @@
           ProductSnap Studio &middot; Jeevan
         </span>
         <p class="foot-contact">
-          <a href="sketches.html">Sketches</a> &middot;
-          <a href="notes.html">Notes</a> &middot;
-          <a href="about.html">About</a> &middot;
-          <a href="privacy.html">Privacy</a> &middot;
-          <a href="contact.html">Contact</a> &middot;
+          <a href="sketches.html">Sketches</a>
+          <a href="notes.html">Notes</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="contact.html">Contact</a>
           <a class="foot-li" href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </p>
       </div>
@@ -508,7 +364,6 @@
     <script src="js/nav.js" defer></script>
     <script src="js/touches.js?v=20261207f" defer></script>
     <script src="js/theme.js" defer></script>
-    <script src="js/main.js?v=20261211b" defer></script>
     <script src="js/analytics.js?v=20261208b" defer></script>
   </body>
 </html>
