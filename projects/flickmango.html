@@ -95,10 +95,12 @@
     <link rel="stylesheet" href="../assets/fonts/fonts.css" />
 
     <link rel="stylesheet" href="../css/style.css?v=20261207f" />
-    
+
       <link rel="stylesheet" href="../css/projects.css?v=20261207b" />
       <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
     <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+  <link rel="stylesheet" href="../css/builds.css?v=20261212g" />
+    <noscript><style>.gallery .switches{display:none}.gallery .screen+.screen{margin-top:14px}</style></noscript>
   </head>
   <body class="page-case">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -175,39 +177,58 @@
       </nav>
     </div>
     </header>
-    <main id="main" class="cs" style="--pj:#c9771a">
-      <p class="cs-back"><a href="../index.html#work">← Back to the studio</a></p>
-      <header class="cs-head">
-        <span class="kicker">case study</span>
-        <h1 class="cs-title">FlickMango</h1>
-        <p class="cs-sub">Less searching. More watching.</p>
-      </header>
-      <figure class="cs-shot"><picture><source media="(max-width: 640px)" srcset="../assets/projects/flickmango-phone.webp" /><img src="../assets/projects/flickmango-desktop.webp" alt="Screenshot of FlickMango" width="1200" height="750" decoding="async" /></picture></figure>
-      <dl class="cs-facts"><div class="cs-fact"><dt>Find</dt><dd>Search by movie or actor, then filter by the services you choose.</dd></div><div class="cs-fact"><dt>Languages</dt><dd>Hindi, Telugu, Tamil, Malayalam and Kannada.</dd></div><div class="cs-fact"><dt>Availability</dt><dd>From JustWatch and Movie of the Night, credited on the site.</dd></div></dl>
-      <section class="cs-sec"><h2><span class="cs-n">01</span> The problem</h2><ul><li>Indian films are scattered across many streaming services, and the answer to “where can I watch this?” changes with your country.</li><li>A short list feels great if it&rsquo;s right. One wrong answer and movie night is ruined.</li></ul></section>
-      <section class="cs-sec"><h2><span class="cs-n">02</span> What I built</h2><ul><li>A free site that lists Indian films by language, region and the services you already have, with no login wall.</li><li>Quick views for This week, Last 30 days and All films, plus search by movie or actor.</li><li>Each film shows its original language, so you know what you’re actually getting.</li></ul></section>
-      <section class="cs-sec"><h2><span class="cs-n">03</span> Key decisions</h2><ul><li>Lead with language + region + “my services”, the job the big guides don’t center.</li><li>Accuracy before size: verify a trusted set of recent hits before chasing a full archive.</li><li>Label the original language on every film.</li><li>Credit the availability sources openly in the footer.</li></ul></section>
-      <section class="cs-sec cs-cuts" aria-labelledby="fm-cuts-h">
-        <h2 id="fm-cuts-h"><span class="cs-n">04</span> What I said no to</h2>
-        <ul class="cut-list">
-          <li class="cut-item">
-            <span class="cut-what"><span>A login wall, profiles &amp; &ldquo;create an account to save&rdquo;</span><svg class="cut-stroke" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 65 4, 150 13, 238 7"/></svg></span>
-            <p class="cut-why">Movie night dies at a signup screen. Pick your language and services and get straight to press play.</p>
-          </li>
-          <li class="cut-item">
-            <span class="cut-what"><span>Chasing 50,000 unverified catalog titles</span><svg class="cut-stroke" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 65 4, 150 13, 238 7"/></svg></span>
-            <p class="cut-why">One wrong streaming link ruins the night and breaks trust. A smaller, honest list beats a massive stale one.</p>
-          </li>
-          <li class="cut-item">
-            <span class="cut-what"><span>Social feeds, star ratings &amp; comment threads</span><svg class="cut-stroke" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 65 4, 150 13, 238 7"/></svg></span>
-            <p class="cut-why">People already know the movie they want to watch &mdash; they just need to know which app has it tonight.</p>
-          </li>
-        </ul>
-      </section>
-      <section class="cs-sec"><h2><span class="cs-n">05</span> What I'd change next</h2><ul><li>Make availability more reliable and fresher, with deep links.</li><li>Better search ranking and clearer handling of films that share a title across languages.</li><li>Original vs. dubbed filters and a Friday “new releases” view.</li></ul></section>
-      <section class="cs-sec cs-north"><h2><span class="cs-n">06</span> How I measure it</h2><div class="pw-ns pw-ns-lg"><p class="pw-ns-k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 17l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z"/></svg>North Star <span>if this goes up, I&rsquo;m happy</span></p><p class="pw-ns-m">Searches that end in &ldquo;press play&rdquo;</p><p class="pw-ns-why">From &ldquo;where can I watch this?&rdquo; to popcorn, fast.</p><p class="pw-ns-s">Also peeking at: answers that were right the first time</p></div></section>
-      <p class="cs-links"><a class="btn btn-ghost" href="https://www.flickmango.com/" target="_blank" rel="noopener">Visit flickmango.com</a></p>
+    <main id="main" class="cs build" data-book="flickmango">
+      <p class="cs-back"><a href="../index.html#builds">← How I made these</a></p>
+      <div class="opening">
+        <header class="cs-head">
+          <span class="kicker">Movie night</span>
+          <h1 class="cs-title">FlickMango</h1>
+          <p class="cs-sub">We’d agree on a movie, then spend half the evening looking for it. I wanted one place to check where it was streaming.</p>
+          <a class="build-link" href="https://www.flickmango.com/" target="_blank" rel="noopener noreferrer">Find a film<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6" transform="rotate(-45 10 10)"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        </header>
+        <figure class="gallery" aria-label="FlickMango screenshots">
+          <div class="switches" role="group" aria-label="Preview screens">
+            <button type="button" aria-pressed="true">Movie shelf</button>
+            <button type="button" aria-pressed="false">Services</button>
+            <button type="button" class="expand" aria-label="Enlarge screenshot" title="Enlarge screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+          </div>
+          <a class="screen" data-note="The December 2026 US shelf pairs each film with its language and streaming service." href="../assets/projects/hqfmwide-dec26.webp" aria-label="Enlarge Movie shelf screenshot">
+            <picture>
+              <source media="(max-width:640px)" srcset="../assets/projects/hqfm-dec26.webp" width="1170" height="2532">
+              <img src="../assets/projects/hqfmwide-dec26.webp" width="2560" height="1600" alt="FlickMango’s US holiday shelf with language filters, posters and Watch buttons" fetchpriority="high">
+            </picture>
+          </a>
+          <a class="screen" data-note="Choose the services you have. The country determines which ones belong on this list." href="../assets/projects/servicesfmwide-dec26.webp" aria-label="Enlarge Services screenshot">
+            <picture>
+              <source media="(max-width:640px)" srcset="../assets/projects/servicesfm-dec26.webp" width="1170" height="2532">
+              <img src="../assets/projects/servicesfmwide-dec26.webp" width="2560" height="1600" alt="FlickMango streaming service picker for the United States" loading="lazy">
+            </picture>
+          </a>
+          <figcaption aria-live="polite"><b>Design note　</b><span>The December 2026 US shelf pairs each film with its language and streaming service.</span></figcaption>
+        </figure>
+      </div>
+      <div class="build-notes">
+        <section>
+          <h2><span>Start with the sofa</span>What can we watch here?</h2>
+          <p>A movie can be on one service in one country and a different one somewhere else. That’s why the country sits beside the name. Before you search, you can see whose catalog you’re looking at.</p>
+        </section>
+        <section>
+          <h2><span>One small detail</span>A title can travel</h2>
+          <p>A familiar title can be a remake, a dub or a completely different film. I kept the original language close to the poster. You can browse Hindi, Telugu, Tamil, Malayalam and Kannada, or search for an actor.</p>
+        </section>
+        <section>
+          <h2><span>The last tap</span>Make the ticket useful</h2>
+          <p>I shaped the gold Watch button like a cinema ticket. The important part is just above it, where you can check the service before you tap. No account required.</p>
+          <a class="build-link" href="https://www.flickmango.com/" target="_blank" rel="noopener noreferrer">Check current availability<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6" transform="rotate(-45 10 10)"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        </section>
+      </div>
+      <nav class="next-build" aria-label="More project stories"><a href="../index.html#builds">← All five stories</a><a href="pulse.html">Next · Pulse →</a></nav>
+      <dialog class="lightbox" aria-label="Screenshot">
+        <div><button type="button" class="zoom">Zoom in</button><button type="button" class="close">Close ×</button></div>
+        <div class="viewport" tabindex="0" role="group" aria-label="Scrollable screenshot"><img alt=""></div>
+      </dialog>
     </main>
+    <script defer src="../js/builds.js?v=20261212g"></script>
     <footer class="footer home-footer">
       <div class="foot-inner">
         <span class="foot-brand">
