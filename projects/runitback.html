@@ -3,13 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <script>
-      /* Pre-paint reveal gate. Add `js` always, and `reveal-on` only when we
-         can actually run the scroll reveal (motion allowed + IntersectionObserver).
-         The hidden start-state CSS requires BOTH classes, so if this check fails
-         (or JS is off) content stays visible instead of being permanently hidden. */
       (function () {
-        /* No-flash theme: set data-theme on <html> BEFORE first paint, from
-           the saved choice, else the system color-scheme preference. */
         try {
           var t = localStorage.getItem('psnap-theme');
           if (t !== 'dark' && t !== 'light') {
@@ -19,235 +13,241 @@
           }
           if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
         } catch (e) {}
-        var c = ' js';
-        try {
-          var ok =
-            'IntersectionObserver' in window &&
-            !(window.matchMedia &&
-              window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-          if (ok) c += ' reveal-on';
-        } catch (e) {}
-        document.documentElement.className += c;
+        document.documentElement.className += ' js';
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f6efe1" />
 
-    <title>Run It Back — seventh grade math, one small step at a time · ProductSnap Studio</title>
-    <meta name="description" content="Run It Back is a free grade 7 math site: pictures, plain words, and practice that feels less like a test. No account needed." />
+    <title>Run It Back — seventh grade math, one calm step at a time · ProductSnap Studio</title>
+    <meta name="description" content="How Jeevan built Run It Back for his son: 40 Math 7 &amp; Math 7 Advanced skills, 1,900+ problems, 170 worked examples, interactive labs, and zero countdown timers." />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Run It Back · ProductSnap Studio" />
-    <meta
-      property="og:description"
-      content="Seventh grade math, one small step at a time. Pictures, plain words, and practice that feels less like a test."
-    />
+    <meta property="og:description" content="Grade 7 math without a countdown timer. 40 skills, 1,900+ problems, interactive labs, and one fast black Lab." />
     <meta property="og:site_name" content="ProductSnap Studio" />
     <meta property="og:url" content="https://productsnap.studio/projects/runitback.html" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:image" content="https://productsnap.studio/assets/og-default.png" />
+    <meta property="og:image" content="https://productsnap.studio/assets/og-home-v2.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Run It Back, a product by Jeevan" />
-    <meta name="twitter:image" content="https://productsnap.studio/assets/og-default.png" />
+    <meta property="og:image:alt" content="Run It Back — Grade 7 math practice built by Jeevan" />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/og-home-v2.png" />
     <meta name="twitter:title" content="Run It Back · ProductSnap Studio" />
-    <meta
-      name="twitter:description"
-      content="Seventh grade math, one small step at a time. Free, no account needed."
-    />
+    <meta name="twitter:description" content="Seventh grade math, one calm step at a time. Free, no account needed." />
 
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "@id": "https://productsnap.studio/projects/runitback.html#app",
-  "name": "Run It Back",
-  "applicationCategory": "EducationalApplication",
-  "description": "A free grade 7 math site: pictures, plain words, and practice that feels less like a test. No account needed.",
-  "url": "https://runitback.me",
-  "sameAs": "https://productsnap.studio/projects/runitback.html",
-  "author": {
-    "@type": "Person",
-    "@id": "https://productsnap.studio/#jeevan",
-    "name": "Jeevan",
-    "url": "https://productsnap.studio"
-  },
-  "creator": {
-    "@type": "Person",
-    "@id": "https://productsnap.studio/#jeevan",
-    "name": "Jeevan",
-    "url": "https://productsnap.studio"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://productsnap.studio/projects/runitback.html#app",
+      "name": "Run It Back",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "description": "A free Grade 7 and Grade 7 Advanced math site: 40 skills, 1,900+ problems, 170 worked examples, interactive labs, STAAR-style Form A exam, and zero countdown timers.",
+      "url": "https://runitback.me",
+      "sameAs": "https://productsnap.studio/projects/runitback.html",
+      "author": { "@type": "Person", "@id": "https://productsnap.studio/#jeevan", "name": "Jeevan", "url": "https://productsnap.studio" },
+      "creator": { "@type": "Person", "@id": "https://productsnap.studio/#jeevan", "name": "Jeevan", "url": "https://productsnap.studio" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "ProductSnap Studio", "item": "https://productsnap.studio/" },
+        { "@type": "ListItem", "position": 2, "name": "Run It Back", "item": "https://productsnap.studio/projects/runitback.html" }
+      ]
+    }
+  ]
 }
     </script>
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
     <link rel="canonical" href="https://productsnap.studio/projects/runitback.html" />
 
-    <!-- Fonts: Caveat / Kalam (handwritten), Inter (body), Fraunces (serif accent) -->
     <link rel="preload" href="../assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../assets/fonts/fonts.css" />
 
     <link rel="stylesheet" href="../css/style.css?v=20261207f" />
-
-      <link rel="stylesheet" href="../css/projects.css?v=20261207b" />
-      <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
-  <link rel="stylesheet" href="../css/builds.css?v=20261212g" />
+    <link rel="stylesheet" href="../css/projects.css?v=20261207b" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
+    <link rel="stylesheet" href="../css/builds.css?v=20261212h" />
     <noscript><style>.gallery .switches{display:none}.gallery .screen+.screen{margin-top:14px}</style></noscript>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
   </head>
   <body class="page-case">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="topnav-wrap">
       <div class="topnav">
-      <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="6" y="7" width="22" height="26" rx="2.5" />
-            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
-            <circle cx="6" cy="11" r="1.1" />
-            <circle cx="6" cy="17" r="1.1" />
-            <circle cx="6" cy="23" r="1.1" />
-            <circle cx="6" cy="29" r="1.1" />
-            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
-            <path d="M27 31 h3" stroke-width="2" />
-            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
-          </svg>
-        </span>
-        <span class="brand-word">
-          <span class="brand-word-1">ProductSnap</span>
-          <span class="brand-word-2">Studio</span>
-        </span>
-      </a>
+        <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="7" width="22" height="26" rx="2.5" />
+              <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+              <circle cx="6" cy="11" r="1.1" /><circle cx="6" cy="17" r="1.1" /><circle cx="6" cy="23" r="1.1" /><circle cx="6" cy="29" r="1.1" />
+              <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+              <path d="M27 31 h3" stroke-width="2" />
+              <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+            </svg>
+          </span>
+          <span class="brand-word"><span class="brand-word-1">ProductSnap</span><span class="brand-word-2">Studio</span></span>
+        </a>
 
-      <!-- Desktop nav (>760px) -->
-      <nav class="nav-links" aria-label="Primary">
-        <a href="../index.html#work" class="is-active" aria-current="page">Work</a>
-        <a href="../pulse.html">Pulse</a>
-        <a href="../app.html">App</a>
-        <a href="../sketches.html">Sketches</a>
-        <a href="../notes.html">Notes</a>
-        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
-      </nav>
+        <nav class="nav-links" aria-label="Studio pages">
+          <a href="../index.html#work" class="is-active" aria-current="page">Work</a>
+          <a href="../sketches.html">Sketches</a>
+          <a href="../notes.html">Notes</a>
+          <a href="../about.html">About</a>
+          <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+        </nav>
 
-      <button class="theme-toggle theme-toggle-desktop" type="button"
-              aria-pressed="false" aria-label="Switch to Late Night Mode.">
-        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
-        <span class="tt-label">Late Night Mode</span>
-      </button>
-
-      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-
-      <button class="theme-toggle theme-toggle-compact" type="button"
-              aria-pressed="false" aria-label="Switch to Late Night Mode.">
-        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
-        <span class="tt-label">Late Night Mode</span>
-      </button>
-
-      <!-- Mobile menu button (<=760px) -->
-      <button class="nav-toggle" id="nav-toggle" type="button"
-              aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
-        <span class="nav-toggle-bars" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
-      </button>
-
-      <!-- Mobile nav panel (<=760px) -->
-      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
-        <button class="theme-toggle theme-toggle-panel" type="button"
-              aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <button class="theme-toggle theme-toggle-desktop" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
           <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
           <span class="tt-label">Late Night Mode</span>
         </button>
-        <a href="../index.html#work" class="is-active" aria-current="page">Work</a>
-        <a href="../pulse.html">Pulse</a>
-        <a href="../app.html">App</a>
-        <a href="../sketches.html">Sketches</a>
-        <a href="../notes.html">Notes</a>
-        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
-      </nav>
-    </div>
+
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+
+        <button class="theme-toggle theme-toggle-compact" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+          <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+
+        <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+          <button class="theme-toggle theme-toggle-panel" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+            <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+            <span class="tt-label">Late Night Mode</span>
+          </button>
+          <a href="../index.html#work" class="is-active" aria-current="page">Work</a>
+          <a href="../sketches.html">Sketches</a>
+          <a href="../notes.html">Notes</a>
+          <a href="../about.html">About</a>
+          <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+        </nav>
+      </div>
     </header>
+
     <main id="main" class="cs build" data-book="runitback">
       <p class="cs-back"><a href="../index.html#builds">← How I made these</a></p>
+
       <div class="opening">
         <header class="cs-head">
-          <span class="kicker">Math at home</span>
+          <span class="kicker">04 · Math at home</span>
           <h1 class="cs-title">Run It Back</h1>
-          <p class="cs-sub">After school, three math questions felt doable for my son. For the first one, I gave our Lab, Atom, a shortcut across a soccer field.</p>
-          <a class="build-link" href="https://runitback.me/" target="_blank" rel="noopener noreferrer">Try Run It Back<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6" transform="rotate(-45 10 10)"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          <p class="cs-sub">I built this for my son’s Grade 7 Advanced math—because nothing drains a kid’s curiosity faster than a blinking red countdown clock after school. So we hired a better teammate: our black Lab, Atom, cutting diagonally across a soccer field.</p>
+          <ul class="craft-chips" aria-label="Build highlights">
+            <li>40 Math 7 &amp; Adv skills</li>
+            <li>1,900+ problems</li>
+            <li>170 worked examples</li>
+            <li>Zero timer</li>
+          </ul>
+          <div class="opening-actions">
+            <a class="build-link" href="https://runitback.me/" target="_blank" rel="noopener noreferrer">Try Run It Back<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6" transform="rotate(-45 10 10)"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
         </header>
+
         <figure class="gallery" aria-label="Run It Back screenshots">
           <div class="switches" role="group" aria-label="Preview screens">
             <button type="button" aria-pressed="true">Home</button>
             <button type="button" aria-pressed="false">Beat Atom</button>
             <button type="button" class="expand" aria-label="Enlarge screenshot" title="Enlarge screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
           </div>
-          <a class="screen" data-note="Pick a course, then try a short warm-up, a lesson or a check. Atom has his own challenge." href="../assets/projects/hqribwide-dec26.webp" aria-label="Enlarge Home screenshot">
+          <a class="screen" data-note="Switch cleanly between Math 7 and Math 7 Advanced, launch a 3-question warm-up, or race Atom to the ball." href="../assets/projects/hqribwide-dec26.webp" aria-label="Enlarge Home screenshot">
             <picture>
               <source media="(max-width:640px)" srcset="../assets/projects/hqrib-dec26.webp" width="1170" height="2532">
               <img src="../assets/projects/hqribwide-dec26.webp" width="2560" height="1600" alt="Run It Back with Math 7 Advanced selected and Atom chasing a soccer ball" fetchpriority="high">
             </picture>
           </a>
-          <a class="screen" data-note="The diagram shows two routes. The first question asks about the run along the edges." href="../assets/projects/detailribwide-dec26.webp" aria-label="Enlarge Beat Atom screenshot">
+          <a class="screen" data-note="You sprint along the sidelines; Atom cuts straight across the diagonal. The geometry clicks before a single formula shows up." href="../assets/projects/detailribwide-dec26.webp" aria-label="Enlarge Beat Atom screenshot">
             <picture>
               <source media="(max-width:640px)" srcset="../assets/projects/detailrib-dec26.webp" width="1170" height="2532">
               <img src="../assets/projects/detailribwide-dec26.webp" width="2560" height="1600" alt="Practice diagram showing a 6 m sideline route, an 8 m turn and a diagonal shortcut" loading="lazy">
             </picture>
           </a>
-          <figcaption aria-live="polite"><b>Design note　</b><span>Pick a course, then try a short warm-up, a lesson or a check. Atom has his own challenge.</span></figcaption>
+          <figcaption aria-live="polite"><b>Design note</b><span>Switch cleanly between Math 7 and Math 7 Advanced, launch a 3-question warm-up, or race Atom to the ball.</span></figcaption>
         </figure>
       </div>
+
       <div class="build-notes">
         <section>
-          <h2><span>The first try</span>Why bring a dog to math class?</h2>
-          <p>A ball on the far side of the field gives the lines a purpose. You run along two sides. Atom can cut across. Before reaching for a formula, you have to decide which route the question is asking about.</p>
+          <h2><span>A fast study partner</span>Why bring a Labrador to math class?</h2>
+          <p>Put a soccer ball in the far corner of a field and a right triangle stops feeling like a textbook chore—it becomes a race. Before touching a formula, a student has to decide which path the question is asking about.</p>
+          <dl class="build-facts">
+            <div class="build-fact"><dt>Camp → Trail → Summit</dt><dd>Every skill ramps from warm-up basics to multi-step stories, error-spotting, and transfer puzzles.</dd></div>
+            <div class="build-fact"><dt>Chalkboard walkthroughs</dt><dd>Step through every sign flip, fraction, and sanity check at your own pace—or print full worked keys.</dd></div>
+            <div class="build-fact"><dt>STAAR-style Form A</dt><dd>38 original practice exam questions with coordinate plotting, number-line rays, and question flagging.</dd></div>
+          </dl>
         </section>
+
         <section>
-          <h2><span>A little room</span>Give help when it’s wanted</h2>
-          <p>A hint gives you somewhere to start. Show steps lets you check the reasoning. You can also pause and come back later. There’s no countdown.</p>
+          <h2><span>Friendly without getting soft</span>Real rigor, zero panic</h2>
+          <p>Both Math 7 (23 skills) and Math 7 Advanced (all 40 skills) live side by side with interactive sliders, visual labs, and an answer checker fair enough to accept equivalent fractions, decimals, and units—while nudging common misconceptions with targeted hints.</p>
+          <p>Progress stays local in the browser with zero logins. The only metric I care about is simple: after missing a tough question, does a seventh-grader feel like clicking <em>Run it back</em>?</p>
         </section>
+
         <section>
-          <h2><span>A second try</span>Make returning easy</h2>
-          <p>Math 7 and Math 7 Advanced live side by side. Progress stays in the browser, so you can return on the same device without signing in. The part I care about most is whether my son wants to try again.</p>
-          <a class="build-link" href="https://runitback.me/" target="_blank" rel="noopener noreferrer">Explore the course<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6" transform="rotate(-45 10 10)"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          <h2><span>Zero-pressure rules</span>What I said no to</h2>
+          <ul class="build-cuts-grid">
+            <li class="build-cut">
+              <span class="build-cut-what">Countdown clocks, streak penalties, and red buzzers</span>
+              <p>Speed isn’t understanding. Pause mid-round, grab scratch paper, and take another swing when you’re ready.</p>
+            </li>
+            <li class="build-cut">
+              <span class="build-cut-what">Answer keys that skip the “why”</span>
+              <p>Every example and practice item shows the full arithmetic—never a magical leap straight to the final number.</p>
+            </li>
+            <li class="build-cut">
+              <span class="build-cut-what">Student accounts and login walls</span>
+              <p>Any kid with a laptop or tablet can open the link and start practicing in five seconds flat.</p>
+            </li>
+          </ul>
         </section>
       </div>
-      <nav class="next-build" aria-label="More project stories"><a href="../index.html#builds">← All five stories</a><a href="productsnap.html">Next · ProductSnap →</a></nav>
+
+      <nav class="next-build" aria-label="More project stories">
+        <a href="pulse.html">← Pulse</a>
+        <a href="../index.html#builds">All five stories</a>
+        <a href="productsnap.html">Next · ProductSnap →</a>
+      </nav>
+
       <dialog class="lightbox" aria-label="Screenshot">
         <div><button type="button" class="zoom">Zoom in</button><button type="button" class="close">Close ×</button></div>
         <div class="viewport" tabindex="0" role="group" aria-label="Scrollable screenshot"><img alt=""></div>
       </dialog>
     </main>
-    <script defer src="../js/builds.js?v=20261212g"></script>
+
     <footer class="footer home-footer">
       <div class="foot-inner">
         <span class="foot-brand">
           <svg width="20" height="20" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="6" y="7" width="22" height="26" rx="2.5"/>
-            <circle cx="6" cy="14" r="1"/>
-            <circle cx="6" cy="20" r="1"/>
-            <circle cx="6" cy="26" r="1"/>
+            <circle cx="6" cy="14" r="1"/><circle cx="6" cy="20" r="1"/><circle cx="6" cy="26" r="1"/>
             <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z"/>
           </svg>
           ProductSnap Studio
         </span>
-        <p class="foot-line">Made with AI, evenings, and a healthy amount of stubbornness.</p>
-        <p class="foot-contact">
-          Say hi on
-          <a href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a><span class="foot-paw" aria-hidden="true">🐾</span>
+        <p class="studio-foot-links">
+          <a href="../about.html">About</a>
+          <a href="../privacy.html">Privacy</a>
+          <a href="../contact.html">Contact</a>
+          <a href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </p>
+        <p class="foot-line">Made by Jeevan</p>
       </div>
     </footer>
+
+    <script defer src="../js/builds.js?v=20261212h"></script>
     <script src="../js/nav.js" defer></script>
     <script src="../js/touches.js?v=20261207f" defer></script>
     <script src="../js/theme.js" defer></script>

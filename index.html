@@ -22,7 +22,7 @@
     <title>ProductSnap Studio · Five projects by Jeevan</title>
     <meta
       name="description"
-      content="Five questions led Jeevan to build Ticker Terminal, FlickMango, Pulse (29 picture books), Run It Back, and ProductSnap."
+      content="Jeevan turns everyday friction into tools people enjoy using: Ticker Terminal, FlickMango, Pulse (29 picture books), Run It Back, and ProductSnap."
     />
 
     <!-- Open Graph -->
@@ -30,7 +30,7 @@
     <meta property="og:title" content="Jeevan · ProductSnap Studio" />
     <meta
       property="og:description"
-      content="Five questions, five projects by Jeevan. Explore Ticker Terminal, FlickMango, Pulse, Run It Back, and ProductSnap."
+      content="Five live tools by Jeevan — Ticker Terminal, FlickMango, Pulse, Run It Back, and ProductSnap."
     />
     <meta property="og:site_name" content="ProductSnap Studio" />
     <meta property="og:url" content="https://productsnap.studio/" />
@@ -43,13 +43,14 @@
     <meta name="twitter:title" content="Jeevan · ProductSnap Studio" />
     <meta
       name="twitter:description"
-      content="Five questions, five projects by Jeevan. Explore Ticker Terminal, FlickMango, Pulse, Run It Back, and ProductSnap."
+      content="Five live tools by Jeevan — Ticker Terminal, FlickMango, Pulse, Run It Back, and ProductSnap."
     />
 
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="canonical" href="https://productsnap.studio/" />
     <link rel="alternate" type="application/atom+xml" title="Pulse — Picture-Book Explainers" href="https://productsnap.studio/feed.xml" />
     <link rel="alternate" type="text/markdown" title="LLMs summary" href="https://productsnap.studio/llms.txt" />
+    <link rel="alternate" type="application/json" title="Studio context" href="https://productsnap.studio/context.json" />
 
     <!-- Self-hosted Fonts: Caveat (handwriting), Inter (body), Fraunces (display serif) -->
     <link rel="preload" href="assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -70,7 +71,7 @@
       "givenName": "Jeevan",
       "url": "https://productsnap.studio/",
       "image": "https://productsnap.studio/assets/og-home-v2.png",
-      "description": "Jeevan builds tools for everyday questions about markets, movies, money, math and product decisions.",
+      "description": "Jeevan builds independent tools for everyday questions about markets, movies, money, math, and product judgment.",
       "knowsAbout": [
         "Ticker Terminal",
         "FlickMango",
@@ -164,7 +165,7 @@
     <link rel="stylesheet" href="css/season.css?v=20261208d" />
     <script src="js/season.js?v=20261208d"></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
-    <link rel="stylesheet" href="css/folio.css?v=20261212f" />
+    <link rel="stylesheet" href="css/folio.css?v=20261212h" />
   </head>
   <body class="page-door">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -245,7 +246,7 @@
       <section class="folio" id="work" aria-labelledby="hello">
         <header class="hello">
           <h1 id="hello">Hi, I’m <span>Jeevan.<svg aria-hidden="true" viewBox="0 0 170 14"><path d="M3 11Q74 -2 165 6Q125 6 95 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
-          <p>I love building things.<br> I usually start with a question.</p>
+          <p>I like turning <em>“wait—why is this so hard?”</em> into things people actually enjoy using.</p>
         </header>
         <nav class="collection" aria-label="Five products">
           <a class="piece markets" href="https://ticker.productsnap.studio/" target="_blank" rel="noopener noreferrer" data-direct="tt">
@@ -306,12 +307,34 @@
           </a>
         </nav>
         <details class="stories" id="builds">
-          <summary>How I made these</summary>
-          <a href="projects/ticker-terminal.html">Ticker Terminal · The signals</a>
-          <a href="projects/flickmango.html">FlickMango · Movie night</a>
-          <a href="projects/pulse.html">Pulse · Inside a picture book</a>
-          <a href="projects/runitback.html">Run It Back · Math at home</a>
-          <a href="projects/productsnap.html">ProductSnap · The first card</a>
+          <summary>
+            <span class="stories-head">
+              <span class="stories-title">How I made these</span>
+              <span class="stories-badge">5 build stories</span>
+            </span>
+          </summary>
+          <div class="stories-list">
+            <a class="story-row" style="--st:#0d7a5f;--st-d:#34d399" href="projects/ticker-terminal.html">
+              <span class="story-dot" aria-hidden="true"></span>
+              <span class="story-meta"><b>Ticker Terminal</b><small>17 feeds, 1 honest call, zero hype</small></span>
+            </a>
+            <a class="story-row" style="--st:#b45309;--st-d:#f4ba5d" href="projects/flickmango.html">
+              <span class="story-dot" aria-hidden="true"></span>
+              <span class="story-meta"><b>FlickMango</b><small>Ending the 40-minute Friday sofa scroll</small></span>
+            </a>
+            <a class="story-row" style="--st:#403675;--st-d:#e9ce87" href="projects/pulse.html">
+              <span class="story-dot" aria-hidden="true"></span>
+              <span class="story-meta"><b>Pulse</b><small>29 picture books for curious brains</small></span>
+            </a>
+            <a class="story-row" style="--st:#095c53;--st-d:#bef740" href="projects/runitback.html">
+              <span class="story-dot" aria-hidden="true"></span>
+              <span class="story-meta"><b>Run It Back</b><small>Grade 7 math, no timer, one fast Lab</small></span>
+            </a>
+            <a class="story-row" style="--st:#5b28b8;--st-d:#c4b5fd" href="projects/productsnap.html">
+              <span class="story-dot" aria-hidden="true"></span>
+              <span class="story-meta"><b>ProductSnap</b><small>Daily product reps, shipped solo to both stores</small></span>
+            </a>
+          </div>
         </details>
         <script>
           function showBuilds() {
@@ -357,8 +380,6 @@
           ProductSnap Studio &middot; Jeevan
         </span>
         <p class="foot-contact">
-          <a href="sketches.html">Sketches</a>
-          <a href="notes.html">Notes</a>
           <a href="about.html">About</a>
           <a href="privacy.html">Privacy</a>
           <a href="contact.html">Contact</a>

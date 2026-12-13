@@ -3,13 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <script>
-      /* Pre-paint reveal gate. Add `js` always, and `reveal-on` only when we
-         can actually run the scroll reveal (motion allowed + IntersectionObserver).
-         The hidden start-state CSS requires BOTH classes, so if this check fails
-         (or JS is off) content stays visible instead of being permanently hidden. */
       (function () {
-        /* No-flash theme: set data-theme on <html> BEFORE first paint, from
-           the saved choice, else the system color-scheme preference. */
         try {
           var t = localStorage.getItem('psnap-theme');
           if (t !== 'dark' && t !== 'light') {
@@ -19,240 +13,240 @@
           }
           if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
         } catch (e) {}
-        var c = ' js';
-        try {
-          var ok =
-            'IntersectionObserver' in window &&
-            !(window.matchMedia &&
-              window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-          if (ok) c += ' reveal-on';
-        } catch (e) {}
-        document.documentElement.className += c;
+        document.documentElement.className += ' js';
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f6efe1" />
 
-    <title>ProductSnap — mobile learning for product managers · ProductSnap Studio</title>
-    <meta name="description" content="ProductSnap is a free mobile learning app for product managers — a concept, a story and a short practice set, one rep at a time." />
+    <title>ProductSnap — daily product judgment on iOS &amp; Android · ProductSnap Studio</title>
+    <meta name="description" content="How Jeevan sketched, built, and shipped ProductSnap solo to iOS and Android: one card, one real product story, and one quick Gym rep a day." />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="ProductSnap · ProductSnap Studio" />
-    <meta
-      property="og:description"
-      content="A free mobile app that trains product judgment like a muscle, one card at a time."
-    />
+    <meta property="og:description" content="A free iOS &amp; Android app that trains product judgment like a muscle, one crisp card at a time." />
     <meta property="og:site_name" content="ProductSnap Studio" />
     <meta property="og:url" content="https://productsnap.studio/projects/productsnap.html" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:image" content="https://productsnap.studio/assets/og-default.png" />
+    <meta property="og:image" content="https://productsnap.studio/assets/og-home-v2.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="ProductSnap, a product by Jeevan" />
-    <meta name="twitter:image" content="https://productsnap.studio/assets/og-default.png" />
+    <meta property="og:image:alt" content="ProductSnap — daily product judgment app by Jeevan" />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/og-home-v2.png" />
     <meta name="twitter:title" content="ProductSnap · ProductSnap Studio" />
-    <meta
-      name="twitter:description"
-      content="A free mobile learning app for product managers."
-    />
+    <meta name="twitter:description" content="Sharpen your product judgment, one decision a day. Free on iOS and Android." />
 
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "@id": "https://productsnap.studio/projects/productsnap.html#app",
-  "name": "ProductSnap",
-  "alternateName": "ProductSnap PM",
-  "applicationCategory": "EducationalApplication",
-  "operatingSystem": "iOS, Android",
-  "description": "A free mobile learning app for product managers — a concept, a story and a short practice set, one rep at a time.",
-  "url": "https://productsnap.studio/projects/productsnap.html",
-  "downloadUrl": "https://apps.apple.com/us/app/productsnap-pm/id6767971547",
-  "installUrl": "https://play.google.com/store/apps/details?id=com.productsnap",
-  "author": {
-    "@type": "Person",
-    "@id": "https://productsnap.studio/#jeevan",
-    "name": "Jeevan",
-    "url": "https://productsnap.studio"
-  },
-  "creator": {
-    "@type": "Person",
-    "@id": "https://productsnap.studio/#jeevan",
-    "name": "Jeevan",
-    "url": "https://productsnap.studio"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://productsnap.studio/projects/productsnap.html#app",
+      "name": "ProductSnap",
+      "alternateName": "ProductSnap PM",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "iOS, Android",
+      "description": "A free mobile learning app for product managers — a concept, a story and a short practice set, one rep at a time.",
+      "url": "https://productsnap.studio/projects/productsnap.html",
+      "downloadUrl": "https://apps.apple.com/us/app/productsnap-pm/id6767971547",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.productsnap",
+      "author": { "@type": "Person", "@id": "https://productsnap.studio/#jeevan", "name": "Jeevan", "url": "https://productsnap.studio" },
+      "creator": { "@type": "Person", "@id": "https://productsnap.studio/#jeevan", "name": "Jeevan", "url": "https://productsnap.studio" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "ProductSnap Studio", "item": "https://productsnap.studio/" },
+        { "@type": "ListItem", "position": 2, "name": "ProductSnap", "item": "https://productsnap.studio/projects/productsnap.html" }
+      ]
+    }
+  ]
 }
     </script>
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
     <link rel="canonical" href="https://productsnap.studio/projects/productsnap.html" />
 
-    <!-- Fonts: Caveat / Kalam (handwritten), Inter (body), Fraunces (serif accent) -->
     <link rel="preload" href="../assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../assets/fonts/fonts.css" />
 
     <link rel="stylesheet" href="../css/style.css?v=20261207f" />
-
-      <link rel="stylesheet" href="../css/projects.css?v=20261207b" />
-      <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
+    <link rel="stylesheet" href="../css/projects.css?v=20261207b" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=20261207e" />
+    <link rel="stylesheet" href="../css/builds.css?v=20261212h" />
     <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
-  <link rel="stylesheet" href="../css/builds.css?v=20261212g" />
   </head>
-  <body class="page-case">
+  <body class="page-case" style="--pj:#6c33c9">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="topnav-wrap">
       <div class="topnav">
-      <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="6" y="7" width="22" height="26" rx="2.5" />
-            <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
-            <circle cx="6" cy="11" r="1.1" />
-            <circle cx="6" cy="17" r="1.1" />
-            <circle cx="6" cy="23" r="1.1" />
-            <circle cx="6" cy="29" r="1.1" />
-            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
-            <path d="M27 31 h3" stroke-width="2" />
-            <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
-          </svg>
-        </span>
-        <span class="brand-word">
-          <span class="brand-word-1">ProductSnap</span>
-          <span class="brand-word-2">Studio</span>
-        </span>
-      </a>
+        <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="7" width="22" height="26" rx="2.5" />
+              <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+              <circle cx="6" cy="11" r="1.1" /><circle cx="6" cy="17" r="1.1" /><circle cx="6" cy="23" r="1.1" /><circle cx="6" cy="29" r="1.1" />
+              <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+              <path d="M27 31 h3" stroke-width="2" />
+              <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+            </svg>
+          </span>
+          <span class="brand-word"><span class="brand-word-1">ProductSnap</span><span class="brand-word-2">Studio</span></span>
+        </a>
 
-      <!-- Desktop nav (>760px) -->
-      <nav class="nav-links" aria-label="Primary">
-        <a href="../index.html#work" class="is-active" aria-current="page">Work</a>
-        <a href="../pulse.html">Pulse</a>
-        <a href="../app.html">App</a>
-        <a href="../sketches.html">Sketches</a>
-        <a href="../notes.html">Notes</a>
-        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
-      </nav>
+        <nav class="nav-links" aria-label="Studio pages">
+          <a href="../index.html#work" class="is-active" aria-current="page">Work</a>
+          <a href="../sketches.html">Sketches</a>
+          <a href="../notes.html">Notes</a>
+          <a href="../about.html">About</a>
+          <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+        </nav>
 
-      <button class="theme-toggle theme-toggle-desktop" type="button"
-              aria-pressed="false" aria-label="Switch to Late Night Mode.">
-        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
-        <span class="tt-label">Late Night Mode</span>
-      </button>
-
-      <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-
-      <button class="theme-toggle theme-toggle-compact" type="button"
-              aria-pressed="false" aria-label="Switch to Late Night Mode.">
-        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
-        <span class="tt-label">Late Night Mode</span>
-      </button>
-
-      <!-- Mobile menu button (<=760px) -->
-      <button class="nav-toggle" id="nav-toggle" type="button"
-              aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
-        <span class="nav-toggle-bars" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
-      </button>
-
-      <!-- Mobile nav panel (<=760px) -->
-      <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
-        <button class="theme-toggle theme-toggle-panel" type="button"
-              aria-pressed="false" aria-label="Switch to Late Night Mode.">
+        <button class="theme-toggle theme-toggle-desktop" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
           <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
           <span class="tt-label">Late Night Mode</span>
         </button>
-        <a href="../index.html#work" class="is-active" aria-current="page">Work</a>
-        <a href="../pulse.html">Pulse</a>
-        <a href="../app.html">App</a>
-        <a href="../sketches.html">Sketches</a>
-        <a href="../notes.html">Notes</a>
-        <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
-      </nav>
-    </div>
-    </header>
-    <main id="main" class="cs" style="--pj:#6c33c9">
-      <p class="cs-back"><a href="../index.html#builds">← How I made these</a></p>
-      <header class="cs-head">
-        <span class="kicker">The first card</span>
-        <h1 class="cs-title">ProductSnap</h1>
-        <p class="cs-sub">A mobile learning app for product managers.</p>
-      </header>
-      <div class="cs-phones-stage" aria-label="ProductSnap app screens">
-        <div class="cs-phones" tabindex="0" role="group" aria-label="App screenshots">
-          <figure class="cs-phone">
-            <a class="cs-phone-bezel still" href="../assets/screens/01-ProductSnap-Home-FlashCardAns.jpg" aria-haspopup="dialog"><img src="../assets/screens/01-ProductSnap-Home-FlashCardAns.jpg" alt="ProductSnap flashcard screen showing What, Why it matters, and a Real-World Example." width="540" height="1170" decoding="async" /></a>
-            <figcaption>Daily Flashcard</figcaption>
-          </figure>
-          <figure class="cs-phone">
-            <a class="cs-phone-bezel still" href="../assets/screens/05-ProductSnap-Gym.jpg" aria-haspopup="dialog"><img src="../assets/screens/05-ProductSnap-Gym.jpg" alt="ProductSnap Product Gym screen for short daily PM practice reps." width="540" height="1170" decoding="async" /></a>
-            <figcaption>Product Gym</figcaption>
-          </figure>
-          <figure class="cs-phone">
-            <a class="cs-phone-bezel still" href="../assets/screens/07-ProductSnap-Stories.jpg" aria-haspopup="dialog"><img src="../assets/screens/07-ProductSnap-Stories.jpg" alt="ProductSnap Product Stories screen with real-world product breakdowns." width="540" height="1170" decoding="async" /></a>
-            <figcaption>Product Stories</figcaption>
-          </figure>
-        </div>
-        <p class="cs-phones-hint" aria-hidden="true">Swipe to browse · Tap to enlarge</p>
+
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+
+        <button class="theme-toggle theme-toggle-compact" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+          <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+
+        <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+          <button class="theme-toggle theme-toggle-panel" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+            <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+            <span class="tt-label">Late Night Mode</span>
+          </button>
+          <a href="../index.html#work" class="is-active" aria-current="page">Work</a>
+          <a href="../sketches.html">Sketches</a>
+          <a href="../notes.html">Notes</a>
+          <a href="../about.html">About</a>
+          <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+        </nav>
       </div>
-      <dl class="cs-facts"><div class="cs-fact"><dt>Status</dt><dd>Live on the App Store and Google Play. Free, no paywall.</dd></div><div class="cs-fact"><dt>Built</dt><dd>Solo, over evenings and weekends, with AI as the rest of the team.</dd></div></dl>
-      <section class="cs-sec"><h2><span class="cs-n">01</span> The problem</h2><ul><li>PMs have a reading list a mile long. What they&rsquo;re missing is practice.</li></ul></section>
-      <section class="cs-sec"><h2><span class="cs-n">02</span> What I built</h2><ul><li>Small modules on one loop: learn a concept, see it in a real story, practice it, come back tomorrow.</li><li>Flashcards by category, real product stories told as Problem → Move → Result → Takeaway, and a Gym for short practice sets.</li></ul></section>
-      <section class="cs-sec"><h2><span class="cs-n">03</span> Key decisions</h2><ul><li>One idea per module, not a kitchen sink.</li><li>Stories read top to bottom like a memo, not a card.</li><li>The Gym shows progress dots, so the finish line is always in sight. Quiz fatigue is real.</li><li>Every concept sits in one color-coded Browse screen for muscle memory.</li></ul></section>
-      <section class="cs-sec cs-cuts" aria-labelledby="ps-cuts-h">
-        <h2 id="ps-cuts-h"><span class="cs-n">04</span> What I said no to</h2>
-        <ul class="cut-list">
-          <li class="cut-item">
-            <span class="cut-what"><span>A fourth &ldquo;watch out for&rdquo; box &amp; scrolling inside cards</span><svg class="cut-stroke" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 65 4, 150 13, 238 7"/></svg></span>
-            <p class="cut-why">If you have to scroll inside a flashcard, it turned back into an article. One card face, one complete thought.</p>
-          </li>
-          <li class="cut-item">
-            <span class="cut-what"><span>Streak-shaming, leaderboards &amp; noisy notifications</span><svg class="cut-stroke" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 65 4, 150 13, 238 7"/></svg></span>
-            <p class="cut-why">PMs already have enough guilt in their inbox. Practice should feel calm and chosen, not a dopamine trap.</p>
-          </li>
-          <li class="cut-item">
-            <span class="cut-what"><span>Paywalls &amp; mandatory onboarding quizzes</span><svg class="cut-stroke" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 65 4, 150 13, 238 7"/></svg></span>
-            <p class="cut-why">Let someone flip their first card in three seconds instead of answering ten setup questions first.</p>
-          </li>
-        </ul>
-      </section>
-      <section class="cs-sec cs-north"><h2><span class="cs-n">05</span> How I measure it</h2><div class="pw-ns pw-ns-lg"><p class="pw-ns-k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 17l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z"/></svg>North Star <span>if this goes up, I&rsquo;m happy</span></p><p class="pw-ns-m">Practice reps finished each week</p><p class="pw-ns-why">One rep = a concept, a story and a practice set. More reps, sharper instincts.</p><p class="pw-ns-s">Also peeking at: days people come back in a week</p></div></section>
-      <p class="cs-links"><a class="btn btn-ghost" href="../app.html">See the full build story</a> <a class="btn btn-ghost" href="https://apps.apple.com/us/app/productsnap-pm/id6767971547" target="_blank" rel="noopener">App Store</a> <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.productsnap" target="_blank" rel="noopener">Google Play</a></p>
-    <nav class="next-build" aria-label="More project stories"><a href="../index.html#builds">← All five stories</a><a href="ticker-terminal.html">Next · Ticker Terminal →</a></nav>
+    </header>
+
+    <main id="main" class="cs build" data-book="productsnap">
+      <p class="cs-back"><a href="../index.html#builds">← How I made these</a></p>
+
+      <div class="opening">
+        <header class="cs-head">
+          <span class="kicker">05 · The first card</span>
+          <h1 class="cs-title">ProductSnap</h1>
+          <p class="cs-sub">Every product manager has 140 saved articles they swear they’ll read “this weekend.” Judgment doesn’t come from hoarding tabs—it comes from taking small daily reps. This was also my proof that one curious person with AI as the build crew can ship a real app to both stores.</p>
+          <ul class="craft-chips" aria-label="Build highlights">
+            <li>iOS &amp; Android</li>
+            <li>Solo AI build</li>
+            <li>60-second reps</li>
+            <li>Free · No paywall</li>
+          </ul>
+          <div class="opening-actions">
+            <a class="build-link" href="../app.html">See the full app tour<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+            <a class="sample-link" href="https://apps.apple.com/us/app/productsnap-pm/id6767971547" target="_blank" rel="noopener noreferrer"><span>App Store</span> ↗</a>
+            <a class="sample-link" href="https://play.google.com/store/apps/details?id=com.productsnap" target="_blank" rel="noopener noreferrer"><span>Google Play</span> ↗</a>
+          </div>
+        </header>
+
+        <div class="cs-phones-stage" aria-label="ProductSnap app screens">
+          <div class="cs-phones" tabindex="0" role="group" aria-label="App screenshots">
+            <figure class="cs-phone">
+              <a class="cs-phone-bezel still" href="../assets/screens/01-ProductSnap-Home-FlashCardAns.jpg" aria-haspopup="dialog"><img src="../assets/screens/01-ProductSnap-Home-FlashCardAns.jpg" alt="ProductSnap flashcard screen showing What, Why it matters, and a Real-World Example." width="540" height="1170" decoding="async" /></a>
+              <figcaption>Daily Flashcard</figcaption>
+            </figure>
+            <figure class="cs-phone">
+              <a class="cs-phone-bezel still" href="../assets/screens/05-ProductSnap-Gym.jpg" aria-haspopup="dialog"><img src="../assets/screens/05-ProductSnap-Gym.jpg" alt="ProductSnap Product Gym screen for short daily PM practice reps." width="540" height="1170" decoding="async" /></a>
+              <figcaption>Product Gym</figcaption>
+            </figure>
+            <figure class="cs-phone">
+              <a class="cs-phone-bezel still" href="../assets/screens/07-ProductSnap-Stories.jpg" aria-haspopup="dialog"><img src="../assets/screens/07-ProductSnap-Stories.jpg" alt="ProductSnap Product Stories screen with real-world product breakdowns." width="540" height="1170" decoding="async" /></a>
+              <figcaption>Product Stories</figcaption>
+            </figure>
+          </div>
+          <p class="cs-phones-hint" aria-hidden="true">Swipe to browse · Tap any screen to enlarge</p>
+        </div>
+      </div>
+
+      <div class="build-notes">
+        <section>
+          <h2><span>Three minutes between meetings</span>One loop built for muscle memory</h2>
+          <p>ProductSnap started as pencil wireframes in a paper notebook—one question on the front of a card, and three crisp lines on the back: <em>What it is</em>, <em>Why it matters</em>, and a <em>Real-world example</em>. Pair that with short memos told as <strong>Problem → Move → Result → Takeaway</strong> and a quick Gym rep, and practice fits right beside your afternoon coffee.</p>
+          <dl class="build-facts">
+            <div class="build-fact"><dt>One card, one thought</dt><dd>If you have to scroll inside a flashcard, it quietly turned back into an article. Every card fits cleanly on one face.</dd></div>
+            <div class="build-fact"><dt>Calm progress dots</dt><dd>Color-coded categories and visible progress dots keep the finish line in sight—because quiz fatigue is real.</dd></div>
+            <div class="build-fact"><dt>End-to-end solo ship</dt><dd>Built over evenings with AI as the build crew, all the way through Apple App Store and Google Play review.</dd></div>
+          </dl>
+        </section>
+
+        <section>
+          <h2><span>One honest metric</span>Practice reps finished each week</h2>
+          <p>It’s tempting to bolt ten dashboards onto your first app. Instead, every design call answered one question: does this help someone finish one more rep—a concept, a story, and a real judgment call—and want to come back tomorrow? Anything that didn’t serve that loop got cut.</p>
+        </section>
+
+        <section>
+          <h2><span>Cut before launch</span>What I said no to</h2>
+          <ul class="build-cuts-grid">
+            <li class="build-cut">
+              <span class="build-cut-what">A fourth “watch out for” box &amp; scrolling inside cards</span>
+              <p>Restraint is half the design. One clean card face forces every sentence to earn its keep.</p>
+            </li>
+            <li class="build-cut">
+              <span class="build-cut-what">Streak-shaming, leaderboards, and guilt-trip pings</span>
+              <p>Product folks already have enough red badges in their inbox. Learning should feel chosen, never like a trap.</p>
+            </li>
+            <li class="build-cut">
+              <span class="build-cut-what">Paywalls &amp; ten-question onboarding surveys</span>
+              <p>Flip your first card in three seconds instead of telling an app your job title, team size, and favorite snack.</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <nav class="next-build" aria-label="More project stories">
+        <a href="runitback.html">← Run It Back</a>
+        <a href="../index.html#builds">All five stories</a>
+        <a href="ticker-terminal.html">Next · Ticker Terminal →</a>
+      </nav>
 
       <dialog class="lightbox" aria-label="Screenshot">
         <div><button type="button" class="zoom">Zoom in</button><button type="button" class="close">Close ×</button></div>
         <div class="viewport" tabindex="0" role="group" aria-label="Scrollable screenshot"><img alt=""></div>
       </dialog>
     </main>
-    <script defer src="../js/builds.js?v=20261212g"></script>
+
     <footer class="footer home-footer">
       <div class="foot-inner">
         <span class="foot-brand">
           <svg width="20" height="20" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="6" y="7" width="22" height="26" rx="2.5"/>
-            <circle cx="6" cy="14" r="1"/>
-            <circle cx="6" cy="20" r="1"/>
-            <circle cx="6" cy="26" r="1"/>
+            <circle cx="6" cy="14" r="1"/><circle cx="6" cy="20" r="1"/><circle cx="6" cy="26" r="1"/>
             <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z"/>
           </svg>
           ProductSnap Studio
         </span>
-        <p class="foot-line">Made with AI, evenings, and a healthy amount of stubbornness.</p>
-        <p class="foot-contact">
-          Say hi on
-          <a href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a><span class="foot-paw" aria-hidden="true">🐾</span>
+        <p class="studio-foot-links">
+          <a href="../about.html">About</a>
+          <a href="../privacy.html">Privacy</a>
+          <a href="../contact.html">Contact</a>
+          <a href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </p>
+        <p class="foot-line">Made by Jeevan</p>
       </div>
     </footer>
+
+    <script defer src="../js/builds.js?v=20261212h"></script>
     <script src="../js/nav.js" defer></script>
     <script src="../js/touches.js?v=20261207f" defer></script>
     <script src="../js/theme.js" defer></script>

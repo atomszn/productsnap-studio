@@ -31,6 +31,7 @@
   const gallery = document.querySelector('.gallery');
   if (!gallery) return;
   const controls = gallery.querySelector('.switches');
+  if (!controls) return;
   const switches = [...controls.querySelectorAll('[aria-pressed]')];
   const screens = [...gallery.querySelectorAll('.screen')];
   const caption = gallery.querySelector('figcaption');

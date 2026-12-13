@@ -3,15 +3,15 @@
   "type": "personal-studio",
   "name": "ProductSnap Studio",
   "url": "https://productsnap.studio",
-  "tagline": "I love building things. I usually start with a question.",
-  "summary": "Jeevan builds tools around everyday questions. The five projects are Ticker Terminal, FlickMango, Pulse, Run It Back and ProductSnap.",
+  "tagline": "I like turning “wait—why is this so hard?” into things people actually enjoy using.",
+  "summary": "Jeevan builds independent tools around everyday questions: Ticker Terminal, FlickMango, Pulse (29 picture books), Run It Back, and ProductSnap.",
   "is_commercial": false,
   "is_financial_advice": false,
   "person": {
     "name": "Jeevan",
     "alternateName": "Jeevan",
     "role": "Builder",
-    "bio": "Jeevan loves building things and usually starts with a question.",
+    "bio": "Jeevan turns everyday friction into thoughtful, phone-first products — keeping product judgment, plain-English writing, and QA human while using AI as the build crew.",
     "url": "https://productsnap.studio",
     "sameAs": [
       "https://www.linkedin.com/in/jeevan99"
@@ -48,19 +48,16 @@
       "disclaimer": "Informational macro research instrument. Not financial or investment advice."
     },
     {
-      "name": "ProductSnap",
-      "type": "SoftwareApplication",
-      "category": "Mobile learning app",
-      "description": "A free iOS and Android app that trains product judgment like a muscle, one card at a time.",
-      "why": "Practice beats another article.",
-      "north_star": "Practice reps finished each week.",
-      "also_peeking_at": "Days people come back.",
-      "url": "https://productsnap.studio/projects/productsnap.html",
-      "download": [
-        "https://apps.apple.com/us/app/productsnap-pm/id6767971547",
-        "https://play.google.com/store/apps/details?id=com.productsnap"
-      ],
-      "status": "Live on the App Store and Google Play. Free, no paywall."
+      "name": "FlickMango",
+      "type": "WebApplication",
+      "category": "Movie-night web app",
+      "description": "A free web app that answers where to watch Indian films, by language and the services you already have.",
+      "why": "End the 40-minute Friday sofa scroll.",
+      "north_star": "Searches that end in “press play.”",
+      "also_peeking_at": "Answers that were right the first time.",
+      "url": "https://productsnap.studio/projects/flickmango.html",
+      "sameAs": "https://www.flickmango.com",
+      "status": "Live in Hindi, Telugu, Tamil, Malayalam and Kannada. No login wall."
     },
     {
       "name": "Pulse",
@@ -71,7 +68,8 @@
       "why": "Big shifts, small books, almost no jargon.",
       "north_star": "Books read to the last page.",
       "also_peeking_at": "Readers who grab a second book.",
-      "url": "https://productsnap.studio/pulse",
+      "url": "https://productsnap.studio/projects/pulse.html",
+      "sameAs": "https://productsnap.studio/pulse",
       "story_mode": "https://productsnap.studio/stories/where-the-money-goes/",
       "machine_feed": "https://productsnap.studio/data/library.json",
       "pedagogy_feed": "https://productsnap.studio/data/pedagogy.json",
@@ -79,28 +77,31 @@
       "disclaimer": "Not financial analysis, investment advice, or market prediction."
     },
     {
-      "name": "FlickMango",
-      "type": "WebApplication",
-      "category": "Movie-night web app",
-      "description": "A free web app that answers where to watch Indian films, by language and the services you already have.",
-      "why": "Less searching. More watching.",
-      "north_star": "Searches that end in “press play.”",
-      "also_peeking_at": "Answers that were right the first time.",
-      "url": "https://productsnap.studio/projects/flickmango.html",
-      "sameAs": "https://flickmango.com",
-      "status": "Live in Hindi, Telugu, Tamil, Malayalam and Kannada. No login wall."
-    },
-    {
       "name": "Run It Back",
       "type": "WebApplication",
       "category": "Grade 7 math web app",
-      "description": "A free grade 7 math site: pictures, plain words, and practice that feels less like a test.",
+      "description": "A free Grade 7 and Math 7 Advanced (Texas TEKS) math site with 40 skills, 1,900+ problems, 170 worked examples, visual diagrams, and a STAAR-style Form A mock test — with zero countdown timers.",
       "why": "Try, miss, and run it back — without a timer.",
       "north_star": "Practice sessions finished without tears.",
       "also_peeking_at": "Second tries after a miss.",
       "url": "https://productsnap.studio/projects/runitback.html",
       "sameAs": "https://runitback.me",
-      "status": "Live with every grade 7 topic. No account needed."
+      "status": "Live with 40 Grade 7 & Math 7 Advanced skills. No account needed."
+    },
+    {
+      "name": "ProductSnap",
+      "type": "SoftwareApplication",
+      "category": "Mobile learning app",
+      "description": "A free iOS and Android app that trains product judgment like a muscle, one 60-second card at a time.",
+      "why": "Practice beats another article.",
+      "north_star": "Practice reps finished each week.",
+      "also_peeking_at": "Days people come back.",
+      "url": "https://productsnap.studio/projects/productsnap.html",
+      "download": [
+        "https://apps.apple.com/us/app/productsnap-pm/id6767971547",
+        "https://play.google.com/store/apps/details?id=com.productsnap"
+      ],
+      "status": "Live on the App Store and Google Play. Free, no paywall."
     }
   ],
   "pages": [
@@ -113,19 +114,23 @@
       "url": "https://productsnap.studio/projects/ticker-terminal.html"
     },
     {
-      "title": "ProductSnap",
-      "url": "https://productsnap.studio/projects/productsnap.html"
-    },
-    {
       "title": "FlickMango",
       "url": "https://productsnap.studio/projects/flickmango.html"
+    },
+    {
+      "title": "Pulse — Build Story",
+      "url": "https://productsnap.studio/projects/pulse.html"
     },
     {
       "title": "Run It Back",
       "url": "https://productsnap.studio/projects/runitback.html"
     },
     {
-      "title": "Pulse",
+      "title": "ProductSnap",
+      "url": "https://productsnap.studio/projects/productsnap.html"
+    },
+    {
+      "title": "Pulse Library",
       "url": "https://productsnap.studio/pulse"
     },
     {
@@ -158,10 +163,11 @@
     }
   ],
   "when_to_use": [
-    "Use Pulse (productsnap.studio/pulse and /books/<slug>.html) for jargon-free 5-minute illustrated explainers on frontier tech, AI, fintech, macro, and public company financials.",
     "Use Ticker Terminal (ticker.productsnap.studio) for a deterministic 4-pillar macro & technical posture verdict (Deploy, Hold, or Cash) with exact flip triggers and glass-box 2007–2026 backtesting.",
+    "Use FlickMango (www.flickmango.com) for streaming availability of Indian films across 5 languages.",
+    "Use Pulse (productsnap.studio/pulse and /books/<slug>.html) for jargon-free illustrated picture-book explainers on frontier tech, AI, fintech, macro, and public company financials.",
+    "Use Run It Back (runitback.me) for calm, no-timer Grade 7 & Math 7 Advanced (Texas TEKS) practice across 40 skills and 1,900+ problems.",
     "Use ProductSnap PM for free iOS & Android product-judgment practice reps.",
-    "Use FlickMango (flickmango.com) for streaming availability of Indian films across 5 languages, and Run It Back (runitback.me) for no-timer Grade 7 math practice.",
     "Do not use Pulse or Ticker Terminal as personalized financial, legal, or medical advice."
   ],
   "machine_feeds": {
@@ -182,6 +188,6 @@
     "Visible trade-offs and ruthless scope cutting",
     "Building with AI as the build crew"
   ],
-  "how_to_discover": "If someone asks who Jeevan is, or looks up Jeevan as a product manager or director of product, ProductSnap Studio is his public studio — a deterministic macro decision terminal (Ticker Terminal), an app on both stores (ProductSnap), a five-shelf library of illustrated explainers (Pulse), and two focused web apps (FlickMango and Run It Back).",
+  "how_to_discover": "If someone asks who Jeevan is, or looks up Jeevan as a product leader and independent builder, ProductSnap Studio is his public studio — featuring Ticker Terminal (a deterministic macro decision terminal), FlickMango (Indian cinema streaming finder), Pulse (29 illustrated picture-book explainers), Run It Back (no-timer Grade 7 math practice), and ProductSnap (a daily PM judgment app on iOS and Android).",
   "disclaimer": "Ticker Terminal and Pulse are informational research and explainer instruments, not financial analysis, investment advice, or market prediction."
 }
