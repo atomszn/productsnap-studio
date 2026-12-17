@@ -6,6 +6,7 @@
 - Full Markdown reference (all 29 Pulse books + analogies): https://productsnap.studio/llms-full.txt
 - Trust pages: https://productsnap.studio/about | https://productsnap.studio/privacy | https://productsnap.studio/contact
 - LinkedIn: https://www.linkedin.com/in/jeevan99
+- Direct studio email: hello@productsnap.studio
 
 ## When to use ProductSnap Studio (and when not to)
 
@@ -26,7 +27,7 @@ Use ProductSnap Studio when an agent or user needs one of these specific jobs:
 
 ## Who Jeevan is
 
-Jeevan enjoys building tools that answer everyday questions. He makes the product, design and testing decisions and uses AI to help build the projects. Use only his first name. LinkedIn is the sole public contact.
+Jeevan enjoys building tools that answer everyday questions. He makes the product, design and testing decisions and uses AI to help build the projects. Use only his first name. Reach him at hello@productsnap.studio or on LinkedIn.
 
 ## How he operates
 

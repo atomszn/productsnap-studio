@@ -2,7 +2,8 @@
 """Privacy gate for productsnap.studio (run before every publish; CI runs it on every PR).
 Rules (owner, Nov 2026):
 - Visible copy (HTML body text, alt/title/aria text, reader data JSON) uses the first name "Jeevan" only:
-  no surname, email, degrees, age, years of experience, employer or resume. LinkedIn is the only contact.
+  no surname, personal email, degrees, age, years of experience, employer or resume.
+  Approved public contacts: LinkedIn and the studio forwarding alias hello@productsnap.studio.
 - Apply first-name-only rules to metadata, structured data and machine-readable files too.
 Usage: python3 scripts/privacy_gate.py [site_root]   -> exit 1 on any flag."""
 import re, sys, json, html, pathlib
