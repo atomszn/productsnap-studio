@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('psnap-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = (window.matchMedia &&
+                 window.matchMedia('(prefers-color-scheme: dark)').matches)
+              ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+        document.documentElement.className += ' js';
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6efe1" />
+
+    <title>Take Four — Four frontier AI models, one trustworthy answer · ProductSnap Studio</title>
+    <meta name="description" content="How Jeevan built Take Four: four frontier AI models analyzing independently, debating blind, and synthesizing one calm answer on Cloudflare Workers, Workflows, and D1." />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Take Four · ProductSnap Studio" />
+    <meta property="og:description" content="Four frontier AI models debate under the hood and hand back one calm, verified answer. Built on Cloudflare Workers, Workflows, and a D1 budget ledger with a zero-cost interactive demo." />
+    <meta property="og:site_name" content="ProductSnap Studio" />
+    <meta property="og:url" content="https://productsnap.studio/projects/take-four.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://productsnap.studio/assets/projects/take-four-desktop.png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1500" />
+    <meta property="og:image:alt" content="Take Four workspace showing four frontier AI models debating a decision blindly before synthesizing one clear answer" />
+    <meta name="twitter:image" content="https://productsnap.studio/assets/projects/take-four-desktop.png" />
+    <meta name="twitter:title" content="Take Four · ProductSnap Studio" />
+    <meta name="twitter:description" content="Four frontier AI models debate under the hood and hand back one calm, verified answer. Try the zero-cost interactive demo." />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://productsnap.studio/projects/take-four.html#app",
+      "name": "Take Four",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Web",
+      "description": "A multi-model AI decision workspace that orchestrates OpenAI, Gemini, Claude, and Grok to analyze questions independently, run a blind peer challenge, verify live sources, and synthesize one calm, structured answer. Built as a private two-room household app on Cloudflare Workers, Workflows, and a server-enforced D1 budget ledger, paired with a zero-cost interactive public demo.",
+      "featureList": [
+        "Four frontier AI models (OpenAI, Gemini, Claude, Grok) orchestrated behind one calm chat surface",
+        "Blind peer cross-examination where anonymized models challenge assumptions and catch math or logic gaps",
+        "Independent Judge synthesis with charts, decision trees, comparison tables, and citations",
+        "Private two-room household security via Cloudflare Zero Trust and a server-enforced D1 monthly cost cap",
+        "Zero-cost interactive public showcase featuring live-captured runs and Peek under the hood"
+      ],
+      "url": "https://takefour.productsnap.studio",
+      "sameAs": "https://productsnap.studio/projects/take-four.html",
+      "author": { "@type": "Person", "@id": "https://productsnap.studio/#jeevan", "name": "Jeevan", "url": "https://productsnap.studio" },
+      "creator": { "@type": "Person", "@id": "https://productsnap.studio/#jeevan", "name": "Jeevan", "url": "https://productsnap.studio" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "ProductSnap Studio", "item": "https://productsnap.studio/" },
+        { "@type": "ListItem", "position": 2, "name": "Take Four", "item": "https://productsnap.studio/projects/take-four.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Take Four?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Take Four (takefour.productsnap.studio) is a multi-model AI decision workspace built by Jeevan at ProductSnap Studio. Instead of copy-pasting the same question into four separate AI tabs, Take Four runs OpenAI, Gemini, Claude, and Grok under the hood to analyze independently, cross-examine assumptions blindly, and synthesize one calm, structured answer." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the blind peer challenge work?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In Deep Dive mode, three frontier models draft independent answers, then review each other's responses anonymized as View 1 through View 3 to catch blind spots, hidden costs, or math slips without brand bias. A fourth independent model acts as Judge to weigh the evidence and write one clear final answer." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can anyone try Take Four for free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. While the live two-room workspace is private to Jeevan's household behind Cloudflare Zero Trust and a server-enforced D1 budget cap, takefour.productsnap.studio offers a free, zero-login interactive showcase built from live-captured runs where anyone can replay scenarios and open Peek under the hood." }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="canonical" href="https://productsnap.studio/projects/take-four.html" />
+    <link rel="alternate" type="text/markdown" title="LLMs summary" href="https://productsnap.studio/llms.txt" />
+    <link rel="alternate" type="application/json" title="Studio context" href="https://productsnap.studio/context.json" />
+
+    <link rel="preload" href="../assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+
+    <link rel="stylesheet" href="../css/style.css?v=20261212a" />
+    <link rel="stylesheet" href="../css/projects.css?v=20261207b" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=20261212a" />
+    <link rel="stylesheet" href="../css/builds.css?v=20261225a" />
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="bee92859-e064-4f4c-85d9-30266343eef7" data-domains="productsnap.studio,www.productsnap.studio" data-do-not-track="true"></script>
+  </head>
+  <body class="page-case page-case-tf" style="--pj:#2d4ea3">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topnav-wrap">
+      <div class="topnav">
+        <a href="../index.html" class="brand" aria-label="ProductSnap Studio home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="7" width="22" height="26" rx="2.5" />
+              <path d="M6 13 H28 M6 19 H28 M6 25 H28" stroke-opacity="0.35" stroke-width="1.4" />
+              <circle cx="6" cy="11" r="1.1" /><circle cx="6" cy="17" r="1.1" /><circle cx="6" cy="23" r="1.1" /><circle cx="6" cy="29" r="1.1" />
+              <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z" fill="#fff7df" />
+              <path d="M27 31 h3" stroke-width="2" />
+              <path d="M35 14 l2 -2 M35 22 l2 2 M37 18 h2" stroke-opacity="0.6" stroke-width="1.6" />
+            </svg>
+          </span>
+          <span class="brand-word"><span class="brand-word-1">ProductSnap</span><span class="brand-word-2">Studio</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Studio pages">
+          <a href="../index.html#work" class="is-active">Work</a>
+          <a href="../sketches.html">Sketches</a>
+          <a href="../notes.html">Notes</a>
+          <a href="../about.html">About</a>
+          <a href="https://www.linkedin.com/in/jeevan99" class="nav-li" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="nav-li-t">LinkedIn</span></a>
+        </nav>
+
+        <button class="theme-toggle theme-toggle-desktop" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+
+        <a href="https://www.linkedin.com/in/jeevan99" class="nav-li-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+
+        <button class="theme-toggle theme-toggle-compact" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+          <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <span class="tt-label">Late Night Mode</span>
+        </button>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+          <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+
+        <nav class="nav-panel" id="nav-panel" aria-label="Mobile" hidden>
+          <button class="theme-toggle theme-toggle-panel" type="button" aria-pressed="false" aria-label="Switch to Late Night Mode.">
+            <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+            <span class="tt-label">Late Night Mode</span>
+          </button>
+          <a href="../index.html#work" class="is-active">Work</a>
+          <a href="../sketches.html">Sketches</a>
+          <a href="../notes.html">Notes</a>
+          <a href="../about.html">About</a>
+          <a href="https://www.linkedin.com/in/jeevan99" class="nav-panel-li" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="cs build cs-tf" data-book="takefour">
+      <p class="cs-back"><a href="../index.html#builds">← How I made these</a></p>
+
+      <div class="opening">
+        <header class="cs-head">
+          <span class="kicker">06 · The debate</span>
+          <h1 class="cs-title">Take Four</h1>
+          <p class="cs-sub">Copy-pasting the same question into four AI tabs gets old fast. I built a calm private workspace for my family where OpenAI, Gemini, Claude, and Grok think independently, challenge each other blind, and hand back one trustworthy answer.</p>
+          <ul class="craft-chips" aria-label="Build highlights">
+            <li>4 frontier models</li>
+            <li>Blind peer debate</li>
+            <li>Cloudflare Workers + D1</li>
+            <li>$0 interactive demo</li>
+          </ul>
+          <div class="opening-actions">
+            <a class="build-link" href="https://takefour.productsnap.studio/" target="_blank" rel="noopener noreferrer">Try Take Four Demo<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6" transform="rotate(-45 10 10)"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="sample-link" href="../pulse.html#shelf/ai"><span>AI books on Pulse</span> →</a>
+          </div>
+        </header>
+
+        <figure class="gallery" aria-label="Take Four workspace screenshot">
+          <a class="screen still" href="../assets/projects/take-four-desktop.png" aria-haspopup="dialog" aria-label="Enlarge Take Four workspace screenshot">
+            <picture>
+              <source media="(max-width: 640px)" srcset="../assets/projects/take-four-phone.png" />
+              <img src="../assets/projects/take-four-desktop.png" alt="Take Four workspace showing Peek under the hood with three independent model lenses, a Blind Peer Challenge catch, and the independent Judge synthesis." width="2400" height="1500" fetchpriority="high" />
+            </picture>
+          </a>
+          <figcaption><b>Tap to inspect</b>One calm chat surface up front, with an optional Peek under the hood showing how all four models debated and corrected each other.</figcaption>
+        </figure>
+      </div>
+
+      <!-- Interactive 4-stage debate stepper (zero network calls) -->
+      <section class="tf-sim" aria-labelledby="tf-sim-h">
+        <div class="tf-sim-top">
+          <div>
+            <p class="tf-sim-k">HOW THE DEBATE WORKS · STEP THROUGH ONE REAL QUESTION</p>
+            <h2 class="tf-sim-h" id="tf-sim-h">Buy a 2-year-old CPO hybrid SUV or lease new?</h2>
+          </div>
+          <div class="tf-steps" role="group" aria-label="Select Take Four debate stage">
+            <button type="button" class="tf-step-btn" data-tf-step="0" aria-pressed="true">1. Ask</button>
+            <button type="button" class="tf-step-btn" data-tf-step="1" aria-pressed="false">2. Three lenses</button>
+            <button type="button" class="tf-step-btn" data-tf-step="2" aria-pressed="false">3. Blind check</button>
+            <button type="button" class="tf-step-btn" data-tf-step="3" aria-pressed="false">4. Judge</button>
+          </div>
+        </div>
+        <div class="tf-sim-card" aria-live="polite">
+          <span class="tf-sim-tag" id="tf-sim-tag">Stage 01 · One calm prompt</span>
+          <h3 class="tf-sim-title" id="tf-sim-title">Ask once instead of juggling four browser tabs</h3>
+          <p class="tf-sim-body" id="tf-sim-body">Pick Everyday for quick multi-model checks or Deep Dive for real money and roadmap calls. Take Four fans your question out to OpenAI, Gemini, Claude, and Grok in parallel on Cloudflare Workflows.</p>
+        </div>
+      </section>
+
+      <div class="build-notes">
+        <section>
+          <h2><span>Why it exists</span>One AI can sound confident and still be wrong</h2>
+          <p>Every major model has its own blind spots. One aces the math while skipping warranty fine print; another nails the nuance while missing a live web fact. Instead of manually copying prompts between four subscriptions, Take Four puts all four frontier models in a structured room behind one quiet interface.</p>
+          <dl class="build-facts">
+            <div class="build-fact"><dt>Blind peer challenge</dt><dd>Draft answers are anonymized as View 1 to 3 so models poke holes in specific claims without brand bias or groupthink.</dd></div>
+            <div class="build-fact"><dt>Two private rooms</dt><dd>Built for real daily use by my household, isolated behind separate private URLs and Cloudflare Zero Trust Google sign-in.</dd></div>
+            <div class="build-fact"><dt>Hard budget guardrails</dt><dd>A server-enforced Cloudflare D1 ledger tracks spend across every run against a strict monthly household cap.</dd></div>
+          </dl>
+        </section>
+
+        <section>
+          <h2><span>Built for real trust</span>Private daily tool, zero-cost public showcase</h2>
+          <p>Opening a live 4-model pipeline to the open internet is a fast way to wake up to a surprise API bill. So I split Take Four cleanly: the private family rooms run live on Cloudflare Workers, Workflows, and D1 behind Google sign-in, while the public showcase at <a href="https://takefour.productsnap.studio/" target="_blank" rel="noopener noreferrer">takefour.productsnap.studio</a> replays live-captured runs with simulated streaming, Obsidian Dark and Warm Cream Light themes, inline SVG charts, CSV export, and full Peek under the hood transparency at $0 marginal token cost.</p>
+        </section>
+
+        <section>
+          <h2><span>Left on the cutting-room floor</span>What I said no to</h2>
+          <ul class="build-cuts-grid">
+            <li class="build-cut">
+              <span class="build-cut-what">Four side-by-side walls of text</span>
+              <p>Nobody wants to read 4,000 words of competing essays just to make one call. The debate belongs under the hood, one tap away when you want receipts.</p>
+            </li>
+            <li class="build-cut">
+              <span class="build-cut-what">Simple majority voting</span>
+              <p>Two models repeating the same oversight should lose to one model that caught a $3,300 financing error. An independent Judge weighs evidence, not headcount.</p>
+            </li>
+            <li class="build-cut">
+              <span class="build-cut-what">Paywalls or open-key public demos</span>
+              <p>Captured real runs let anyone explore the actual workspace feel immediately with zero login wall and zero runaway API exposure.</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <nav class="next-build" aria-label="More project stories">
+        <a href="productsnap.html">← ProductSnap</a>
+        <a href="../index.html#builds">All six stories</a>
+        <a href="ticker-terminal.html">Next · Ticker Terminal →</a>
+      </nav>
+
+      <dialog class="lightbox" aria-label="Screenshot">
+        <div><button type="button" class="zoom">Zoom in</button><button type="button" class="close">Close ×</button></div>
+        <div class="viewport" tabindex="0" role="group" aria-label="Scrollable screenshot"><img alt=""></div>
+      </dialog>
+    </main>
+
+    <footer class="footer home-footer">
+      <div class="foot-inner">
+        <span class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="7" width="22" height="26" rx="2.5"/>
+            <circle cx="6" cy="14" r="1"/><circle cx="6" cy="20" r="1"/><circle cx="6" cy="26" r="1"/>
+            <path d="M30 17 a5 5 0 1 1 -3 9 v3 h3 v-3 a5 5 0 0 0 0 -9 z"/>
+          </svg>
+          ProductSnap Studio
+        </span>
+        <p class="studio-foot-links">
+          <a href="../about.html">About</a>
+          <a href="../privacy.html">Privacy</a>
+          <a href="../contact.html">Contact</a>
+          <a href="https://www.linkedin.com/in/jeevan99" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </p>
+        <p class="foot-line">Made by Jeevan</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var stages = [
+          {
+            tag: 'Stage 01 · One calm prompt',
+            title: 'Ask once instead of juggling four browser tabs',
+            body: 'Pick Everyday for quick multi-model checks or Deep Dive for real money and roadmap calls. Take Four fans your question out to OpenAI, Gemini, Claude, and Grok in parallel on Cloudflare Workflows.'
+          },
+          {
+            tag: 'Stage 02 · Independent analysis',
+            title: 'Three lenses explore the problem without seeing each other',
+            body: 'Lens 1 runs 4-year total cost math after resale equity. Lens 2 flags lease mileage penalties and hybrid battery warranty rules. Lens 3 tests monthly cash-flow strain if liquidity matters most.'
+          },
+          {
+            tag: 'Stage 03 · Blind peer challenge',
+            title: 'View 2 catches ~$3,300 of missing loan interest in View 1',
+            body: 'Answers are stripped of model names and cross-examined as View 1 to 3. Catching the 6.5% APR financing omission narrowed the CPO advantage from ~$11.5k to an honest ~$8.2k before synthesis.'
+          },
+          {
+            tag: 'Stage 04 · Independent Judge synthesis',
+            title: 'One calm recommendation, chart, decision rule, and reversal trigger',
+            body: 'The fourth model reconciles verified facts over majority vote and outputs a clean decision table, SVG chart, CSV export, and the exact scenario that would flip the call.'
+          }
+        ];
+        var btns = document.querySelectorAll('[data-tf-step]');
+        var tag = document.getElementById('tf-sim-tag');
+        var title = document.getElementById('tf-sim-title');
+        var body = document.getElementById('tf-sim-body');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = Number(btn.getAttribute('data-tf-step')) || 0;
+            var s = stages[idx];
+            if (!s) return;
+            btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+            tag.textContent = s.tag;
+            title.textContent = s.title;
+            body.textContent = s.body;
+          });
+        });
+      })();
+    </script>
+    <script defer src="../js/builds.js?v=20261212h"></script>
+    <script src="../js/nav.js?v=20261208b" defer></script>
+    <script src="../js/touches.js?v=20261212a" defer></script>
+    <script src="../js/theme.js?v=20261208b" defer></script>
+    <script src="../js/analytics.js?v=20261208b" defer></script>
+  </body>
+</html>

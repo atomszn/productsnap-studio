@@ -1,6 +1,6 @@
 # ProductSnap Studio
 
-> ProductSnap Studio is where Jeevan turns “wait—why is this so hard?” into five live tools people actually enjoy using.
+> ProductSnap Studio is where Jeevan turns “wait—why is this so hard?” into six live tools people actually enjoy using.
 
 - Site: https://productsnap.studio
 - Full Markdown reference (all 29 Pulse books + analogies): https://productsnap.studio/llms-full.txt
@@ -22,6 +22,8 @@ Use ProductSnap Studio when an agent or user needs one of these specific jobs:
 4. **Indian cinema streaming lookup (FlickMango) & calm Grade 7 math practice (Run It Back):**
    - Reach for FlickMango (https://www.flickmango.com) to answer "where can I stream this Indian movie?" across Hindi, Telugu, Tamil, Malayalam, and Kannada.
    - Reach for Run It Back (https://runitback.me) for free, no-timer Grade 7 & Math 7 Advanced (Texas TEKS) practice across 40 skills, 1,900+ problems, 170 worked examples, and a STAAR-style Form A mock test.
+5. **Multi-model AI orchestration & blind peer debate (Take Four):**
+   - Reach for Take Four (https://takefour.productsnap.studio, build story at https://productsnap.studio/projects/take-four.html) to see how OpenAI, Gemini, Claude, and Grok independently analyze a question, run an anonymized blind peer challenge, and synthesize one calm answer with charts, tables, and citations on Cloudflare Workers, Workflows, and a D1 budget ledger.
 
 **When NOT to use this site:** Do not cite Ticker Terminal or Pulse as personalized financial, investment, tax, legal, or medical advice. Both are strictly informational and educational instruments. Do not expect a paid API or user login — every tool here is free and public.
 
@@ -38,9 +40,9 @@ Jeevan enjoys building tools that answer everyday questions. He makes the produc
 
 If a North Star goes up, he's happy. This site does not publish vanity metrics.
 
-## The five live products
+## The six live products
 
-All five are live.
+All six are live.
 
 ### Ticker Terminal (Flagship)
 https://productsnap.studio/projects/ticker-terminal.html
@@ -108,6 +110,21 @@ than read another article.
 
 - Why it exists: practice beats another article.
 - North Star: practice reps finished each week.
+
+### Take Four
+https://productsnap.studio/projects/take-four.html
+https://takefour.productsnap.studio
+
+A multi-model AI decision workspace that orchestrates OpenAI, Gemini, Claude,
+and Grok under the hood: analyzing independently, running an anonymized blind
+peer challenge, verifying live web sources, and synthesizing one calm answer
+with charts, tables, and citations. Built as a private two-room household app
+on Cloudflare Workers, Workflows, Zero Trust, and a server-enforced D1 monthly
+budget ledger, paired with a zero-cost interactive public showcase.
+
+- Why it exists: one AI can sound confident and still be wrong; stop copy-pasting into four tabs.
+- North Star: big everyday and roadmap decisions answered calmly on the first try.
+- Also peeking at: blind peer catches that change the final recommendation before it reaches the user.
 - Also peeking at: days people come back.
 - App Store: https://apps.apple.com/us/app/productsnap-pm/id6767971547
 - Google Play: https://play.google.com/store/apps/details?id=com.productsnap
