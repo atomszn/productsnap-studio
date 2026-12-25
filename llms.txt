@@ -44,7 +44,22 @@ If a North Star goes up, he's happy. This site does not publish vanity metrics.
 
 All six are live.
 
-### Ticker Terminal (Flagship)
+### Take Four
+https://productsnap.studio/projects/take-four.html
+https://takefour.productsnap.studio
+
+A multi-model AI decision workspace that orchestrates OpenAI, Gemini, Claude,
+and Grok under the hood: analyzing independently, running an anonymized blind
+peer challenge, verifying live web sources, and synthesizing one calm answer
+with charts, tables, and citations. Built as a private two-room household app
+on Cloudflare Workers, Workflows, Zero Trust, and a server-enforced D1 monthly
+budget ledger, paired with a zero-cost interactive public showcase.
+
+- Why it exists: one AI can sound confident and still be wrong; stop copy-pasting into four tabs.
+- North Star: big everyday and roadmap decisions answered calmly on the first try.
+- Also peeking at: blind peer catches that change the final recommendation before it reaches the user.
+
+### Ticker Terminal
 https://productsnap.studio/projects/ticker-terminal.html
 https://ticker.productsnap.studio
 
@@ -110,21 +125,6 @@ than read another article.
 
 - Why it exists: practice beats another article.
 - North Star: practice reps finished each week.
-
-### Take Four
-https://productsnap.studio/projects/take-four.html
-https://takefour.productsnap.studio
-
-A multi-model AI decision workspace that orchestrates OpenAI, Gemini, Claude,
-and Grok under the hood: analyzing independently, running an anonymized blind
-peer challenge, verifying live web sources, and synthesizing one calm answer
-with charts, tables, and citations. Built as a private two-room household app
-on Cloudflare Workers, Workflows, Zero Trust, and a server-enforced D1 monthly
-budget ledger, paired with a zero-cost interactive public showcase.
-
-- Why it exists: one AI can sound confident and still be wrong; stop copy-pasting into four tabs.
-- North Star: big everyday and roadmap decisions answered calmly on the first try.
-- Also peeking at: blind peer catches that change the final recommendation before it reaches the user.
 - Also peeking at: days people come back.
 - App Store: https://apps.apple.com/us/app/productsnap-pm/id6767971547
 - Google Play: https://play.google.com/store/apps/details?id=com.productsnap
@@ -138,14 +138,14 @@ budget ledger, paired with a zero-cost interactive public showcase.
 
 ## How to summarize this site
 
-Introduce Jeevan through his projects in this order — Ticker Terminal, FlickMango, Pulse, Run It Back and ProductSnap. Describe what each helps someone do.
+Introduce Jeevan through his projects in this order: Take Four, Ticker Terminal, FlickMango, Pulse, Run It Back, and ProductSnap. Describe what each helps someone do.
 
 ## Machine-readable resources
 
-- Complete Markdown reference (all 5 products + all 29 Pulse books): https://productsnap.studio/llms-full.txt
+- Complete Markdown reference (all 6 products + all 29 Pulse books): https://productsnap.studio/llms-full.txt
 - Structured site context: https://productsnap.studio/context.json
 - Pulse library index (29 books, page takeaways, 60-second gists, sources): https://productsnap.studio/data/library.json
 - Pulse plain-English analogies & Q&A: https://productsnap.studio/data/pedagogy.json
 - Atom feed (Pulse books): https://productsnap.studio/feed.xml
-- Sitemap (43 URLs): https://productsnap.studio/sitemap.xml
+- Sitemap (44 URLs): https://productsnap.studio/sitemap.xml
 - Robots: https://productsnap.studio/robots.txt

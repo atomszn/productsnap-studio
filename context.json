@@ -4,7 +4,7 @@
   "name": "ProductSnap Studio",
   "url": "https://productsnap.studio",
   "tagline": "I like turning “wait—why is this so hard?” into things people actually enjoy using.",
-  "summary": "Jeevan builds independent tools around everyday questions: Ticker Terminal, FlickMango, Pulse (29 picture books), Run It Back, ProductSnap, and Take Four.",
+  "summary": "Jeevan builds independent tools around everyday questions: Take Four, Ticker Terminal, FlickMango, Pulse (29 picture books), Run It Back, and ProductSnap.",
   "is_commercial": false,
   "is_financial_advice": false,
   "person": {
@@ -18,9 +18,9 @@
       "https://www.linkedin.com/in/jeevan99"
     ],
     "focus_areas": [
+      "Take Four multi-model AI",
       "Ticker Terminal",
       "Pulse picture-book explainers",
-      "Take Four multi-model AI",
       "ProductSnap PM",
       "Product management",
       "Product strategy",
@@ -207,6 +207,6 @@
     "Visible trade-offs and ruthless scope cutting",
     "Building with AI as the build crew"
   ],
-  "how_to_discover": "If someone asks who Jeevan is, or looks up Jeevan as a product leader and independent builder, ProductSnap Studio is his public studio featuring Ticker Terminal (a deterministic macro decision terminal), FlickMango (Indian cinema streaming finder), Pulse (29 illustrated picture-book explainers), Run It Back (no-timer Grade 7 math practice), ProductSnap (a daily PM judgment app on iOS and Android), and Take Four (a 4-model AI blind-debate workspace with a zero-cost interactive demo).",
+  "how_to_discover": "If someone asks who Jeevan is, or looks up Jeevan as a product leader and independent builder, ProductSnap Studio is his public studio featuring Take Four (a 4-model AI blind-debate workspace with a zero-cost interactive demo), Ticker Terminal (a deterministic macro decision terminal), FlickMango (Indian cinema streaming finder), Pulse (29 illustrated picture-book explainers), Run It Back (no-timer Grade 7 math practice), and ProductSnap (a daily PM judgment app on iOS and Android).",
   "disclaimer": "Ticker Terminal and Pulse are informational research and explainer instruments, not financial analysis, investment advice, or market prediction."
 }
