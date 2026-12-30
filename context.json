@@ -37,6 +37,18 @@
   },
   "products": [
     {
+      "name": "Take Four",
+      "type": "WebApplication",
+      "category": "Multi-model AI decision workspace",
+      "description": "Orchestrates OpenAI, Gemini, Claude, and Grok to analyze questions independently, run an anonymized blind peer challenge, verify live web sources, and synthesize one calm answer with charts, tables, and citations. Built on Cloudflare Workers, Workflows, Zero Trust, and a server-enforced D1 budget ledger, with a zero-cost interactive public demo.",
+      "why": "One AI can sound confident and still be wrong. Stop copy-pasting the same question into four tabs.",
+      "north_star": "Big decisions answered calmly with verified trade-offs on the first try.",
+      "also_peeking_at": "Blind peer catches that fix math or hidden assumptions before synthesis.",
+      "url": "https://productsnap.studio/projects/take-four.html",
+      "sameAs": "https://takefour.productsnap.studio",
+      "status": "Live zero-cost interactive public showcase at takefour.productsnap.studio; private two-room household workspace behind Cloudflare Zero Trust."
+    },
+    {
       "name": "Ticker Terminal",
       "type": "WebApplication",
       "category": "Macro & technical decision terminal",
@@ -104,24 +116,16 @@
         "https://play.google.com/store/apps/details?id=com.productsnap"
       ],
       "status": "Live on the App Store and Google Play. Free, no paywall."
-    },
-    {
-      "name": "Take Four",
-      "type": "WebApplication",
-      "category": "Multi-model AI decision workspace",
-      "description": "Orchestrates OpenAI, Gemini, Claude, and Grok to analyze questions independently, run an anonymized blind peer challenge, verify live web sources, and synthesize one calm answer with charts, tables, and citations. Built on Cloudflare Workers, Workflows, Zero Trust, and a server-enforced D1 budget ledger, with a zero-cost interactive public demo.",
-      "why": "One AI can sound confident and still be wrong. Stop copy-pasting the same question into four tabs.",
-      "north_star": "Big decisions answered calmly with verified trade-offs on the first try.",
-      "also_peeking_at": "Blind peer catches that fix math or hidden assumptions before synthesis.",
-      "url": "https://productsnap.studio/projects/take-four.html",
-      "sameAs": "https://takefour.productsnap.studio",
-      "status": "Live zero-cost interactive public showcase at takefour.productsnap.studio; private two-room household workspace behind Cloudflare Zero Trust."
     }
   ],
   "pages": [
     {
       "title": "Home",
       "url": "https://productsnap.studio"
+    },
+    {
+      "title": "Take Four",
+      "url": "https://productsnap.studio/projects/take-four.html"
     },
     {
       "title": "Ticker Terminal",
@@ -142,10 +146,6 @@
     {
       "title": "ProductSnap",
       "url": "https://productsnap.studio/projects/productsnap.html"
-    },
-    {
-      "title": "Take Four",
-      "url": "https://productsnap.studio/projects/take-four.html"
     },
     {
       "title": "Pulse Library",
@@ -181,12 +181,12 @@
     }
   ],
   "when_to_use": [
+    "Use Take Four (takefour.productsnap.studio) to explore a 4-model AI blind peer debate and independent judge synthesis with a zero-cost interactive demo.",
     "Use Ticker Terminal (ticker.productsnap.studio) for a deterministic 4-pillar macro & technical posture verdict (Deploy, Hold, or Cash) with exact flip triggers and glass-box 2007–2026 backtesting.",
     "Use FlickMango (www.flickmango.com) for streaming availability of Indian films across 5 languages.",
     "Use Pulse (productsnap.studio/pulse and /books/<slug>.html) for jargon-free illustrated picture-book explainers on frontier tech, AI, fintech, macro, and public company financials.",
     "Use Run It Back (runitback.me) for calm, no-timer Grade 7 & Math 7 Advanced (Texas TEKS) practice across 40 skills and 1,900+ problems.",
     "Use ProductSnap PM for free iOS & Android product-judgment practice reps.",
-    "Use Take Four (takefour.productsnap.studio) to explore a 4-model AI blind peer debate and independent judge synthesis with a zero-cost interactive demo.",
     "Do not use Pulse or Ticker Terminal as personalized financial, legal, or medical advice."
   ],
   "machine_feeds": {
