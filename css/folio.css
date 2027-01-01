@@ -142,5 +142,15 @@
 :root[data-theme="dark"] .debate{--stock:#d6e2f7;--fg:#111b33}
 
 #builds{scroll-margin-top:82px}
+.story-for{font:italic 450 .86rem/1.2 var(--serif);color:var(--door-soft);margin-left:5px}
 .door-contact-row{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:4px}
 .door-contact-row .door-li{margin-top:0}
+.door-mail-line{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 7px}
+.door-mail-line .door-li{font-size:.9rem}
+.door-copy-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;min-height:26px;border-radius:999px;border:1px solid var(--door-line);background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--door-soft);font:600 .72rem/1 var(--body);letter-spacing:.01em;cursor:pointer;white-space:nowrap;transition:transform .14s ease,border-color .16s ease,color .16s ease,background-color .16s ease}
+.door-copy-btn::after{content:"";position:absolute;inset:-8px -6px}
+.door-copy-btn:hover,.door-copy-btn:focus-visible{color:var(--teal);border-color:var(--teal);background:color-mix(in srgb,var(--teal) 9%,var(--card))}
+.door-copy-btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.door-copy-btn:active{transform:translateY(1.5px)}
+.door-copy-btn.is-copied{color:var(--teal);border-color:var(--teal);background:color-mix(in srgb,var(--teal) 13%,var(--card))}
+@media(prefers-reduced-motion:reduce){.door-copy-btn{transition:none}.door-copy-btn:active{transform:none}}
