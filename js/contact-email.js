@@ -18,18 +18,19 @@
   document.querySelectorAll("[data-copy-mail]").forEach(function (btn) {
     var e = addr(btn);
     if (!e) return;
+    var isIcon = btn.hasAttribute("data-copy-icon");
     var defaultText = btn.textContent.trim();
     var status = document.getElementById(btn.getAttribute("data-status-id") || "");
     var timer = null;
 
     function done() {
       btn.classList.add("is-copied");
-      btn.textContent = "Copied ✓";
+      if (!isIcon) btn.textContent = "Copied ✓";
       if (status) status.textContent = e + " copied to clipboard.";
       clearTimeout(timer);
       timer = setTimeout(function () {
         btn.classList.remove("is-copied");
-        btn.textContent = defaultText;
+        if (!isIcon) btn.textContent = defaultText;
         if (status) status.textContent = "";
       }, 2200);
     }
