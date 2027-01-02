@@ -1,0 +1,75 @@
+/* Pulse: "How it all connects" map (test site) */
+
+/* the one small entry link, under the shelf stats */
+.cx-entry{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:2px 0 0;padding:0 4px 0 0;color:var(--ink-soft);font:600 1.25rem/1 var(--hand,"Caveat",cursive);text-decoration:none;border-radius:8px}
+.cx-entry span:not(.cx-arrow){text-decoration:underline;text-decoration-style:wavy;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--pen,#c2391f) 55%,transparent)}
+.cx-entry:hover{color:var(--ink)}
+.cx-entry:hover span:not(.cx-arrow){text-decoration-color:var(--pen,#c2391f)}
+.cx-entry:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cx-entry svg{color:var(--pen,#c2391f);flex:none}
+.cx-entry .cx-arrow{transition:transform .18s ease}
+.cx-entry:hover .cx-arrow{transform:translateX(3px)}
+.cx-entry[hidden]{display:none}
+
+html.cx-lock,html.cx-lock body{overflow:hidden}
+
+.cx-view{position:fixed;inset:0;z-index:190;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;
+  background-image:radial-gradient(color-mix(in srgb,var(--ink) 8%,transparent) 1px,transparent 1.3px);background-size:18px 18px}
+.cx-view[hidden]{display:none}
+.cx-top{flex:none;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;border-bottom:1px dashed color-mix(in srgb,var(--ink) 18%,transparent);background:color-mix(in srgb,var(--paper) 92%,transparent)}
+.cx-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;border:1px solid var(--line,#d9cdb6);background:var(--card);color:var(--ink);font:600 .92rem var(--body);cursor:pointer}
+.cx-back:hover{border-color:var(--ink-soft)}
+.cx-back:focus-visible,.cx-node:focus-visible,.cx-open-btn:focus-visible,.cx-clear:focus-visible,.cx-pick-a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cx-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 14px calc(28px + env(safe-area-inset-bottom,0px))}
+.cx-head{max-width:980px;margin:0 auto;padding:18px 2px 6px}
+.cx-kicker{font-family:var(--hand);font-size:1.25rem;color:var(--ink-soft);margin:0 0 2px}
+.cx-title{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,6vw,3rem);line-height:1.05;margin:0 0 8px;letter-spacing:-.01em}
+.cx-sub{margin:0;color:var(--ink-soft);font:.98rem/1.5 var(--body);max-width:34em}
+
+.cx-stage{position:relative;max-width:980px;margin:14px 8px 0}
+@media (min-width:1000px){.cx-stage{margin-left:auto;margin-right:auto}}
+.cx-lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.cx-line{fill:none;stroke:color-mix(in srgb,var(--ink) 55%,transparent);stroke-width:2;stroke-linecap:round}
+.cx-line.cx-about{stroke-dasharray:1 6}
+.cx-dot{fill:var(--paper);stroke:color-mix(in srgb,var(--ink) 60%,transparent);stroke-width:1.6}
+
+.cx-group{position:absolute;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;pointer-events:none}
+.cx-gl{font:600 1.55rem/1.1 var(--hand,"Caveat",cursive);color:var(--ink)}
+.cx-gn{font:.8rem/1.3 var(--body);color:var(--ink-faded)}
+.cx-gl::after{content:"";display:block;height:6px;margin-top:-2px;background:no-repeat left center/100% 100%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4c20-3 40 2 60-1s40-2 58 1' fill='none' stroke='%23c2391f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+.cx-node{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:64px;padding:9px 10px 8px 13px;border-radius:10px 12px 11px 9px;
+  background:var(--card);color:var(--ink);text-decoration:none;border:1.5px solid color-mix(in srgb,var(--tc,var(--t-ai)) 55%,transparent);border-left:6px solid var(--tc,var(--t-ai));
+  box-shadow:1.5px 2px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s ease,box-shadow .15s ease,opacity .2s ease}
+.cx-node:hover{transform:translateY(-2px) rotate(-.4deg);box-shadow:2px 4px 0 color-mix(in srgb,var(--ink) 14%,transparent)}
+.cx-node:active{transform:translateY(0) scale(.98)}
+.cx-shelf{font:700 .62rem/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--tc,var(--t-ai))}
+.cx-name{font:600 .98rem/1.2 var(--serif);color:var(--ink);overflow-wrap:anywhere;hyphens:manual}
+.cx-links{font:.72rem/1.2 var(--body);color:var(--ink-faded)}
+
+/* gentle hand-drawn line animation, once per visit */
+.cx-draw .cx-line.cx-see{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:cx-draw .7s ease forwards;animation-delay:calc(var(--i) * 70ms + 150ms)}
+.cx-draw .cx-line.cx-about{animation:cx-fade .6s ease both;animation-delay:calc(var(--i) * 70ms + 150ms)}
+.cx-draw .cx-dot{animation:cx-fade .5s ease both;animation-delay:calc(var(--i) * 70ms + 300ms)}
+.cx-draw .cx-node{animation:cx-pop .45s ease both}
+@keyframes cx-draw{to{stroke-dashoffset:0}}
+@keyframes cx-fade{from{opacity:0}to{opacity:1}}
+@keyframes cx-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .cx-draw .cx-line,.cx-draw .cx-dot,.cx-draw .cx-node{animation:none}
+  .cx-node,.cx-entry .cx-arrow{transition:none}
+}
+
+.cx-pick[hidden]{display:none}
+.cx-foot{max-width:980px;margin:18px auto 0;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 18%,transparent)}
+.cx-legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 8px;padding:0;font:.82rem var(--body);color:var(--ink-soft)}
+.cx-legend li{display:inline-flex;align-items:center;gap:6px}
+.cx-legend i{width:14px;height:14px;border-radius:4px;background:var(--tc,var(--t-ai));display:inline-block}
+.cx-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 14px;font:.82rem var(--body);color:var(--ink-soft)}
+.cx-key span{display:inline-flex;align-items:center;gap:6px}
+.cx-key svg{color:color-mix(in srgb,var(--ink) 60%,transparent)}
+.cx-back-bottom{margin-bottom:8px}
+
+@media (max-width:359px){.cx-name{font-size:.9rem}.cx-node{padding:8px 8px 7px 10px}}
+@media (min-width:700px){.cx-scroll{padding-left:24px;padding-right:24px}.cx-name{font-size:1.08rem}.cx-node{min-height:76px}}
